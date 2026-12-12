@@ -155,7 +155,7 @@ body::after {
 .kit-visual { background: #dcecff; }
 .monologue-visual { background: #1a1440; }
 .pixel-art { image-rendering: pixelated; }
-.product-visual img { object-fit: cover; object-position: center top; }
+.product-visual img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 
 .project-grid {
   display: grid;
