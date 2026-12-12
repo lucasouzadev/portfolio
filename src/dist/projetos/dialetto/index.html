@@ -9,6 +9,8 @@
   <link rel="stylesheet" href="../../case-base.css">
   <link rel="stylesheet" href="../../parallel.css">
   <link rel="stylesheet" href="../../identity.css">
+  <link rel="stylesheet" href="../../night.css">
+  <meta name="theme-color" content="#0b0a10">
   <script type="module" src="../../i18n.js"></script>
 </head>
 <body>
@@ -21,7 +23,7 @@
         <p class="project-summary">Um lugar para organizar projetos musicais, acompanhar versões de áudio e compartilhar trabalhos em andamento.</p>
         <div class="project-links"><a href="https://dialetto.club" target="_blank" rel="noopener">Site do projeto</a><a href="https://github.com/lucasouzadev/dialetto-builds" target="_blank" rel="noopener">Builds e automações no GitHub</a></div>
       </header>
-<figure class="case-evidence"><a href="../../images/dialetto.webp" target="_blank" rel="noopener"><img src="../../images/dialetto.webp" alt="Registro do projeto · coleção de trabalhos musicais"></a><figcaption>Registro do projeto · coleção de trabalhos musicais · abra a imagem para ampliar</figcaption></figure>
+<figure class="case-evidence"><a href="../../images/dialetto-site.webp" target="_blank" rel="noopener"><img src="../../images/dialetto-site.webp" alt="Página inicial do Dialetto"></a><figcaption>Página inicial do Dialetto · abra a imagem para ampliar</figcaption></figure>
       <section class="case-section">
         <h2>A proposta</h2><p>Trabalhos musicais passam por várias versões. O Dialetto reúne essas etapas em um projeto, mantendo a organização das faixas e do material que ainda está sendo desenvolvido.</p>
       </section>
@@ -32,13 +34,13 @@
         <h2>O que o projeto reúne</h2><ul class="feature-list"><li>Organização de projetos e faixas musicais.</li><li>Acompanhamento de versões de áudio ao longo do trabalho.</li><li>Compartilhamento de materiais em andamento.</li></ul>
       </section>
       <section class="case-section">
-        <h2>Construção</h2><p>O projeto conecta uma interface web a recursos do aparelho via Capacitor. A separação entre interface e back-end permite trabalhar nos fluxos do produto e nas APIs de forma independente.</p>
-        <dl class="tech-list"><div><dt>React e TypeScript</dt><dd>Interfaces web</dd></div><div><dt>Capacitor</dt><dd>Integração com iOS e Android</dd></div><div><dt>Go e TypeScript</dt><dd>Back-end e processamento</dd></div><div><dt>Supabase</dt><dd>Banco, autenticação, armazenamento e realtime</dd></div><div><dt>Fly.io</dt><dd>Workers e infraestrutura</dd></div></dl>
+        <h2>Construção</h2><p>Um só front em React atende web, PWA, iOS e Android via Capacitor. O back-end fica no Supabase, com regras de acesso no próprio banco, e um worker processa o áudio enviado.</p>
+        <dl class="tech-list"><div><dt>React e TypeScript</dt><dd>Interfaces web</dd></div><div><dt>Capacitor</dt><dd>Integração com iOS e Android</dd></div><div><dt>Java</dt><dd>Plugins nativos para áudio em segundo plano e arquivos compartilhados</dd></div><div><dt>Node e ffmpeg</dt><dd>Processamento de áudio</dd></div><div><dt>Supabase</dt><dd>Banco, autenticação, armazenamento e realtime</dd></div><div><dt>Fly.io</dt><dd>Worker de áudio</dd></div></dl>
       </section>
     </article>
     <footer class="case-footer">
       <a href="../../#selecionados">Todos os projetos</a>
-      <a href="../../#contato">Conversar sobre um projeto</a>
+      <a href="../../#contato">Entrar em contato</a>
     </footer>
   </main>
 </body>

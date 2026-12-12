@@ -1,0 +1,22 @@
+# Atualiza o calendário de contribuições do portfólio e salva no próprio branch.
+name: Atualizar calendário
+on:
+  workflow_dispatch:
+  push:
+    paths: [tools/calendario.py]
+permissions:
+  contents: write
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/calendario.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Salvar se mudou
+        run: |
+          git config user.name "lucasouzadev"
+          git config user.email "198069917+lucasouzadev@users.noreply.github.com"
+          git add src/dist/github-calendar.json
+          git diff --cached --quiet || { git commit -m "Atualizar o calendário de contribuições"; git push; }

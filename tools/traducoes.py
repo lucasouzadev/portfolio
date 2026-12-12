@@ -1,0 +1,316 @@
+"""Traduções da página inicial e das páginas de projeto (dez. 2026).
+
+Cada entrada: texto em português -> (en, es, ru, zh-Hans, ja).
+Rode `python3 tools/traducoes.py` na raiz do repositório para regravar src/dist/locales/*.json.
+As chaves antigas que o site não usa mais são removidas; as que continuam iguais mantêm a tradução antiga.
+"""
+import json
+import pathlib
+
+LANGS = ["en", "es", "ru", "zh-Hans", "ja"]
+T = {
+    "Lucas Souza. Desenvolvimento full stack com foco em mobile. Conheça Dialetto, Monologue, Sonata, Octa e outros projetos.": (
+        "Lucas Souza. Full-stack development with a focus on mobile. Discover Dialetto, Monologue, Sonata, Octa and more.",
+        "Lucas Souza. Desarrollo full stack con enfoque en mobile. Conoce Dialetto, Monologue, Sonata, Octa y otros proyectos.",
+        "Лукас Соуза. Full-stack-разработка с упором на мобильные приложения. Dialetto, Monologue, Sonata, Octa и другие проекты.",
+        "Lucas Souza。专注移动端的全栈开发。了解 Dialetto、Monologue、Sonata、Octa 等项目。",
+        "Lucas Souza。モバイルを中心としたフルスタック開発。Dialetto、Monologue、Sonata、Octa などのプロジェクト。"),
+    "Lucas Souza · Desenvolvimento e projetos": (
+        "Lucas Souza · Development and projects", "Lucas Souza · Desarrollo y proyectos",
+        "Лукас Соуза · Разработка и проекты", "Lucas Souza · 开发与项目", "Lucas Souza · 開発とプロジェクト"),
+    "Retrato ilustrado de Lucas Souza": (
+        "Illustrated portrait of Lucas Souza", "Retrato ilustrado de Lucas Souza",
+        "Иллюстрированный портрет Лукаса Соузы", "Lucas Souza 的插画肖像", "Lucas Souza のイラストの肖像"),
+    "RJ, Brasil": ("RJ, Brazil", "RJ, Brasil", "Рио-де-Жанейро, Бразилия", "巴西里约热内卢", "ブラジル・リオデジャネイロ"),
+    "Rio de Janeiro, Brasil": ("Rio de Janeiro, Brazil", "Río de Janeiro, Brasil", "Рио-де-Жанейро, Бразилия", "巴西里约热内卢", "ブラジル・リオデジャネイロ"),
+    "Idioma": ("Language", "Idioma", "Язык", "语言", "言語"),
+    "Aberto a vagas": ("Open to work", "Busco empleo", "Ищу работу", "正在求职", "求職中"),
+    "Júnior · mobile e full stack": ("Junior · mobile and full stack", "Junior · mobile y full stack",
+        "Junior · мобильная и full-stack-разработка", "初级 · 移动端与全栈", "ジュニア · モバイルとフルスタック"),
+    "Desenvolvimento": ("Full-stack", "Desarrollo", "Full-stack-", "全栈", "フルスタック"),
+    "full stack.": ("development.", "full stack.", "разработка.", "开发。", "開発。"),
+    "Foco em mobile.": ("Focused on mobile.", "Enfoque en mobile.", "Упор на мобильные.", "专注移动端。", "モバイル中心。"),
+    "Construo apps web e mobile, da interface aos dados. Meus projetos exploram música, escrita, coleções e ferramentas para quem desenvolve.": (
+        "I build web and mobile apps, from the interface to the data. My projects explore music, writing, collections and tools for developers.",
+        "Construyo apps web y mobile, de la interfaz a los datos. Mis proyectos exploran música, escritura, colecciones y herramientas para quienes desarrollan.",
+        "Делаю веб- и мобильные приложения — от интерфейса до данных. Мои проекты — о музыке, письме, коллекциях и инструментах для разработчиков.",
+        "我开发 Web 和移动应用，从界面到数据。我的项目涉及音乐、写作、收藏，以及面向开发者的工具。",
+        "Web とモバイルのアプリを、インターフェースからデータまで作っています。音楽、文章、コレクション、開発者向けツールに取り組んでいます。"),
+    "Entrar em contato": ("Get in touch", "Contactar", "Связаться", "联系我", "連絡する"),
+    "Full Stack Java na EBAC · formação em andamento": (
+        "Full Stack Java at EBAC · in progress", "Full Stack Java en EBAC · en curso",
+        "Full Stack Java в EBAC · обучение продолжается", "EBAC Full Stack Java 课程 · 进行中", "EBAC の Full Stack Java コース · 受講中"),
+    "Projetos selecionados": ("Selected projects", "Proyectos seleccionados", "Избранные проекты", "精选项目", "主なプロジェクト"),
+    "Produtos próprios e ferramentas de desenvolvimento.": (
+        "Independent products and developer tools.", "Productos propios y herramientas de desarrollo.",
+        "Собственные продукты и инструменты для разработки.", "独立产品与开发工具。", "自主プロダクトと開発ツール。"),
+    "Conhecer o Dialetto": ("Discover Dialetto", "Conocer Dialetto", "О Dialetto", "了解 Dialetto", "Dialetto を見る"),
+    "Página inicial do Dialetto com o título do produto e a bancada de projetos musicais": (
+        "Dialetto home page with the product headline and the music project bench",
+        "Página de inicio de Dialetto con el título del producto y el banco de proyectos musicales",
+        "Главная страница Dialetto с заголовком и рабочим столом музыкальных проектов",
+        "Dialetto 首页，展示产品标题和音乐项目工作台", "Dialetto のトップページ。見出しと音楽プロジェクトの作業台"),
+    "Versionamento de projetos musicais.": (
+        "Version control for music projects.", "Control de versiones para proyectos musicales.",
+        "Версии музыкальных проектов.", "音乐项目的版本管理。", "音楽プロジェクトのバージョン管理。"),
+    "Organização de projetos, versões de áudio e compartilhamento de trabalhos em andamento. No ar desde agosto de 2026.": (
+        "Organize projects, track audio versions and share work in progress. Live since August 2026.",
+        "Organiza proyectos, sigue versiones de audio y comparte trabajos en curso. En línea desde agosto de 2026.",
+        "Проекты, версии аудио и общий доступ к незавершённой работе. Работает с августа 2026 года.",
+        "整理项目、追踪音频版本并分享进行中的作品。自 2026 年 8 月上线。",
+        "プロジェクト整理、音源のバージョン管理、制作中の作品の共有。2026 年 8 月から公開中。"),
+    "Minha atuação": ("My role", "Mi papel", "Моя роль", "我的角色", "担当"),
+    "Concepção e desenvolvimento full stack": (
+        "Product design and full-stack development", "Concepción y desarrollo full stack",
+        "Идея продукта и full-stack-разработка", "产品构思与全栈开发", "企画とフルスタック開発"),
+    "Construção": ("Built with", "Construcción", "Технологии", "技术实现", "構成"),
+    "Explorar o projeto": ("Explore project", "Explorar el proyecto", "Подробнее о проекте", "查看项目", "プロジェクトを見る"),
+    "Abrir o app": ("Open the app", "Abrir la app", "Открыть приложение", "打开应用", "アプリを開く"),
+    "Conhecer o Monologue": ("Discover Monologue", "Conocer Monologue", "О Monologue", "了解 Monologue", "Monologue を見る"),
+    "Arte em pixels do Monologue: a estrela vermelha nascendo atrás de um morro florido": (
+        "Monologue pixel art: the red star rising behind a flowery hill",
+        "Pixel art de Monologue: la estrella roja saliendo detrás de una colina florida",
+        "Пиксель-арт Monologue: красная звезда восходит за цветущим холмом",
+        "Monologue 像素画：红色星星从开满花的山丘后升起", "Monologue のピクセルアート：花の丘の向こうに昇る赤い星"),
+    "Diário local-first para iPhone.": (
+        "A local-first journal for iPhone.", "Diario local-first para iPhone.",
+        "Локальный дневник для iPhone.", "本地优先的 iPhone 日记。", "iPhone 向けローカルファーストの日記。"),
+    "O que você escreve fica no aparelho, sem conta. Calendário, busca, widgets e módulos nativos em Swift.": (
+        "What you write stays on the device, with no account. Calendar, search, widgets and native Swift modules.",
+        "Lo que escribes se queda en el dispositivo, sin cuenta. Calendario, búsqueda, widgets y módulos nativos en Swift.",
+        "Всё написанное остаётся на устройстве, без аккаунта. Календарь, поиск, виджеты и нативные модули на Swift.",
+        "写下的内容只保存在设备上，无需账号。日历、搜索、小组件和 Swift 原生模块。",
+        "書いた内容は端末に残り、アカウントは不要。カレンダー、検索、ウィジェット、Swift のネイティブモジュール。"),
+    "Site": ("Website", "Sitio", "Сайт", "网站", "サイト"),
+    "Abrir o Sonata": ("Open Sonata", "Abrir Sonata", "Открыть Sonata", "打开 Sonata", "Sonata を開く"),
+    "Sonata no computador com a biblioteca de gravações e a roda cromática do afinador": (
+        "Sonata on desktop with the recording library and the tuner's chromatic wheel",
+        "Sonata en el ordenador con la biblioteca de grabaciones y la rueda cromática del afinador",
+        "Sonata на компьютере: библиотека записей и хроматический круг тюнера",
+        "电脑上的 Sonata：录音库和调音器的半音轮", "パソコン版 Sonata：録音ライブラリとチューナーのクロマチックホイール"),
+    "Um afinador que grava.": ("A tuner that records.", "Un afinador que graba.", "Тюнер, который записывает.", "会录音的调音器。", "録音できるチューナー。"),
+    "Mostra a nota e quantos cents ela está fora, guarda as gravações no aparelho e compara cada take com uma referência, nota a nota.": (
+        "Shows the note and how many cents it is off, keeps recordings on the device and compares each take with a reference, note by note.",
+        "Muestra la nota y cuántos cents está desafinada, guarda las grabaciones en el dispositivo y compara cada toma con una referencia, nota por nota.",
+        "Показывает ноту и отклонение в центах, хранит записи на устройстве и сравнивает каждый дубль с эталоном нота за нотой.",
+        "显示音符及偏差的音分数，将录音保存在设备上，并逐音将每次录音与参考对比。",
+        "音名と何セントずれているかを表示し、録音を端末に保存。各テイクをお手本と 1 音ずつ比較します。"),
+    "Código": ("Code", "Código", "Код", "代码", "コード"),
+    "Abrir o Octa": ("Open Octa", "Abrir Octa", "Открыть Octa", "打开 Octa", "Octa を開く"),
+    "Octa no computador mostrando uma coleção de vídeos empilhados em 3D": (
+        "Octa on desktop showing a collection of videos stacked in 3D",
+        "Octa en el ordenador mostrando una colección de vídeos apilados en 3D",
+        "Octa на компьютере: коллекция видео, сложенная в 3D-стопку",
+        "电脑上的 Octa：以 3D 堆叠展示的视频合集", "パソコン版 Octa：3D で重なった動画コレクション"),
+    "Biblioteca de vídeos feita só de links.": (
+        "A video library made only of links.", "Biblioteca de vídeos hecha solo de enlaces.",
+        "Видеотека только из ссылок.", "只由链接组成的视频库。", "リンクだけでできた動画ライブラリ。"),
+    "Cole um link do YouTube, Shorts, Reels ou TikTok e ganhe um player. A biblioteca fica no aparelho e pode ser instalada como app.": (
+        "Paste a YouTube, Shorts, Reels or TikTok link and get a player. The library stays on the device and can be installed as an app.",
+        "Pega un enlace de YouTube, Shorts, Reels o TikTok y obtén un reproductor. La biblioteca se queda en el dispositivo y se puede instalar como app.",
+        "Вставьте ссылку на YouTube, Shorts, Reels или TikTok — и получите плеер. Библиотека хранится на устройстве и ставится как приложение.",
+        "粘贴 YouTube、Shorts、Reels 或 TikTok 链接即可获得播放器。视频库保存在设备上，可安装为应用。",
+        "YouTube、Shorts、Reels、TikTok のリンクを貼るとプレーヤーに。ライブラリは端末に保存され、アプリとしてインストールできます。"),
+    "Abrir o Cmovee": ("Open Cmovee", "Abrir Cmovee", "Открыть Cmovee", "打开 Cmovee", "Cmovee を開く"),
+    "Bússola do Cmovee, que aponta para onde estão as missões": (
+        "Cmovee's compass, pointing to where the missions are", "Brújula de Cmovee, que apunta hacia las misiones",
+        "Компас Cmovee указывает, где находятся миссии", "Cmovee 的指南针，指向任务所在位置", "ミッションの場所を指す Cmovee のコンパス"),
+    "Tarefas como missões num mapa.": (
+        "Tasks as missions on a map.", "Tareas como misiones en un mapa.", "Задачи как миссии на карте.", "把任务变成地图上的关卡。", "タスクを地図上のミッションに。"),
+    "Uma bússola aponta para onde cada missão está, com níveis, conquistas e uma cidade em 3D.": (
+        "A compass points to where each mission is, with levels, achievements and a 3D city.",
+        "Una brújula apunta hacia cada misión, con niveles, logros y una ciudad en 3D.",
+        "Компас указывает на каждую миссию; есть уровни, достижения и 3D-город.",
+        "指南针指向每个任务的位置，还有等级、成就和 3D 城市。",
+        "コンパスが各ミッションの方向を示し、レベル、実績、3D の街もあります。"),
+    "Abrir a Minha bancada": ("Open Minha bancada", "Abrir Minha bancada", "Открыть Minha bancada", "打开 Minha bancada", "Minha bancada を開く"),
+    "Minha bancada com uma caixa de deck em 3D e o painel com o valor estimado das cartas": (
+        "Minha bancada with a 3D deck box and the panel showing the cards' estimated value",
+        "Minha bancada con una caja de mazo en 3D y el panel con el valor estimado de las cartas",
+        "Minha bancada: 3D-коробка для колоды и панель с оценкой стоимости карт",
+        "Minha bancada：3D 卡盒和显示卡牌估值的面板", "Minha bancada：3D のデッキケースとカードの推定価格パネル"),
+    "Minha bancada": ("Minha bancada", "Minha bancada", "Minha bancada", "Minha bancada", "Minha bancada"),
+    "Coleção de cartas em 3D, com API em Java.": (
+        "A 3D card collection with a Java API.", "Colección de cartas en 3D, con API en Java.",
+        "3D-коллекция карт с API на Java.", "带 Java API 的 3D 卡牌收藏。", "Java API を備えた 3D カードコレクション。"),
+    "Caixas de deck numa bancada 3D, com o valor de cada uma calculado pelos preços do dia numa API Spring Boot que roda na minha própria VPS.": (
+        "Deck boxes on a 3D bench, each valued with daily prices by a Spring Boot API running on my own VPS.",
+        "Cajas de mazo en un banco 3D, con el valor de cada una calculado con precios del día por una API Spring Boot que corre en mi propio VPS.",
+        "Коробки колод на 3D-столе; стоимость каждой считается по ежедневным ценам в API на Spring Boot на моём собственном VPS.",
+        "3D 工作台上的卡盒，每个卡盒的价值由运行在我自己 VPS 上的 Spring Boot API 按当日价格计算。",
+        "3D の作業台に並ぶデッキケース。各ケースの価値は、自前の VPS で動く Spring Boot API が当日の価格で計算します。"),
+    "Conhecer o Agent Kit": ("Discover Agent Kit", "Conocer Agent Kit", "Об Agent Kit", "了解 Agent Kit", "Agent Kit を見る"),
+    "Banner oficial do Agent Kit com suas etapas de trabalho para agentes de código": (
+        "Official Agent Kit banner showing the workflow for coding agents",
+        "Banner oficial de Agent Kit con sus etapas de trabajo para agentes de código",
+        "Официальный баннер Agent Kit с этапами работы для агентов кода",
+        "Agent Kit 官方横幅，展示编码代理的工作流程", "コーディングエージェントの作業手順を示す Agent Kit の公式バナー"),
+    "Um processo verificável para agentes de código.": (
+        "A verifiable workflow for coding agents.", "Un proceso verificable para agentes de código.",
+        "Проверяемый процесс для агентов кода.", "面向编码代理的可验证流程。", "コーディングエージェントのための検証可能なプロセス。"),
+    "Skills, hooks e documentação para organizar planejamento, implementação, revisão e acompanhamento do CI.": (
+        "Skills, hooks and documentation for planning, implementation, review and CI monitoring.",
+        "Skills, hooks y documentación para organizar la planificación, la implementación, la revisión y el seguimiento del CI.",
+        "Skills, hooks и документация для планирования, реализации, ревью и контроля CI.",
+        "用于规划、实现、审查和跟踪 CI 的 skills、hooks 和文档。",
+        "計画、実装、レビュー、CI の確認を整理する Skills、Hooks、ドキュメント。"),
+    "Estudos": ("Studies", "Estudios", "Учебные проекты", "学习项目", "学習"),
+    "Landing page de evento com contagem regressiva em JavaScript.": (
+        "Event landing page with a JavaScript countdown.", "Landing page de evento con cuenta regresiva en JavaScript.",
+        "Лендинг мероприятия с обратным отсчётом на JavaScript.", "带 JavaScript 倒计时的活动落地页。", "JavaScript のカウントダウン付きイベント LP。"),
+    "Estudo de front-end": ("Front-end study", "Estudio de front-end", "Фронтенд", "前端练习", "フロントエンドの学習"),
+    "Exploração, busca e apresentação de um catálogo de cartas.": (
+        "Browse, search and display a trading card catalog.", "Exploración, búsqueda y presentación de un catálogo de cartas.",
+        "Просмотр, поиск и показ каталога карт.", "浏览、搜索和展示卡牌目录。", "カードカタログの閲覧・検索・表示。"),
+    "Projeto de estudo": ("Study project", "Proyecto de estudio", "Учебный проект", "学习项目", "学習プロジェクト"),
+    "Como trabalho": ("How I work", "Cómo trabajo", "Как я работаю", "我的工作方式", "仕事の進め方"),
+    "Java e back-end": ("Java and back end", "Java y back-end", "Java и бэкенд", "Java 与后端", "Java とバックエンド"),
+    "Java, Spring Boot e PostgreSQL na API da Minha bancada, publicada com Docker numa VPS com Coolify. Supabase no Dialetto e uma API em Go no Octa.": (
+        "Java, Spring Boot and PostgreSQL in the Minha bancada API, deployed with Docker on a VPS with Coolify. Supabase in Dialetto and a Go API in Octa.",
+        "Java, Spring Boot y PostgreSQL en la API de Minha bancada, publicada con Docker en un VPS con Coolify. Supabase en Dialetto y una API en Go en Octa.",
+        "Java, Spring Boot и PostgreSQL в API Minha bancada, развёрнутом в Docker на VPS с Coolify. Supabase в Dialetto и API на Go в Octa.",
+        "Minha bancada 的 API 使用 Java、Spring Boot 和 PostgreSQL，通过 Docker 部署在装有 Coolify 的 VPS 上。Dialetto 使用 Supabase，Octa 有 Go 编写的 API。",
+        "Minha bancada の API は Java、Spring Boot、PostgreSQL で作り、Coolify を入れた VPS に Docker でデプロイ。Dialetto では Supabase、Octa では Go の API。"),
+    "Interfaces e mobile": ("Interfaces and mobile", "Interfaces y mobile", "Интерфейсы и мобильная разработка", "界面与移动端", "インターフェースとモバイル"),
+    "React, Svelte e TypeScript na web. Capacitor no Dialetto, no Sonata e no Cmovee, e React Native com módulos nativos em Swift no Monologue.": (
+        "React, Svelte and TypeScript on the web. Capacitor in Dialetto, Sonata and Cmovee, and React Native with native Swift modules in Monologue.",
+        "React, Svelte y TypeScript en la web. Capacitor en Dialetto, Sonata y Cmovee, y React Native con módulos nativos en Swift en Monologue.",
+        "React, Svelte и TypeScript в вебе. Capacitor в Dialetto, Sonata и Cmovee, React Native с нативными модулями на Swift в Monologue.",
+        "Web 端使用 React、Svelte 和 TypeScript。Dialetto、Sonata 和 Cmovee 使用 Capacitor，Monologue 使用 React Native 和 Swift 原生模块。",
+        "Web では React、Svelte、TypeScript。Dialetto、Sonata、Cmovee では Capacitor、Monologue では React Native と Swift のネイティブモジュール。"),
+    "Qualidade e entrega": ("Quality and delivery", "Calidad y entrega", "Качество и выпуск", "质量与交付", "品質とリリース"),
+    "Git, GitHub Actions e testes com Maestro, Cypress e React Testing Library. Agentes de IA fazem parte do meu processo de implementação e revisão.": (
+        "Git, GitHub Actions and testing with Maestro, Cypress and React Testing Library. AI agents are part of my implementation and review process.",
+        "Git, GitHub Actions y pruebas con Maestro, Cypress y React Testing Library. Los agentes de IA forman parte de mi proceso de implementación y revisión.",
+        "Git, GitHub Actions и тесты на Maestro, Cypress и React Testing Library. ИИ-агенты — часть моего процесса реализации и ревью.",
+        "Git、GitHub Actions，以及使用 Maestro、Cypress 和 React Testing Library 的测试。AI 代理是我实现与审查流程的一部分。",
+        "Git、GitHub Actions、Maestro・Cypress・React Testing Library でのテスト。AI エージェントは実装とレビューの一部です。"),
+    "Atividade no GitHub": ("GitHub activity", "Actividad en GitHub", "Активность на GitHub", "GitHub 活动", "GitHub のアクティビティ"),
+    "Ver perfil": ("View profile", "Ver perfil", "Профиль", "查看主页", "プロフィールを見る"),
+    "Visualização das contribuições": ("Contribution view", "Vista de las contribuciones", "Вид вкладов", "贡献视图", "コントリビューションの表示"),
+    "Plano": ("Flat", "Plano", "Плоско", "平面", "平面"),
+    "Calendário de contribuições dos últimos 12 meses": (
+        "Contribution calendar for the last 12 months", "Calendario de contribuciones de los últimos 12 meses",
+        "Календарь вкладов за последние 12 месяцев", "过去 12 个月的贡献日历", "過去 12 か月のコントリビューション"),
+    "Calendário de contribuições": ("Contribution calendar", "Calendario de contribuciones", "Календарь вкладов", "贡献日历", "コントリビューションカレンダー"),
+    "Calendário indisponível no momento. Consulte o perfil para ver as contribuições.": (
+        "Calendar unavailable. Visit the profile to see contributions.", "Calendario no disponible. Consulta el perfil para ver las contribuciones.",
+        "Календарь сейчас недоступен. Вклады можно посмотреть в профиле.", "日历暂不可用。请访问主页查看贡献。", "カレンダーを表示できません。プロフィールでご確認ください。"),
+    "Menos a mais contribuições": ("From fewer to more contributions", "De menos a más contribuciones", "От меньшего к большему числу вкладов", "贡献由少到多", "少ない順から多い順"),
+    "Menos": ("Less", "Menos", "Меньше", "少", "少"),
+    "Mais": ("More", "Más", "Больше", "多", "多"),
+    "Formação": ("Education", "Formación", "Образование", "教育背景", "学歴"),
+    "Desenvolvedor Full Stack Java": ("Full Stack Java Developer", "Desarrollador Full Stack Java", "Full Stack Java-разработчик", "Java 全栈开发", "Java フルスタック開発者"),
+    "EBAC · em andamento": ("EBAC · in progress", "EBAC · en curso", "EBAC · в процессе", "EBAC · 进行中", "EBAC · 受講中"),
+    "Conclusão prevista em fevereiro de 2027": ("Expected completion in February 2027", "Finalización prevista en febrero de 2027",
+        "Окончание — февраль 2027 года", "预计 2027 年 2 月完成", "2027 年 2 月修了予定"),
+    "Profissão: TI do Zero ao Pro": ("IT: From Beginner to Pro", "Profesión: TI de cero a pro", "Профессия: IT с нуля до профи", "职业课程：IT 从零到专业", "IT 入門からプロまで"),
+    "EBAC · certificado de participação · fevereiro de 2025": (
+        "EBAC · certificate of participation · February 2025", "EBAC · certificado de participación · febrero de 2025",
+        "EBAC · сертификат участника · февраль 2025", "EBAC · 结业证书 · 2025 年 2 月", "EBAC · 受講証明書 · 2025 年 2 月"),
+    "Formações complementares": ("Additional education", "Formación complementaria", "Дополнительное обучение", "其他培训", "その他の学習"),
+    "Administração · Mudes · 2024": ("Business Administration · Mudes · 2024", "Administración · Mudes · 2024", "Администрирование · Mudes · 2024", "行政管理 · Mudes · 2024", "経営管理 · Mudes · 2024"),
+    "Gestão e Qualidade · Espro · 2022": ("Management and Quality · Espro · 2022", "Gestión y Calidad · Espro · 2022", "Управление и качество · Espro · 2022", "管理与质量 · Espro · 2022", "マネジメントと品質 · Espro · 2022"),
+    "Informática Avançada · OnByte · 2018": ("Advanced Computing · OnByte · 2018", "Informática Avanzada · OnByte · 2018", "Продвинутая информатика · OnByte · 2018", "高级计算机应用 · OnByte · 2018", "上級コンピューター · OnByte · 2018"),
+    "Procurando a primeira vaga": ("Looking for my first role", "Busco mi primer empleo", "Ищу первую работу", "寻找第一份工作", "最初の仕事を探しています"),
+    "Busco minha primeira vaga como desenvolvedor júnior, de preferência em mobile ou full stack.": (
+        "I'm looking for my first junior developer role, ideally in mobile or full stack.",
+        "Busco mi primer empleo como desarrollador junior, preferiblemente en mobile o full stack.",
+        "Ищу первую работу младшим разработчиком, лучше всего в мобильной или full-stack-разработке.",
+        "我正在寻找第一份初级开发工作，优先考虑移动端或全栈方向。",
+        "ジュニア開発者としての最初の仕事を探しています。モバイルかフルスタックを希望しています。"),
+    "Minha experiência em comunicação visual ajuda a conectar a apresentação do produto ao que o negócio precisa comunicar.": (
+        "My background in visual communication helps me align how a product is presented with what the business needs to say.",
+        "Mi experiencia en comunicación visual ayuda a conectar la presentación del producto con lo que el negocio necesita comunicar.",
+        "Опыт в визуальных коммуникациях помогает связать подачу продукта с тем, что нужно донести бизнесу.",
+        "我的视觉传达经验有助于让产品呈现与业务想传达的信息保持一致。",
+        "ビジュアルコミュニケーションの経験を、プロダクトの見せ方とビジネスが伝えたいことをつなぐのに生かしています。"),
+    "Conversar sobre uma vaga": ("Talk about a role", "Hablar sobre una vacante", "Обсудить вакансию", "聊聊职位", "求人について話す"),
+    "Contato": ("Contact", "Contacto", "Контакты", "联系方式", "連絡先"),
+    "E-mail": ("Email", "Correo", "Почта", "邮箱", "メール"),
+    # Páginas de projeto (textos novos ou alterados).
+    "Página inicial do Dialetto": ("Dialetto home page", "Página de inicio de Dialetto", "Главная страница Dialetto", "Dialetto 首页", "Dialetto のトップページ"),
+    "Página inicial do Dialetto · abra a imagem para ampliar": (
+        "Dialetto home page · open the image to enlarge", "Página de inicio de Dialetto · abre la imagen para ampliarla",
+        "Главная страница Dialetto · откройте изображение, чтобы увеличить", "Dialetto 首页 · 打开图片可放大", "Dialetto のトップページ · 画像を開くと拡大できます"),
+    "Um só front em React atende web, PWA, iOS e Android via Capacitor. O back-end fica no Supabase, com regras de acesso no próprio banco, e um worker processa o áudio enviado.": (
+        "A single React front end serves web, PWA, iOS and Android through Capacitor. The back end runs on Supabase, with access rules in the database itself, and a worker processes uploaded audio.",
+        "Un solo front en React sirve web, PWA, iOS y Android con Capacitor. El back-end está en Supabase, con reglas de acceso en la propia base de datos, y un worker procesa el audio subido.",
+        "Один фронтенд на React работает в вебе, как PWA, на iOS и Android через Capacitor. Бэкенд — Supabase с правилами доступа в самой базе, а воркер обрабатывает загруженное аудио.",
+        "同一套 React 前端通过 Capacitor 覆盖 Web、PWA、iOS 和 Android。后端基于 Supabase，访问规则写在数据库中，由一个 worker 处理上传的音频。",
+        "React のフロントエンド 1 つで、Capacitor を通じて Web、PWA、iOS、Android に対応。バックエンドは Supabase で、アクセス制御はデータベース側に置き、アップロードされた音声は worker が処理します。"),
+    "Plugins nativos para áudio em segundo plano e arquivos compartilhados": (
+        "Native plugins for background audio and shared files", "Plugins nativos para audio en segundo plano y archivos compartidos",
+        "Нативные плагины для фонового аудио и общих файлов", "用于后台音频和分享文件的原生插件", "バックグラウンド再生と共有ファイル用のネイティブプラグイン"),
+    "Node e ffmpeg": ("Node and ffmpeg", "Node y ffmpeg", "Node и ffmpeg", "Node 与 ffmpeg", "Node と ffmpeg"),
+    "Processamento de áudio": ("Audio processing", "Procesamiento de audio", "Обработка аудио", "音频处理", "音声処理"),
+    "Worker de áudio": ("Audio worker", "Worker de audio", "Аудиоворкер", "音频 worker", "音声 worker"),
+    "Um diário local-first para iPhone: o que você escreve fica no aparelho, sem conta.": (
+        "A local-first journal for iPhone: what you write stays on the device, with no account.",
+        "Un diario local-first para iPhone: lo que escribes se queda en el dispositivo, sin cuenta.",
+        "Локальный дневник для iPhone: всё написанное остаётся на устройстве, без аккаунта.",
+        "本地优先的 iPhone 日记：写下的内容只保存在设备上，无需账号。",
+        "iPhone 向けローカルファーストの日記。書いた内容は端末に残り、アカウントは不要です。"),
+    "Arte em pixels do site do Monologue · abra a imagem para ampliar": (
+        "Pixel art from the Monologue website · open the image to enlarge", "Pixel art del sitio de Monologue · abre la imagen para ampliarla",
+        "Пиксель-арт с сайта Monologue · откройте изображение, чтобы увеличить", "Monologue 网站上的像素画 · 打开图片可放大", "Monologue サイトのピクセルアート · 画像を開くと拡大できます"),
+    "O Monologue é um diário pessoal que funciona sem internet e sem conta. As entradas ficam no aparelho e podem ser reencontradas pelo calendário e pela busca.": (
+        "Monologue is a personal journal that works offline and without an account. Entries stay on the device and can be found again through the calendar and search.",
+        "Monologue es un diario personal que funciona sin internet y sin cuenta. Las entradas se quedan en el dispositivo y se encuentran por el calendario y la búsqueda.",
+        "Monologue — личный дневник, который работает без интернета и без аккаунта. Записи хранятся на устройстве, их можно найти через календарь и поиск.",
+        "Monologue 是一款无需联网、无需账号的个人日记。条目保存在设备上，可通过日历和搜索再次找到。",
+        "Monologue はオフラインでもアカウントなしでも使える個人の日記です。記録は端末に残り、カレンダーと検索で見つけられます。"),
+    "Escrita, calendário e busca das entradas.": (
+        "Writing, calendar and search for entries.", "Escritura, calendario y búsqueda de entradas.",
+        "Письмо, календарь и поиск по записям.", "撰写、日历和条目搜索。", "執筆、カレンダー、記録の検索。"),
+    "Telas, menus e reconhecimento de texto nativos em Swift, além de widgets e extensão de compartilhamento.": (
+        "Native Swift screens, menus and text recognition, plus widgets and a share extension.",
+        "Pantallas, menús y reconocimiento de texto nativos en Swift, además de widgets y extensión para compartir.",
+        "Нативные экраны, меню и распознавание текста на Swift, а также виджеты и расширение «Поделиться».",
+        "Swift 原生界面、菜单和文字识别，以及小组件和分享扩展。",
+        "Swift のネイティブ画面、メニュー、文字認識に加え、ウィジェットと共有拡張。"),
+    "Armazenamento local em SQLite.": ("Local storage with SQLite.", "Almacenamiento local en SQLite.", "Локальное хранение в SQLite.", "使用 SQLite 本地存储。", "SQLite によるローカル保存。"),
+    "A interface é feita em React Native com TypeScript, e as partes que precisam parecer do sistema são módulos nativos em Swift. Atualizações de JavaScript saem por OTA, separadas dos builds nativos.": (
+        "The interface is built with React Native and TypeScript, and the parts that need to feel like the system are native Swift modules. JavaScript updates ship over the air, separate from native builds.",
+        "La interfaz está hecha en React Native con TypeScript, y las partes que deben sentirse del sistema son módulos nativos en Swift. Las actualizaciones de JavaScript salen por OTA, separadas de los builds nativos.",
+        "Интерфейс сделан на React Native и TypeScript, а части, которые должны выглядеть системными, — нативные модули на Swift. Обновления JavaScript выходят по воздуху, отдельно от нативных сборок.",
+        "界面使用 React Native 和 TypeScript 构建，需要具备系统原生质感的部分则是 Swift 原生模块。JavaScript 更新通过 OTA 发布，与原生构建分开。",
+        "画面は React Native と TypeScript で作り、システムらしさが必要な部分は Swift のネイティブモジュールです。JavaScript の更新はネイティブビルドとは別に OTA で配信します。"),
+    "Módulos nativos, widgets e extensão": ("Native modules, widgets and extension", "Módulos nativos, widgets y extensión", "Нативные модули, виджеты и расширение", "原生模块、小组件和扩展", "ネイティブモジュール、ウィジェット、拡張機能"),
+    "Expo e EAS Update": ("Expo and EAS Update", "Expo y EAS Update", "Expo и EAS Update", "Expo 与 EAS Update", "Expo と EAS Update"),
+    "Builds e atualizações OTA": ("Builds and OTA updates", "Builds y actualizaciones OTA", "Сборки и OTA-обновления", "构建与 OTA 更新", "ビルドと OTA 更新"),
+}
+
+DYNAMIC_AND_KEPT = {"language", "gesture", "canvas", "height", "count_one", "count_other", "profile_age"}
+
+
+def main():
+    root = pathlib.Path(__file__).resolve().parents[1] / "src" / "dist"
+    import importlib.util, sys
+    spec = importlib.util.spec_from_file_location("keys", pathlib.Path(__file__).with_name("chaves.py"))
+    keys_mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(keys_mod)
+    used = keys_mod.collect(root)
+    for i, lang in enumerate(LANGS):
+        path = root / "locales" / f"{lang}.json"
+        old = json.loads(path.read_text())
+        old_keys = list(old)
+        # As traduções antigas da página inicial estavam deslocadas uma linha;
+        # só as das páginas de projeto (a partir de "E-mail") são confiáveis.
+        trusted = set(old_keys[old_keys.index("E-mail"):])
+        out = {}
+        for key in used:
+            if key in T:
+                out[key] = T[key][i]
+            elif key in trusted:
+                out[key] = old[key]
+        for key in old_keys:
+            if key in DYNAMIC_AND_KEPT:
+                out[key] = old[key]
+        path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
+        missing = [k for k in used if k not in out]
+        print(lang, len(out), "entradas; sem tradução (nomes próprios):", len(missing))
+
+
+if __name__ == "__main__":
+    main()
