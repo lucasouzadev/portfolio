@@ -62,8 +62,22 @@ def dither(src, palette, width, cell, contrast, square):
     return duo.convert("P", palette=Image.ADAPTIVE, colors=2)
 
 
+# Peças do mosaico do topo: pontos maiores, porque aparecem pequenas na tela
+# e pontos finos reduzidos viram um xadrez borrado (moiré).
+HERO = [
+    ("lucas-avatar.webp", "azul", 480, 4, 1.25, True, "hero-retrato.png"),
+    ("monologue.png", "rosa", 720, 6, 1.8, False, "hero-monologue.png"),
+    ("cmovee.webp", "cinza", 720, 6, 1.4, False, "hero-cmovee.png"),
+    ("dialetto-site.webp", "preto", 960, 6, 1.4, False, "hero-dialetto.png"),
+]
+
+
 def main():
     OUT.mkdir(exist_ok=True)
+    for src, pal, w, cell, c, sq, name in HERO:
+        img = dither(src, pal, w, cell, c, sq)
+        img.save(OUT / name, optimize=True)
+        print(name, img.size)
     for src, pal, w, cell, c, sq in JOBS:
         img = dither(src, pal, w, cell, c, sq)
         name = pathlib.Path(src).stem + ".png"
