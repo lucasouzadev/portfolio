@@ -4,293 +4,161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Lucas Souza. Desenvolvimento full stack com foco em mobile. Conheça Dialetto, Monologue, Sonata, Octa e outros projetos.">
-<meta name="theme-color" content="#121218">
+<meta name="theme-color" content="#fbfbfa">
 <title>Lucas Souza · Desenvolvimento e projetos</title>
 <link rel="icon" href="./identity-mark.svg" type="image/svg+xml">
+<script src="./theme.js"></script>
 <link rel="stylesheet" href="./case-base.css">
-<link rel="stylesheet" href="./ponto.css">
-
-<script type="module" src="./github-calendar.js"></script>
-<script type="module" src="./pixel-title.js"></script>
-<script type="module" src="./pixel-field.js"></script>
-<script type="module" src="./views.js"></script>
+<link rel="stylesheet" href="./site.css">
+<script type="module" src="./i18n.js"></script>
+<script type="module" src="./home.js"></script>
 </head>
 <body class="home">
-<header class="topbar">
-  <a class="brand" href="#inicio" data-view-link="inicio"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="weight-light">Lucas</span> <strong>Souza</strong></a>
-  <nav class="topnav" aria-label="Seções">
-    <a href="#projetos" data-view-link="projetos">Projetos</a>
-    <a href="#estudos" data-view-link="estudos">Estudos</a>
-    <a href="#sobre" data-view-link="sobre">Sobre</a>
-  </nav>
-  <div class="topbar-actions">
-    <div class="language-picker" hidden><svg class="language-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="portfolio-language" aria-label="Idioma"></select></div>
-    <a class="btn btn-solid topbar-contact" href="#contato" data-view-link="contato">Contato</a>
-  </div>
-</header>
+<main class="home-page" id="inicio">
 
-<main class="portfolio">
-
-  <section class="view view-home" id="inicio" aria-labelledby="home-title">
-    <canvas class="pixel-field" aria-hidden="true"></canvas>
-    <div class="home-copy">
-      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span><span>Aberto a vagas</span><span class="eyebrow-sep" aria-hidden="true">·</span><span>Júnior · mobile e full stack</span></p>
-      <h1 id="home-title"><span class="weight-light">Desenvolvimento</span> full stack.<br><span class="pixel-word">Foco em mobile.</span></h1>
-      <p class="lede">Construo apps web e mobile, da interface aos dados.</p>
-      <div class="actions">
-        <a class="btn btn-solid" href="#projetos" data-view-link="projetos">Ver projetos</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/lucas-souza-09401a301/" target="_blank" rel="noopener">LinkedIn</a>
+  <header class="intro">
+    <div class="intro-top">
+      <img class="avatar" src="./images/dither/avatar.png" width="240" height="240" alt="Retrato ilustrado de Lucas Souza">
+      <div class="theme-switch" role="group" aria-label="Tema">
+        <button type="button" data-theme-choice="light" aria-label="Tema claro"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+        <button type="button" data-theme-choice="dark" aria-label="Tema escuro"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button>
       </div>
     </div>
-    <p class="home-meta"><span>RJ, Brasil</span><span class="profile-age" hidden></span><span>Full Stack Java na EBAC · formação em andamento</span></p>
+    <h1>Oi, eu sou Lucas Souza</h1>
+    <p class="intro-sub">desenvolvedor júnior no Rio de Janeiro, focado em mobile e full stack</p>
+    <div class="intro-bio">
+      <p>Construo apps do começo ao fim. Hoje cuido do <a class="mark mark-blue" href="./projetos/dialetto/index.html">Dialetto</a>, onde músicos versionam seus projetos, e do <a class="mark mark-pink" href="./projetos/monologue/index.html">Monologue</a>, um diário local-first para iPhone. Também mantenho minha própria <button type="button" class="mark mark-peach" data-open="sheet-infra">infraestrutura</button>, de uma VPS a um celular antigo que virou servidor.</p>
+      <p>Antes do código, trabalhei com comunicação visual, então penso no produto inteiro, não só na tela. Estudo Full Stack Java na <button type="button" class="mark mark-green" data-open="sheet-studies">EBAC</button> e procuro minha primeira vaga.</p>
+    </div>
+  </header>
+
+  <hr class="dots">
+
+  <section class="bento" aria-label="Destaques">
+    <a class="card card-photo" href="./projetos/dialetto/index.html" data-key="d" aria-label="Conhecer o Dialetto">
+      <img class="dither-shot" src="./images/dither/dialetto.png" width="960" height="960" alt="">
+      <img class="real-shot" loading="lazy" decoding="async" src="./images/dialetto-site.webp" width="1440" height="720" alt="Página inicial do Dialetto com o título do produto e a bancada de projetos musicais">
+      <span class="chip">Dialetto</span>
+      <kbd>D</kbd>
+    </a>
+
+    <div class="card card-deck" data-key="p">
+      <p class="card-label">Projetos</p>
+      <button type="button" class="deck" aria-label="Mostrar o próximo projeto">
+        <figure class="deck-card" data-href="./projetos/monologue/index.html"><img src="./images/dither/monologue.png" width="900" height="600" alt="Arte em pixels do Monologue: a estrela vermelha nascendo atrás de um morro florido"><figcaption><span>Monologue</span><span>iOS</span></figcaption></figure>
+        <figure class="deck-card" data-href="https://sonata.ponto.club"><img src="./images/dither/sonata.png" width="900" height="600" alt="Sonata no computador com a biblioteca de gravações e a roda cromática do afinador"><figcaption><span>Sonata</span><span>Web · Mobile</span></figcaption></figure>
+        <figure class="deck-card" data-href="https://octa.ponto.club"><img src="./images/dither/octa.png" width="900" height="600" alt="Octa no computador mostrando uma coleção de vídeos empilhados em 3D"><figcaption><span>Octa</span><span>PWA · Go</span></figcaption></figure>
+        <figure class="deck-card" data-href="https://cmovee.ponto.club"><img src="./images/dither/cmovee.png" width="900" height="600" alt="Bússola do Cmovee, que aponta para onde estão as missões"><figcaption><span>Cmovee</span><span>Web · Mobile</span></figcaption></figure>
+        <figure class="deck-card" data-href="https://bancada.ponto.club"><img src="./images/dither/bancada.png" width="900" height="600" alt="Minha bancada com uma caixa de deck em 3D e o painel com o valor estimado das cartas"><figcaption><span>Minha bancada</span><span>Java · 3D</span></figcaption></figure>
+        <figure class="deck-card" data-href="./projetos/agent-kit/index.html"><img src="./images/dither/agent-kit.png" width="900" height="600" alt="Banner oficial do Agent Kit com suas etapas de trabalho para agentes de código"><figcaption><span>Agent Kit</span><span>IA · CI</span></figcaption></figure>
+      </button>
+      <button type="button" class="card-more" data-open="sheet-projects">Ver todos</button>
+      <kbd>P</kbd>
+    </div>
+
+    <button type="button" class="card card-wide" data-open="sheet-studies" data-key="e">
+      <img class="wide-art" src="./images/dither/estudos.png" width="600" height="600" alt="">
+      <span class="wide-copy">
+        <span class="card-label">Estudos</span>
+        <span class="wide-title">EBAC · Full Stack Java</span>
+        <span class="wide-text">Sete projetos do curso, de landing pages a um sistema bancário em JavaScript.</span>
+        <span class="wide-meta">Em andamento · conclusão em 02.2027</span>
+      </span>
+      <kbd>E</kbd>
+    </button>
   </section>
 
-  <section class="view view-projects" id="projetos" aria-labelledby="projects-title">
-    <span id="selecionados" class="anchor-alias" aria-hidden="true"></span>
-    <div class="view-head">
-      <h2 id="projects-title" class="eyebrow-title">Projetos selecionados</h2>
-      <p class="view-note">Produtos próprios e ferramentas de desenvolvimento.</p>
-    </div>
-    <div class="project-tabs" role="tablist" aria-label="Projetos selecionados">
-      <button type="button" role="tab" id="tab-dialetto" aria-controls="p-dialetto" aria-selected="true">Dialetto</button>
-      <button type="button" role="tab" id="tab-monologue" aria-controls="p-monologue" aria-selected="false">Monologue</button>
-      <button type="button" role="tab" id="tab-sonata" aria-controls="p-sonata" aria-selected="false">Sonata</button>
-      <button type="button" role="tab" id="tab-octa" aria-controls="p-octa" aria-selected="false">Octa</button>
-      <button type="button" role="tab" id="tab-cmovee" aria-controls="p-cmovee" aria-selected="false">Cmovee</button>
-      <button type="button" role="tab" id="tab-bancada" aria-controls="p-bancada" aria-selected="false">Minha bancada</button>
-      <button type="button" role="tab" id="tab-kit" aria-controls="p-kit" aria-selected="false">Agent Kit</button>
-    </div>
-
-    <article class="project-slide" id="p-dialetto" role="tabpanel" aria-labelledby="tab-dialetto">
-      <a class="shot" href="./projetos/dialetto/index.html" aria-label="Conhecer o Dialetto">
-        <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/dialetto-site.png" width="1200" height="600" alt="">
-        <img class="real-shot" loading="lazy" decoding="async" src="./images/dialetto-site.webp" width="1440" height="720" alt="Página inicial do Dialetto com o título do produto e a bancada de projetos musicais">
-      </a>
-      <div class="slide-copy">
-        <p class="slide-index">01 / 07</p>
-        <h3><img src="./project-icons/dialetto.webp" alt="" width="28" height="28">Dialetto</h3>
-        <p class="project-purpose">Versionamento de projetos musicais.</p>
-        <p class="project-stack">React · TypeScript · Supabase · Capacitor</p>
-        <div class="card-links">
-          <a class="case-link" href="./projetos/dialetto/index.html">Explorar o projeto</a>
-          <a class="out-link" href="https://dialetto.club" target="_blank" rel="noopener">Abrir o app</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-slide" id="p-monologue" role="tabpanel" aria-labelledby="tab-monologue">
-      <a class="shot" href="./projetos/monologue/index.html" aria-label="Conhecer o Monologue">
-        <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/monologue.png" width="1200" height="600" alt="">
-        <img class="real-shot pixel-art" loading="lazy" decoding="async" src="./images/monologue.png" width="1200" height="600" alt="Arte em pixels do Monologue: a estrela vermelha nascendo atrás de um morro florido">
-      </a>
-      <div class="slide-copy">
-        <p class="slide-index">02 / 07</p>
-        <h3><img src="./project-icons/monologue.webp" alt="" width="28" height="28">Monologue</h3>
-        <p class="project-purpose">Diário local-first para iPhone.</p>
-        <p class="project-stack">React Native · TypeScript · Swift · SQLite</p>
-        <div class="card-links">
-          <a class="case-link" href="./projetos/monologue/index.html">Explorar o projeto</a>
-          <a class="out-link" href="https://monologo.club" target="_blank" rel="noopener">Site</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-slide" id="p-sonata" role="tabpanel" aria-labelledby="tab-sonata">
-      <a class="shot" href="https://sonata.ponto.club" target="_blank" rel="noopener" aria-label="Abrir o Sonata">
-        <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/sonata.png" width="1200" height="600" alt="">
-        <img class="real-shot" loading="lazy" decoding="async" src="./images/sonata.webp" width="1280" height="640" alt="Sonata no computador com a biblioteca de gravações e a roda cromática do afinador">
-      </a>
-      <div class="slide-copy">
-        <p class="slide-index">03 / 07</p>
-        <h3><span class="project-glyph" aria-hidden="true">♪</span>Sonata</h3>
-        <p class="project-purpose">Um afinador que grava.</p>
-        <p class="project-stack">Svelte · TypeScript · Capacitor · Swift · Kotlin</p>
-        <div class="card-links">
-          <a class="out-link" href="https://sonata.ponto.club" target="_blank" rel="noopener">Abrir o app</a>
-          <a class="out-link" href="https://github.com/lucasouzadev/sonata" target="_blank" rel="noopener">Código</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-slide" id="p-octa" role="tabpanel" aria-labelledby="tab-octa">
-      <a class="shot" href="https://octa.ponto.club" target="_blank" rel="noopener" aria-label="Abrir o Octa">
-        <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/octa.png" width="1200" height="600" alt="">
-        <img class="real-shot" loading="lazy" decoding="async" src="./images/octa.webp" width="1440" height="720" alt="Octa no computador mostrando uma coleção de vídeos empilhados em 3D">
-      </a>
-      <div class="slide-copy">
-        <p class="slide-index">04 / 07</p>
-        <h3><span class="project-glyph" aria-hidden="true">▶</span>Octa</h3>
-        <p class="project-purpose">Biblioteca de vídeos feita só de links.</p>
-        <p class="project-stack">Svelte · TypeScript · PWA · Go</p>
-        <div class="card-links">
-          <a class="out-link" href="https://octa.ponto.club" target="_blank" rel="noopener">Abrir o app</a>
-          <a class="out-link" href="https://github.com/lucasouzadev/octa" target="_blank" rel="noopener">Código</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-slide" id="p-cmovee" role="tabpanel" aria-labelledby="tab-cmovee">
-      <a class="shot" href="https://cmovee.ponto.club" target="_blank" rel="noopener" aria-label="Abrir o Cmovee">
-        <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/cmovee.png" width="1200" height="600" alt="">
-        <img class="real-shot" loading="lazy" decoding="async" src="./images/cmovee.webp" width="860" height="430" alt="Bússola do Cmovee, que aponta para onde estão as missões">
-      </a>
-      <div class="slide-copy">
-        <p class="slide-index">05 / 07</p>
-        <h3><span class="project-glyph" aria-hidden="true">↗</span>Cmovee</h3>
-        <p class="project-purpose">Tarefas como missões num mapa.</p>
-        <p class="project-stack">Svelte · TypeScript · Three.js · Capacitor</p>
-        <div class="card-links">
-          <a class="out-link" href="https://cmovee.ponto.club" target="_blank" rel="noopener">Abrir o app</a>
-          <a class="out-link" href="https://github.com/lucasouzadev/cmovee" target="_blank" rel="noopener">Código</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-slide" id="p-bancada" role="tabpanel" aria-labelledby="tab-bancada">
-      <a class="shot" href="https://bancada.ponto.club" target="_blank" rel="noopener" aria-label="Abrir a Minha bancada">
-        <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/bancada.png" width="1200" height="600" alt="">
-        <img class="real-shot" loading="lazy" decoding="async" src="./images/bancada.webp" width="1440" height="720" alt="Minha bancada com uma caixa de deck em 3D e o painel com o valor estimado das cartas">
-      </a>
-      <div class="slide-copy">
-        <p class="slide-index">06 / 07</p>
-        <h3><span class="project-glyph" aria-hidden="true">◆</span>Minha bancada</h3>
-        <p class="project-purpose">Coleção de cartas em 3D, com API em Java.</p>
-        <p class="project-stack">TypeScript · Three.js · Java · Spring Boot · PostgreSQL</p>
-        <div class="card-links">
-          <a class="out-link" href="https://bancada.ponto.club" target="_blank" rel="noopener">Abrir o app</a>
-          <a class="out-link" href="https://github.com/lucasouzadev/minha_bancada" target="_blank" rel="noopener">Código</a>
-          <a class="out-link" href="https://github.com/lucasouzadev/minha-bancada-api" target="_blank" rel="noopener">API</a>
-        </div>
-      </div>
-    </article>
-
-    <article class="project-slide" id="p-kit" role="tabpanel" aria-labelledby="tab-kit">
-      <a class="shot" href="./projetos/agent-kit/index.html" aria-label="Conhecer o Agent Kit">
-        <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/agent-kit.png" width="1200" height="600" alt="">
-        <img class="real-shot" loading="lazy" decoding="async" src="./images/agent-kit.png" width="1280" height="640" alt="Banner oficial do Agent Kit com suas etapas de trabalho para agentes de código">
-      </a>
-      <div class="slide-copy">
-        <p class="slide-index">07 / 07</p>
-        <h3><span class="project-glyph" aria-hidden="true">⌘</span>Agent Kit</h3>
-        <p class="project-purpose">Um processo verificável para agentes de código.</p>
-        <p class="project-stack">Agent Skills · Hooks · GitHub Actions</p>
-        <div class="card-links">
-          <a class="case-link" href="./projetos/agent-kit/index.html">Explorar o projeto</a>
-          <a class="out-link" href="https://github.com/lucasouzadev/agent-kit-skill" target="_blank" rel="noopener">Código</a>
-        </div>
-      </div>
-    </article>
-  </section>
-
-  <section class="view view-studies" id="estudos" aria-labelledby="studies-title">
-    <div class="view-head">
-      <h2 id="studies-title" class="eyebrow-title">Estudos</h2>
-    </div>
-
-    <div class="study-ebac">
-      <div class="study-head">
-        <h3>EBAC · Full Stack Java</h3>
-        <p>Exercícios e projetos do curso, publicados no meu GitHub.</p>
-      </div>
-      <ul class="ebac-strip">
-        <li><a href="./projetos/ebac-talks/index.html"><span class="strip-n">01</span><strong>EBAC Talks</strong><span>Landing page com contagem regressiva</span><span class="strip-tech">HTML · JavaScript</span></a></li>
-        <li><a href="https://github.com/lucasouzadev/EBAC-Calculadora-de-medias" target="_blank" rel="noopener"><span class="strip-n">02</span><strong>Calculadora de médias</strong><span>Notas, média e aprovação</span><span class="strip-tech">JavaScript</span></a></li>
-        <li><a href="https://github.com/lucasouzadev/EBAC-Bank-System" target="_blank" rel="noopener"><span class="strip-n">03</span><strong>Bank System</strong><span>Depósitos numa conta bancária</span><span class="strip-tech">JavaScript</span></a></li>
-        <li><a href="https://github.com/lucasouzadev/Loja-Virtual" target="_blank" rel="noopener"><span class="strip-n">04</span><strong>Loja virtual</strong><span>Layout de loja, primeiro projeto</span><span class="strip-tech">HTML · CSS</span></a></li>
-        <li><a href="https://github.com/lucasouzadev/Ebac_Bs" target="_blank" rel="noopener"><span class="strip-n">05</span><strong>Página responsiva</strong><span>Layout que se adapta à tela</span><span class="strip-tech">Bootstrap</span></a></li>
-        <li><a href="https://github.com/lucasouzadev/projeto_sass_ebac" target="_blank" rel="noopener"><span class="strip-n">06</span><strong>Introdução ao SASS</strong><span>Estilos com variáveis e aninhamento</span><span class="strip-tech">SASS</span></a></li>
-        <li><a href="https://github.com/lucasouzadev/Cosmopolitano-" target="_blank" rel="noopener"><span class="strip-n">07</span><strong>Cosmopolitano</strong><span>Site institucional do curso</span><span class="strip-tech">HTML · CSS</span></a></li>
+  <section class="bento bento-wide" aria-label="Mais sobre mim">
+    <div class="card card-list" data-key="i">
+      <p class="card-label">Infraestrutura</p>
+      <ul class="plain-list">
+        <li><button type="button" data-open="sheet-infra">VPS com Coolify</button></li>
+        <li><button type="button" data-open="sheet-infra">Celular servidor</button></li>
+        <li><button type="button" data-open="sheet-infra">Domínios e DNS</button></li>
+        <li><button type="button" data-open="sheet-infra">Nuvem e IA</button></li>
       </ul>
+      <kbd>I</kbd>
     </div>
 
-    <div class="study-infra">
-      <div class="study-head">
-        <h3>Infraestrutura própria</h3>
-        <p>Onde meus projetos rodam, montado por mim.</p>
-      </div>
-      <dl class="infra-list">
-        <div><dt>VPS</dt><dd>Ubuntu com Coolify. Deploy em Docker a cada push.</dd></div>
-        <div><dt>Celular servidor</dt><dd>Um celular antigo que virou servidor em casa.</dd></div>
-        <div><dt>Domínios</dt><dd>Registrei o ponto.club e ligo os subdomínios pelo DNS.</dd></div>
-        <div><dt>Nuvem</dt><dd>Cloudflare, Fly.io, Supabase, Neon e Resend.</dd></div>
-        <div><dt>IA</dt><dd>Planejo e reviso com agentes. O CI confere.</dd></div>
-      </dl>
-    </div>
+    <button type="button" class="card card-shelf" data-open="sheet-stack" data-key="f">
+      <span class="card-label">Ferramentas</span>
+      <span class="shelf" aria-hidden="true">
+        <span class="book b1" style="--h: 74%">React</span>
+        <span class="book b2" style="--h: 88%">TypeScript</span>
+        <span class="book b3" style="--h: 64%">Swift</span>
+        <span class="book b4" style="--h: 92%">Java · Spring</span>
+        <span class="book b5" style="--h: 70%">Svelte</span>
+        <span class="book b6" style="--h: 84%">Supabase</span>
+        <span class="book b7" style="--h: 60%">Kotlin</span>
+        <span class="book b8" style="--h: 78%">Docker</span>
+        <span class="book b9" style="--h: 66%">Expo</span>
+        <span class="book b10" style="--h: 86%">Three.js</span>
+        <span class="book b11" style="--h: 58%">Go</span>
+        <span class="book b12" style="--h: 80%">GitHub Actions</span>
+      </span>
+      <kbd>F</kbd>
+    </button>
   </section>
 
-  <section class="view view-about" id="sobre" aria-labelledby="about-title">
-    <div class="view-head">
-      <h2 id="about-title" class="eyebrow-title">Sobre</h2>
-    </div>
-    <div class="about-intro">
-      <p class="about-lede">Busco minha primeira vaga como desenvolvedor júnior, de preferência em mobile ou full stack.</p>
-      <p>Minha experiência em comunicação visual ajuda a conectar a apresentação do produto ao que o negócio precisa comunicar.</p>
-    </div>
-
-    <div class="practice-grid">
-      <div><h3>Java e back-end</h3><p>Java, Spring Boot e PostgreSQL na API da Minha bancada, publicada com Docker numa VPS com Coolify. Supabase no Dialetto e uma API em Go no Octa.</p></div>
-      <div><h3>Interfaces e mobile</h3><p>React, Svelte e TypeScript na web. Capacitor no Dialetto, no Sonata e no Cmovee, e React Native com módulos nativos em Swift no Monologue.</p></div>
-      <div><h3>Qualidade e entrega</h3><p>Git, GitHub Actions e testes com Maestro, Cypress e React Testing Library. Agentes de IA fazem parte do meu processo de implementação e revisão.</p></div>
-    </div>
-
-    <div class="about-grid">
-      <div class="education">
-        <h3>Formação</h3>
-        <ul class="education-list">
-          <li><strong>Desenvolvedor Full Stack Java</strong><span>EBAC · em andamento</span><span>Conclusão prevista em fevereiro de 2027</span></li>
-          <li><strong>Profissão: TI do Zero ao Pro</strong><span>EBAC · certificado de participação · fevereiro de 2025</span></li>
-        </ul>
-        <details class="additional-education"><summary>Formações complementares</summary><ul><li>Administração · Mudes · 2024</li><li>Gestão e Qualidade · Espro · 2022</li><li>Informática Avançada · OnByte · 2018</li></ul></details>
-      </div>
-
-      <div class="activity" aria-labelledby="activity-title">
-        <div class="activity-heading">
-          <h3 id="activity-title">Atividade no GitHub</h3>
-          <a href="https://github.com/lucasouzadev" target="_blank" rel="noopener">Ver perfil</a>
-        </div>
-        <div class="activity-toolbar">
-          <div class="calendar-view" role="group" aria-label="Visualização das contribuições" hidden>
-            <button type="button" data-view="flat" aria-pressed="true">Plano</button>
-            <button type="button" data-view="3d" aria-pressed="false">3D</button>
-          </div>
-        </div>
-        <div class="calendar-scroll" tabindex="0" role="region" aria-label="Calendário de contribuições dos últimos 12 meses">
-          <div id="github-calendar" class="github-calendar" role="img" aria-label="Calendário de contribuições"></div>
-        </div>
-        <p class="calendar-status" hidden>Calendário indisponível no momento. Consulte o perfil para ver as contribuições.</p>
-        <div class="calendar-footer">
-          <span id="calendar-total"></span>
-          <span class="calendar-legend" aria-label="Menos a mais contribuições">Menos
-            <i data-level="0" aria-hidden="true"></i><i data-level="1" aria-hidden="true"></i><i data-level="2" aria-hidden="true"></i><i data-level="3" aria-hidden="true"></i><i data-level="4" aria-hidden="true"></i>
-            Mais
-          </span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="view view-contact" id="contato" aria-labelledby="contact-title">
-    <canvas class="pixel-field pixel-field-quiet" aria-hidden="true"></canvas>
-    <div class="contact-copy">
-      <h2 id="contact-title" class="eyebrow-title">Contato</h2>
-      <p class="contact-lede">Vamos conversar sobre uma vaga.</p>
-      <ul class="contact-links">
-        <li><a href="mailto:lucasouza1975@gmail.com?subject=Vaga"><strong>E-mail</strong><span class="contact-detail">lucasouza1975@gmail.com</span></a></li>
-        <li><a href="https://www.linkedin.com/in/lucas-souza-09401a301/" target="_blank" rel="noopener"><strong>LinkedIn</strong><span class="contact-detail">Lucas Souza</span></a></li>
-        <li><a href="https://github.com/lucasouzadev" target="_blank" rel="noopener"><strong>GitHub</strong><span class="contact-detail">@lucasouzadev</span></a></li>
-      </ul>
-      <p class="contact-place">Rio de Janeiro, Brasil</p>
-    </div>
-  </section>
-
+  <footer class="links" id="contato">
+    <a href="mailto:lucasouza1975@gmail.com?subject=Vaga">lucasouza1975@gmail.com</a>
+    <a href="https://www.linkedin.com/in/lucas-souza-09401a301/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/lucasouzadev" target="_blank" rel="noopener">GitHub</a>
+    <div class="language-picker" hidden><svg class="language-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="portfolio-language" aria-label="Idioma"></select></div>
+  </footer>
 </main>
 
-<nav class="tabbar" aria-label="Seções">
-  <a href="#inicio" data-view-link="inicio"><span class="tab-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Início</span></a>
-  <a href="#projetos" data-view-link="projetos"><span class="tab-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Projetos</span></a>
-  <a href="#estudos" data-view-link="estudos"><span class="tab-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Estudos</span></a>
-  <a href="#sobre" data-view-link="sobre"><span class="tab-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Sobre</span></a>
-  <a href="#contato" data-view-link="contato"><span class="tab-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>Contato</span></a>
-</nav>
+<dialog class="sheet" id="sheet-projects" aria-labelledby="sheet-projects-title">
+  <div class="sheet-head"><h2 id="sheet-projects-title">Projetos</h2><button type="button" class="sheet-close" aria-label="Fechar">×</button></div>
+  <ul class="project-rows">
+    <li><img src="./images/dither/dialetto.png" alt="" width="64" height="64"><div><strong>Dialetto</strong><span>Versionamento de projetos musicais.</span><small>React · TypeScript · Supabase · Capacitor</small></div><nav><a href="./projetos/dialetto/index.html">Explorar o projeto</a><a href="https://dialetto.club" target="_blank" rel="noopener">Abrir o app</a></nav></li>
+    <li><img src="./images/dither/monologue.png" alt="" width="64" height="64"><div><strong>Monologue</strong><span>Diário local-first para iPhone.</span><small>React Native · TypeScript · Swift · SQLite</small></div><nav><a href="./projetos/monologue/index.html">Explorar o projeto</a><a href="https://monologo.club" target="_blank" rel="noopener">Site</a></nav></li>
+    <li><img src="./images/dither/sonata.png" alt="" width="64" height="64"><div><strong>Sonata</strong><span>Um afinador que grava.</span><small>Svelte · TypeScript · Capacitor · Swift · Kotlin</small></div><nav><a href="https://sonata.ponto.club" target="_blank" rel="noopener">Abrir o app</a><a href="https://github.com/lucasouzadev/sonata" target="_blank" rel="noopener">Código</a></nav></li>
+    <li><img src="./images/dither/octa.png" alt="" width="64" height="64"><div><strong>Octa</strong><span>Biblioteca de vídeos feita só de links.</span><small>Svelte · TypeScript · PWA · Go</small></div><nav><a href="https://octa.ponto.club" target="_blank" rel="noopener">Abrir o app</a><a href="https://github.com/lucasouzadev/octa" target="_blank" rel="noopener">Código</a></nav></li>
+    <li><img src="./images/dither/cmovee.png" alt="" width="64" height="64"><div><strong>Cmovee</strong><span>Tarefas como missões num mapa.</span><small>Svelte · TypeScript · Three.js · Capacitor</small></div><nav><a href="https://cmovee.ponto.club" target="_blank" rel="noopener">Abrir o app</a><a href="https://github.com/lucasouzadev/cmovee" target="_blank" rel="noopener">Código</a></nav></li>
+    <li><img src="./images/dither/bancada.png" alt="" width="64" height="64"><div><strong>Minha bancada</strong><span>Coleção de cartas em 3D, com API em Java.</span><small>TypeScript · Three.js · Java · Spring Boot · PostgreSQL</small></div><nav><a href="https://bancada.ponto.club" target="_blank" rel="noopener">Abrir o app</a><a href="https://github.com/lucasouzadev/minha-bancada-api" target="_blank" rel="noopener">API</a></nav></li>
+    <li><img src="./images/dither/agent-kit.png" alt="" width="64" height="64"><div><strong>Agent Kit</strong><span>Um processo verificável para agentes de código.</span><small>Agent Skills · Hooks · GitHub Actions</small></div><nav><a href="./projetos/agent-kit/index.html">Explorar o projeto</a><a href="https://github.com/lucasouzadev/agent-kit-skill" target="_blank" rel="noopener">Código</a></nav></li>
+  </ul>
+</dialog>
+
+<dialog class="sheet" id="sheet-studies" aria-labelledby="sheet-studies-title">
+  <div class="sheet-head"><h2 id="sheet-studies-title">Estudos</h2><button type="button" class="sheet-close" aria-label="Fechar">×</button></div>
+  <p class="sheet-lede">Exercícios e projetos do curso, publicados no meu GitHub.</p>
+  <ul class="study-rows">
+    <li><a href="./projetos/ebac-talks/index.html"><strong>EBAC Talks</strong><span>Landing page com contagem regressiva</span><small>HTML · JavaScript</small></a></li>
+    <li><a href="https://github.com/lucasouzadev/EBAC-Calculadora-de-medias" target="_blank" rel="noopener"><strong>Calculadora de médias</strong><span>Notas, média e aprovação</span><small>JavaScript</small></a></li>
+    <li><a href="https://github.com/lucasouzadev/EBAC-Bank-System" target="_blank" rel="noopener"><strong>Bank System</strong><span>Depósitos numa conta bancária</span><small>JavaScript</small></a></li>
+    <li><a href="https://github.com/lucasouzadev/Loja-Virtual" target="_blank" rel="noopener"><strong>Loja virtual</strong><span>Layout de loja, primeiro projeto</span><small>HTML · CSS</small></a></li>
+    <li><a href="https://github.com/lucasouzadev/Ebac_Bs" target="_blank" rel="noopener"><strong>Página responsiva</strong><span>Layout que se adapta à tela</span><small>Bootstrap</small></a></li>
+    <li><a href="https://github.com/lucasouzadev/projeto_sass_ebac" target="_blank" rel="noopener"><strong>Introdução ao SASS</strong><span>Estilos com variáveis e aninhamento</span><small>SASS</small></a></li>
+    <li><a href="https://github.com/lucasouzadev/Cosmopolitano-" target="_blank" rel="noopener"><strong>Cosmopolitano</strong><span>Site institucional do curso</span><small>HTML · CSS</small></a></li>
+  </ul>
+  <h3 class="sheet-sub">Formação</h3>
+  <ul class="plain-rows">
+    <li><strong>Desenvolvedor Full Stack Java</strong><span>EBAC · em andamento</span><span>Conclusão prevista em fevereiro de 2027</span></li>
+    <li><strong>Profissão: TI do Zero ao Pro</strong><span>EBAC · certificado de participação · fevereiro de 2025</span></li>
+  </ul>
+</dialog>
+
+<dialog class="sheet" id="sheet-infra" aria-labelledby="sheet-infra-title">
+  <div class="sheet-head"><h2 id="sheet-infra-title">Infraestrutura própria</h2><button type="button" class="sheet-close" aria-label="Fechar">×</button></div>
+  <p class="sheet-lede">Onde meus projetos rodam, montado por mim.</p>
+  <dl class="plain-rows">
+    <div><dt>VPS</dt><dd>Servidor Ubuntu na Hostinger com Coolify. Cada push no GitHub vira um deploy em Docker, com HTTPS automático. É onde roda a API Java da Minha bancada.</dd></div>
+    <div><dt>Celular servidor</dt><dd>Transformei um celular antigo num servidor que fica ligado em casa.</dd></div>
+    <div><dt>Rede e domínios</dt><dd>Registrei o ponto.club e ligo cada subdomínio pelo DNS. Configuro CORS, variáveis de ambiente e acesso do GitHub só aos repositórios que cada serviço precisa.</dd></div>
+    <div><dt>Nuvem</dt><dd>Cloudflare para domínios, Workers e R2. Fly.io no worker de áudio do Dialetto. Supabase, Neon, Render e Resend.</dd></div>
+    <div><dt>IA</dt><dd>Programo com agentes de IA: planejo com eles, reviso o que fazem e acompanho os testes no CI. O Agent Kit organiza esse processo.</dd></div>
+  </dl>
+</dialog>
+
+<dialog class="sheet" id="sheet-stack" aria-labelledby="sheet-stack-title">
+  <div class="sheet-head"><h2 id="sheet-stack-title">Como trabalho</h2><button type="button" class="sheet-close" aria-label="Fechar">×</button></div>
+  <dl class="plain-rows">
+    <div><dt>Java e back-end</dt><dd>Java, Spring Boot e PostgreSQL na API da Minha bancada, publicada com Docker numa VPS com Coolify. Supabase no Dialetto e uma API em Go no Octa.</dd></div>
+    <div><dt>Interfaces e mobile</dt><dd>React, Svelte e TypeScript na web. Capacitor no Dialetto, no Sonata e no Cmovee, e React Native com módulos nativos em Swift no Monologue.</dd></div>
+    <div><dt>Qualidade e entrega</dt><dd>Git, GitHub Actions e testes com Maestro, Cypress e React Testing Library. Agentes de IA fazem parte do meu processo de implementação e revisão.</dd></div>
+  </dl>
+</dialog>
 </body>
 </html>

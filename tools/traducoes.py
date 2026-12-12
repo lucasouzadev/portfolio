@@ -370,6 +370,59 @@ T = {
         "Планирую и проверяю с агентами. CI подтверждает.", "我和智能体一起规划和审查，CI 负责检验。", "エージェントと計画・レビューし、CI で確認します。"),
     "Vamos conversar sobre uma vaga.": (
         "Let's talk about a role.", "Hablemos de una vacante.", "Давайте обсудим вакансию.", "聊聊工作机会吧。", "求人についてお話ししましょう。"),
+    # Layout com bio e cards (dez. 2026).
+    "Tema": ("Theme", "Tema", "Тема", "主题", "テーマ"),
+    "Tema claro": ("Light theme", "Tema claro", "Светлая тема", "浅色主题", "ライトテーマ"),
+    "Tema escuro": ("Dark theme", "Tema oscuro", "Тёмная тема", "深色主题", "ダークテーマ"),
+    "Oi, eu sou Lucas Souza": ("Hi, I'm Lucas Souza", "Hola, soy Lucas Souza", "Привет, я Лукас Соуза", "你好，我是 Lucas Souza", "こんにちは、Lucas Souza です"),
+    "desenvolvedor júnior no Rio de Janeiro, focado em mobile e full stack": (
+        "a junior developer in Rio de Janeiro, focused on mobile and full stack",
+        "desarrollador junior en Río de Janeiro, enfocado en mobile y full stack",
+        "junior-разработчик из Рио-де-Жанейро, мобильная и full-stack-разработка",
+        "里约热内卢的初级开发者，专注移动端与全栈",
+        "リオデジャネイロのジュニア開発者。モバイルとフルスタックが中心です"),
+    "Construo apps do começo ao fim. Hoje cuido do": (
+        "I build apps from start to finish. Right now I work on", "Construyo apps de principio a fin. Hoy me ocupo de",
+        "Делаю приложения от начала до конца. Сейчас занимаюсь", "我从头到尾开发应用。目前我负责", "アプリを最初から最後まで作っています。今取り組んでいるのは"),
+    ", onde músicos versionam seus projetos, e do": (
+        ", where musicians version their projects, and", ", donde los músicos versionan sus proyectos, y de",
+        ", где музыканты ведут версии своих проектов, и", "（音乐人在这里管理项目版本）和", "（ミュージシャンがプロジェクトをバージョン管理する場所）と"),
+    ", um diário local-first para iPhone. Também mantenho minha própria": (
+        ", a local-first journal for iPhone. I also run my own", ", un diario local-first para iPhone. También mantengo mi propia",
+        " — local-first-дневником для iPhone. Ещё поддерживаю собственную", "（一款 local-first 的 iPhone 日记）。我也维护自己的",
+        "（iPhone 向けのローカルファーストな日記）。自前の"),
+    "infraestrutura": ("infrastructure", "infraestructura", "инфраструктуру", "基础设施", "インフラ"),
+    ", de uma VPS a um celular antigo que virou servidor.": (
+        ", from a VPS to an old phone turned server.", ", de un VPS a un celular viejo convertido en servidor.",
+        ": от VPS до старого телефона, ставшего сервером.", "，从 VPS 到一部改成服务器的旧手机。", "も運用しています。VPS から、サーバーにした古いスマホまで。"),
+    "Antes do código, trabalhei com comunicação visual, então penso no produto inteiro, não só na tela. Estudo Full Stack Java na": (
+        "Before code, I worked in visual communication, so I think about the whole product, not just the screen. I study Full Stack Java at",
+        "Antes del código trabajé en comunicación visual, así que pienso en el producto entero, no solo en la pantalla. Estudio Full Stack Java en",
+        "До программирования я работал в визуальных коммуникациях, поэтому думаю о продукте целиком, а не только об экране. Изучаю Full Stack Java в",
+        "写代码之前我做过视觉传达，所以我会考虑整个产品，而不只是界面。我正在学习 Full Stack Java，就读于",
+        "コードの前はビジュアルコミュニケーションの仕事をしていたので、画面だけでなくプロダクト全体を考えます。Full Stack Java を学んでいる学校は"),
+    "e procuro minha primeira vaga.": (
+        "and I'm looking for my first role.", "y busco mi primer empleo.", "и ищу первую работу.", "，正在寻找第一份工作。", "で、最初の仕事を探しています。"),
+    "Destaques": ("Highlights", "Destacados", "Главное", "精选", "ハイライト"),
+    "Mostrar o próximo projeto": ("Show the next project", "Mostrar el siguiente proyecto", "Показать следующий проект", "显示下一个项目", "次のプロジェクトを表示"),
+    "Ver todos": ("See all", "Ver todos", "Все проекты", "查看全部", "すべて見る"),
+    "Sete projetos do curso, de landing pages a um sistema bancário em JavaScript.": (
+        "Seven course projects, from landing pages to a banking system in JavaScript.",
+        "Siete proyectos del curso, de landing pages a un sistema bancario en JavaScript.",
+        "Семь учебных проектов: от лендингов до банковской системы на JavaScript.",
+        "七个课程项目，从落地页到 JavaScript 银行系统。",
+        "講座の7つのプロジェクト。ランディングページから JavaScript の銀行システムまで。"),
+    "Em andamento · conclusão em 02.2027": (
+        "In progress · finishing 02.2027", "En curso · termina en 02.2027", "В процессе · окончание 02.2027", "进行中 · 2027.02 结业", "受講中 · 2027.02 修了予定"),
+    "Mais sobre mim": ("More about me", "Más sobre mí", "Обо мне подробнее", "更多关于我", "もっと詳しく"),
+    "Infraestrutura": ("Infrastructure", "Infraestructura", "Инфраструктура", "基础设施", "インフラ"),
+    "VPS com Coolify": ("VPS with Coolify", "VPS con Coolify", "VPS с Coolify", "VPS + Coolify", "Coolify の VPS"),
+    "Domínios e DNS": ("Domains and DNS", "Dominios y DNS", "Домены и DNS", "域名与 DNS", "ドメインと DNS"),
+    "Nuvem e IA": ("Cloud and AI", "Nube e IA", "Облако и ИИ", "云与 AI", "クラウドと AI"),
+    "Ferramentas": ("Tools", "Herramientas", "Инструменты", "工具", "ツール"),
+    "Fechar": ("Close", "Cerrar", "Закрыть", "关闭", "閉じる"),
+    "Web · Mobile": ("Web · Mobile", "Web · Mobile", "Веб · мобильные", "Web · 移动端", "Web · モバイル"),
+    "IA · CI": ("AI · CI", "IA · CI", "ИИ · CI", "AI · CI", "AI · CI"),
 }
 
 DYNAMIC_AND_KEPT = {"language", "gesture", "canvas", "height", "count_one", "count_other", "profile_age"}

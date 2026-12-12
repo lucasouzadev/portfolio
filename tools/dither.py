@@ -1,13 +1,13 @@
-"""Gera as versões em dithering das capturas do portfólio.
+"""Gera as imagens em dithering do portfólio.
 
 Por quê: o dithering ordenado (matriz de Bayer) troca os tons da imagem por um
-padrão de pontos com poucas cores. Aqui são três tons da identidade (fundo
-escuro, lilás e quase branco). Reduzimos a imagem antes e ampliamos sem
-suavizar, para os pontos ficarem visíveis, como nas referências.
+padrão de pontos com só duas cores. Reduzimos a imagem antes e ampliamos sem
+suavizar, para os pontos ficarem visíveis. Cada card tem seu par de cores.
 Rode `python3 tools/dither.py` na raiz do repositório.
 """
+import math
 import pathlib
-from PIL import Image, ImageOps, ImageEnhance
+from PIL import Image, ImageOps, ImageEnhance, ImageDraw, ImageFilter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent / "src" / "dist" / "images"
 OUT = ROOT / "dither"
@@ -19,54 +19,76 @@ BAYER8 = [
     [10, 58, 6, 54, 9, 57, 5, 53], [42, 26, 38, 22, 41, 25, 37, 21],
 ]
 
-# Mesmos tons de ponto.css: --paper, --accent e --ink.
-PALETTE = ["#121218", "#7c7ef2", "#ececfd"]
+# (escuro, claro)
+PALETTES = {
+    "azul": ("#1d2bd8", "#eef0fb"),
+    "tinta": ("#18181b", "#ecebe7"),
+    "vermelho": ("#d8341b", "#f3e9de"),
+    "rosa": ("#2b1252", "#f7dbe7"),
+    "verde": ("#0f5132", "#e3f4e8"),
+}
 
+# (arquivo de origem, paleta, largura, altura, ponto, contraste, nome de saída)
 JOBS = [
-    # (arquivo, largura final, tamanho do ponto, contraste)
-    ("dialetto-site.webp", 1200, 3, 1.4),
-    ("monologue.png", 1200, 4, 1.6),
-    ("sonata.webp", 1200, 3, 1.5),
-    ("octa.webp", 1200, 3, 1.5),
-    ("cmovee.webp", 1200, 3, 1.4),
-    ("bancada.webp", 1200, 3, 1.5),
-    ("agent-kit.png", 1200, 3, 1.3),
+    ("dialetto-site.webp", "azul", 960, 960, 3, 1.4, "dialetto.png"),
+    ("lucas-avatar.webp", "tinta", 240, 240, 3, 1.3, "avatar.png"),
+    ("monologue.png", "rosa", 900, 600, 4, 1.8, "monologue.png"),
+    ("sonata.webp", "azul", 900, 600, 3, 1.5, "sonata.png"),
+    ("octa.webp", "rosa", 900, 600, 3, 1.5, "octa.png"),
+    ("cmovee.webp", "vermelho", 900, 600, 3, 1.4, "cmovee.png"),
+    ("bancada.webp", "tinta", 900, 600, 3, 1.5, "bancada.png"),
+    ("agent-kit.png", "vermelho", 900, 600, 3, 1.3, "agent-kit.png"),
 ]
 
 
-def hex_rgb(h):
-    return tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
-
-
-def dither(src, width, cell, contrast):
-    im = Image.open(ROOT / src).convert("RGB")
-    h = round(width * im.height / im.width)
-    small = im.resize((width // cell, h // cell), Image.LANCZOS)
+def dither_image(im, palette, width, height, cell, contrast):
+    im = ImageOps.fit(im.convert("RGB"), (width, height), centering=(0.5, 0.3))
+    small = im.resize((width // cell, height // cell), Image.LANCZOS)
     g = ImageEnhance.Contrast(ImageOps.grayscale(small)).enhance(contrast)
     g = ImageOps.autocontrast(g, cutoff=1)
-    steps = len(PALETTE) - 1
-    colors = [hex_rgb(c) for c in PALETTE]
-    out = Image.new("RGB", g.size)
-    px, op = g.load(), out.load()
+    px = g.load()
+    out = Image.new("1", g.size)
+    op = out.load()
     for y in range(g.height):
         for x in range(g.width):
-            v = px[x, y] / 255 * steps
-            base = int(v)
-            frac = v - base
-            t = (BAYER8[y % 8][x % 8] + 0.5) / 64
-            level = min(steps, base + (1 if frac > t else 0))
-            op[x, y] = colors[level]
-    out = out.resize((g.width * cell, g.height * cell), Image.NEAREST)
-    return out.convert("P", palette=Image.ADAPTIVE, colors=len(PALETTE))
+            op[x, y] = 255 if px[x, y] > (BAYER8[y % 8][x % 8] + 0.5) * 4 else 0
+    dark, light = PALETTES[palette]
+    duo = ImageOps.colorize(out.convert("L"), dark, light)
+    duo = duo.resize((g.width * cell, g.height * cell), Image.NEAREST)
+    return duo.convert("P", palette=Image.ADAPTIVE, colors=2)
+
+
+def sphere(size=600):
+    """Uma esfera com luz de lado, para o card de Estudos (como o olho da referência)."""
+    im = Image.new("L", (size, size), 255)
+    d = ImageDraw.Draw(im)
+    r = size * 0.36
+    cx, cy = size * 0.5, size * 0.52
+    for y in range(size):
+        for x in range(size):
+            dx, dy = (x - cx) / r, (y - cy) / r
+            dist = dx * dx + dy * dy
+            if dist <= 1:
+                z = math.sqrt(1 - dist)
+                light = max(0, -0.55 * dx - 0.45 * dy + 0.7 * z)
+                im.putpixel((x, y), int(40 + 215 * light ** 1.4))
+    # pupila
+    d.ellipse((cx - r * 0.95, cy - r * 0.55, cx - r * 0.15, cy + r * 0.35), fill=30)
+    d.ellipse((cx - r * 0.7, cy - r * 0.35, cx - r * 0.45, cy - r * 0.1), fill=235)
+    return im.filter(ImageFilter.GaussianBlur(2)).convert("RGB")
 
 
 def main():
     OUT.mkdir(exist_ok=True)
-    for src, w, cell, c in JOBS:
-        img = dither(src, w, cell, c)
-        name = pathlib.Path(src).stem + ".png"
+    for old in OUT.glob("*.png"):
+        old.unlink()
+    for src, pal, w, h, cell, c, name in JOBS:
+        img = dither_image(Image.open(ROOT / src), pal, w, h, cell, c)
         img.save(OUT / name, optimize=True)
         print(name, img.size)
+    img = dither_image(sphere(), "rosa", 600, 600, 4, 1.1)
+    img.save(OUT / "estudos.png", optimize=True)
+    print("estudos.png", img.size)
 
 
 if __name__ == "__main__":
