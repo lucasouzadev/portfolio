@@ -56,6 +56,12 @@ button { color: inherit; background: none; border: 0; padding: 0; cursor: pointe
 .intro-bio { margin-top: 30px; display: grid; gap: 20px; }
 .intro-bio p { font-size: 17px; line-height: 1.75; color: var(--muted); }
 .mark {
+  display: inline;
+  height: auto;
+  min-height: 0;
+  line-height: inherit;
+  vertical-align: baseline;
+  cursor: pointer;
   font: inherit;
   color: var(--ink);
   padding: 1px 4px;
