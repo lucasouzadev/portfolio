@@ -51,6 +51,7 @@ function openSheet(id) {
 for (const trigger of document.querySelectorAll("[data-open]")) {
   trigger.addEventListener("click", event => {
     event.stopPropagation();
+    if (trigger.matches("a")) event.preventDefault();
     openSheet(trigger.dataset.open);
   });
 }
