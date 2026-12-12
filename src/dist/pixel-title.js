@@ -3,7 +3,7 @@
 // o canvas é só um efeito por cima, desligado quando o sistema pede menos movimento.
 const word = document.querySelector(".pixel-word");
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-const palette = ["#1d2bd8", "#111111", "#df3a1e", "#3c49df", "#7a84ea", "#2b1252"];
+const palette = ["#8c8ef5", "#b9baf9", "#e3e3fd", "#6466e6", "#a5a6f8", "#ffffff"];
 let canvas;
 let frame = 0;
 
@@ -87,4 +87,5 @@ if (word) {
   start();
   word.addEventListener("pointerenter", draw);
   document.addEventListener("portfolio:language", draw);
+  document.addEventListener("portfolio:view", event => { if (event.detail === "inicio") draw(); });
 }

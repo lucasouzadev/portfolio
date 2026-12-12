@@ -340,6 +340,36 @@ T = {
         "Пишу код с ИИ-агентами: планирую с ними, проверяю их работу и слежу за тестами в CI. Agent Kit упорядочивает этот процесс.",
         "我和 AI 智能体一起编程：一起规划，审查它们的产出，并在 CI 中跟进测试。Agent Kit 用来组织这个流程。",
         "AI エージェントと一緒に開発しています。計画を立て、成果をレビューし、CI のテストを確認します。その流れを整理するのが Agent Kit です。"),
+    # Reformulação com menu (dez. 2026).
+    "Seções": ("Sections", "Secciones", "Разделы", "栏目", "セクション"),
+    "Projetos": ("Projects", "Proyectos", "Проекты", "项目", "プロジェクト"),
+    "Sobre": ("About", "Sobre mí", "Обо мне", "关于", "プロフィール"),
+    "Início": ("Home", "Inicio", "Главная", "首页", "ホーム"),
+    "Ver projetos": ("See projects", "Ver proyectos", "Смотреть проекты", "查看项目", "プロジェクトを見る"),
+    "Construo apps web e mobile, da interface aos dados.": (
+        "I build web and mobile apps, from the interface to the data.",
+        "Construyo apps web y mobile, de la interfaz a los datos.",
+        "Делаю веб- и мобильные приложения — от интерфейса до данных.",
+        "我开发 Web 和移动应用，从界面到数据。",
+        "Web とモバイルのアプリを、インターフェースからデータまで作っています。"),
+    "Ubuntu com Coolify. Deploy em Docker a cada push.": (
+        "Ubuntu with Coolify. A Docker deploy on every push.", "Ubuntu con Coolify. Deploy con Docker en cada push.",
+        "Ubuntu с Coolify. Деплой в Docker при каждом push.", "Ubuntu + Coolify，每次推送都用 Docker 部署。", "Ubuntu と Coolify。push ごとに Docker でデプロイ。"),
+    "Um celular antigo que virou servidor em casa.": (
+        "An old phone turned into a server at home.", "Un celular viejo convertido en servidor en casa.",
+        "Старый телефон, ставший домашним сервером.", "一部旧手机改成的家用服务器。", "古いスマホを家のサーバーにしました。"),
+    "Domínios": ("Domains", "Dominios", "Домены", "域名", "ドメイン"),
+    "Registrei o ponto.club e ligo os subdomínios pelo DNS.": (
+        "I registered ponto.club and point the subdomains through DNS.", "Registré ponto.club y conecto los subdominios por DNS.",
+        "Зарегистрировал ponto.club и подключаю поддомены через DNS.", "我注册了 ponto.club，并通过 DNS 连接子域名。", "ponto.club を登録し、サブドメインを DNS でつないでいます。"),
+    "Cloudflare, Fly.io, Supabase, Neon e Resend.": (
+        "Cloudflare, Fly.io, Supabase, Neon and Resend.", "Cloudflare, Fly.io, Supabase, Neon y Resend.",
+        "Cloudflare, Fly.io, Supabase, Neon и Resend.", "Cloudflare、Fly.io、Supabase、Neon 和 Resend。", "Cloudflare、Fly.io、Supabase、Neon、Resend。"),
+    "Planejo e reviso com agentes. O CI confere.": (
+        "I plan and review with agents. CI checks the result.", "Planifico y reviso con agentes. El CI lo comprueba.",
+        "Планирую и проверяю с агентами. CI подтверждает.", "我和智能体一起规划和审查，CI 负责检验。", "エージェントと計画・レビューし、CI で確認します。"),
+    "Vamos conversar sobre uma vaga.": (
+        "Let's talk about a role.", "Hablemos de una vacante.", "Давайте обсудим вакансию.", "聊聊工作机会吧。", "求人についてお話ししましょう。"),
 }
 
 DYNAMIC_AND_KEPT = {"language", "gesture", "canvas", "height", "count_one", "count_other", "profile_age"}
