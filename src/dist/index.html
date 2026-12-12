@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Lucas Souza. Desenvolvimento full stack com foco em Java. Conheça Dialetto, Monologue e Agent Kit.">
+<meta name="theme-color" content="#fff7ec">
+<title>Lucas Souza · Desenvolvimento e projetos</title>
+<link rel="icon" href="./identity-mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./case-base.css">
+<link rel="stylesheet" href="./parallel.css">
+<link rel="stylesheet" href="./identity.css">
+
+<script type="module" src="./github-calendar.js"></script>
+<script type="module" src="./circuit-field.js"></script>
+</head>
+<body>
+<main class="portfolio" id="inicio">
+  <header class="hero">
+    <div class="profile-header">
+      <div class="profile-identity">
+        <img class="profile-avatar" src="./images/lucas-avatar.webp" width="60" height="60" alt="Retrato ilustrado de Lucas Souza">
+        <span class="profile-name">Lucas Souza</span>
+        <p class="profile-meta"><span>RJ, Brasil</span><span class="profile-age" hidden></span></p>
+      </div>
+      <div class="language-picker" hidden><svg class="language-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="portfolio-language" aria-label="Idioma"></select></div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="pinwheel-stage"><canvas id="circuit-field" width="960" height="312"></canvas></div>
+    </div>
+    <div class="hero-copy">
+    <h1>Desenvolvimento full stack.<br><span>Foco em Java.</span></h1>
+    <p class="hero-description">Construo produtos web e mobile, da interface aos dados. Meus projetos exploram música, organização de ideias e ferramentas para quem desenvolve.</p>
+    <div class="hero-actions">
+      <a class="action-primary" href="https://www.linkedin.com/in/lucas-souza-09401a301/">LinkedIn</a>
+      <a href="#contato">Entrar em contato</a>
+    </div>
+    <p class="education-note">Full Stack Java na EBAC · formação em andamento</p>
+    </div>
+  </header>
+
+  <section class="selected" id="selecionados" aria-labelledby="selected-title">
+    <div class="section-intro"><h2 id="selected-title">Projetos selecionados</h2><p>Produtos próprios e ferramentas de desenvolvimento.</p></div>
+
+    <article class="lead-project">
+      <a class="product-visual dialetto-visual" href="./projetos/dialetto/index.html" aria-label="Conhecer o Dialetto">
+        <img loading="lazy" decoding="async" src="./images/dialetto.webp" width="2400" height="1700" alt="Interface do Dialetto com uma coleção de projetos musicais e suas capas">
+      </a>
+      <div class="lead-copy">
+        <div class="project-heading"><img src="./project-icons/dialetto.webp" alt="" width="34" height="34"><h3>Dialetto</h3></div>
+        <p class="project-purpose">Versionamento de projetos musicais.</p>
+        <p>Organização de projetos, versões de áudio e compartilhamento de trabalhos em andamento.</p>
+        <dl class="project-facts">
+          <div><dt>Minha atuação</dt><dd>Concepção e desenvolvimento full stack</dd></div>
+          <div><dt>Construção</dt><dd>React · Go · Supabase · Capacitor</dd></div>
+        </dl>
+        <a class="case-link" href="./projetos/dialetto/index.html">Explorar o projeto</a>
+      </div>
+    </article>
+
+    <div class="featured-pair">
+      <article class="featured-project">
+        <a class="product-visual monologue-visual" href="./projetos/monologue/index.html" aria-label="Conhecer o Monologue">
+          <img loading="lazy" decoding="async" src="./images/monologue-motion.jpg" width="1600" height="448" alt="Sequência de teste no iOS mostrando o menu de uma conversa e a abertura das notas no Monologue">
+          <span class="visual-caption">Registro de teste · iOS · out. 2026</span>
+        </a>
+        <div class="project-heading"><img src="./project-icons/monologue.webp" alt="" width="32" height="32"><h3>Monologue</h3></div>
+        <p class="project-purpose">Notas em formato de conversa.</p>
+        <p>Notas em conversas, busca e persistência local. Atenção à edição, ao teclado e aos fluxos de leitura.</p>
+        <p class="project-stack">React Native · TypeScript · SQLite</p>
+        <a class="case-link" href="./projetos/monologue/index.html">Explorar o projeto</a>
+      </article>
+      <article class="featured-project">
+        <a class="product-visual kit-visual" href="./projetos/agent-kit/index.html" aria-label="Conhecer o Agent Kit">
+          <img loading="lazy" decoding="async" src="./images/agent-kit.png" width="1280" height="640" alt="Banner oficial do Agent Kit com suas etapas de trabalho para agentes de código">
+        </a>
+        <div class="project-heading"><span class="kit-mark" aria-hidden="true">⌘</span><h3>Agent Kit</h3></div>
+        <p class="project-purpose">Um processo verificável para agentes de código.</p>
+        <p>Skills, hooks e documentação para organizar planejamento, implementação, revisão e acompanhamento do CI.</p>
+        <p class="project-stack">Agent Skills · Hooks · GitHub Actions</p>
+        <a class="case-link" href="./projetos/agent-kit/index.html">Explorar o projeto</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="more-work" aria-labelledby="other-title">
+    <h2 id="other-title">Em desenvolvimento e estudos</h2>
+    <ul class="work-list">
+      <li><a href="./projetos/arke/index.html"><span><strong>Arke</strong><span>Planejamento de viagens com SwiftUI e Kotlin. Fundação nativa em desenvolvimento.</span></span><span class="work-type">Código aberto</span></a></li>
+      <li><a href="./projetos/ebac-talks/index.html"><span><strong>EBAC Talks</strong><span>Landing page de evento com contagem regressiva em JavaScript.</span></span><span class="work-type">Estudo de front-end</span></a></li>
+      <li><a href="./projetos/pokemon-tcg/index.html"><span><strong>Pokémon TCG Web</strong><span>Exploração, busca e apresentação de um catálogo de cartas.</span></span><span class="work-type">Projeto de estudo</span></a></li>
+    </ul>
+  </section>
+
+  <section class="practice" aria-labelledby="practice-title">
+    <h2 id="practice-title">Como trabalho</h2>
+    <div class="practice-grid">
+      <div><h3>Java e back-end</h3><p>Foco em Java, Spring Boot, SQL e JPA na formação. Prática com APIs em Go e TypeScript, Supabase e PostgreSQL.</p></div>
+      <div><h3>Interfaces e mobile</h3><p>React, TypeScript e Capacitor. React Native no Monologue e bases nativas em SwiftUI e Kotlin no Arke.</p></div>
+      <div><h3>Qualidade e entrega</h3><p>Git, GitHub Actions e testes com Maestro, Cypress e React Testing Library. Agentes de IA fazem parte do meu processo de implementação e revisão.</p></div>
+    </div>
+  </section>
+
+    <section class="activity" aria-labelledby="activity-title">
+      <div class="activity-heading">
+        <h2 id="activity-title">Atividade no GitHub</h2>
+        <a href="https://github.com/lucasouzadev" target="_blank" rel="noopener">Ver perfil</a>
+      </div>
+      <div class="activity-toolbar">
+        <div class="calendar-view" role="group" aria-label="Visualização das contribuições" hidden>
+          <button type="button" data-view="flat" aria-pressed="true">Plano</button>
+          <button type="button" data-view="3d" aria-pressed="false">3D</button>
+        </div>
+      </div>
+      <div class="calendar-scroll" tabindex="0" role="region" aria-label="Calendário de contribuições dos últimos 12 meses">
+        <div id="github-calendar" class="github-calendar" role="img" aria-label="Calendário de contribuições"></div>
+      </div>
+      <p class="calendar-status" hidden>Calendário indisponível no momento. Consulte o perfil para ver as contribuições.</p>
+      <div class="calendar-footer">
+        <span id="calendar-total"></span>
+        <span class="calendar-legend" aria-label="Menos a mais contribuições">Menos
+          <i data-level="0" aria-hidden="true"></i><i data-level="1" aria-hidden="true"></i><i data-level="2" aria-hidden="true"></i><i data-level="3" aria-hidden="true"></i><i data-level="4" aria-hidden="true"></i>
+          Mais
+        </span>
+      </div>
+    </section>
+
+
+  <section class="background" aria-labelledby="background-title">
+    <div>
+      <h2 id="background-title">Formação</h2>
+      <ul class="education-list">
+        <li><h3>Desenvolvedor Full Stack Java</h3><p>EBAC · em andamento<br>Conclusão prevista em fevereiro de 2027</p></li>
+        <li><h3>Profissão: TI do Zero ao Pro</h3><p>EBAC · certificado de participação · fevereiro de 2025</p></li>
+      </ul>
+      <details class="additional-education"><summary>Formações complementares</summary><ul><li>Administração · Mudes · 2024</li><li>Gestão e Qualidade · Espro · 2022</li><li>Informática Avançada · OnByte · 2018</li></ul></details>
+    </div>
+    <div class="freelance">
+      <h2>Vamos construir algo?</h2>
+      <p>Estou aberto a projetos freelance de sites, landing pages e interfaces responsivas.</p>
+      <p>Minha experiência em comunicação visual ajuda a conectar a apresentação do produto ao que o negócio precisa comunicar.</p>
+      <a class="case-link" href="mailto:lucasouza1975@gmail.com?subject=Projeto%20freelance">Conversar sobre um projeto</a>
+    </div>
+  </section>
+    <footer class="contact" id="contato" aria-labelledby="contact-title">
+      <div class="contact-heading">
+        <h2 id="contact-title">Contato</h2>
+        <p>Rio de Janeiro, Brasil</p>
+      </div>
+      <ul class="contact-links">
+        <li><a href="https://github.com/lucasouzadev" target="_blank" rel="noopener">
+          <strong>GitHub</strong><span class="contact-detail">@lucasouzadev</span>
+        </a></li>
+        <li><a href="https://www.linkedin.com/in/lucas-souza-09401a301/" target="_blank" rel="noopener">
+          <strong>LinkedIn</strong><span class="contact-detail">Lucas Souza</span>
+        </a></li>
+        <li><a href="mailto:lucasouza1975@gmail.com">
+          <strong>E-mail</strong><span class="contact-detail">lucasouza1975@gmail.com</span>
+        </a></li>
+      </ul>
+    </footer>
+
+</main>
+</body>
+</html>
