@@ -3,7 +3,7 @@
 // o canvas é só um efeito por cima, desligado quando o sistema pede menos movimento.
 const word = document.querySelector(".pixel-word");
 const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-const palette = ["#ffe3b3", "#ffb27a", "#ff7a45", "#ff4fa3", "#b58cff", "#fff4dd"];
+const palette = ["#1d2bd8", "#111111", "#df3a1e", "#3c49df", "#7a84ea", "#2b1252"];
 let canvas;
 let frame = 0;
 

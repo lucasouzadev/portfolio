@@ -4,16 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Lucas Souza. Desenvolvimento full stack com foco em mobile. Conheça Dialetto, Monologue, Sonata, Octa e outros projetos.">
-<meta name="theme-color" content="#0b0a10">
+<meta name="theme-color" content="#f3f1ec">
 <title>Lucas Souza · Desenvolvimento e projetos</title>
 <link rel="icon" href="./identity-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./case-base.css">
 <link rel="stylesheet" href="./parallel.css">
 <link rel="stylesheet" href="./identity.css">
-<link rel="stylesheet" href="./night.css">
+<link rel="stylesheet" href="./dither.css">
 
 <script type="module" src="./github-calendar.js"></script>
-<script type="module" src="./circuit-field.js"></script>
 <script type="module" src="./pixel-title.js"></script>
 </head>
 <body>
@@ -27,8 +26,11 @@
       </div>
       <div class="language-picker" hidden><svg class="language-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="portfolio-language" aria-label="Idioma"></select></div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="pinwheel-stage"><canvas id="circuit-field" width="960" height="312"></canvas></div>
+    <div class="hero-art dither-mosaic" aria-hidden="true">
+      <img class="tile-portrait" src="./images/dither/lucas-avatar.png" width="480" height="480" alt="">
+      <img src="./images/dither/monologue.png" width="1200" height="600" alt="">
+      <img src="./images/dither/cmovee.png" width="1200" height="600" alt="">
+      <img src="./images/dither/dialetto-site.png" width="1200" height="600" alt="">
     </div>
     <div class="hero-copy">
     <p class="hero-tag"><span class="tag-fill">Aberto a vagas</span><span class="tag-bars" aria-hidden="true"></span><span>Júnior · mobile e full stack</span></p>
@@ -47,7 +49,8 @@
 
     <article class="lead-project">
       <a class="product-visual dialetto-visual" href="./projetos/dialetto/index.html" aria-label="Conhecer o Dialetto">
-        <img loading="lazy" decoding="async" src="./images/dialetto-site.webp" width="1440" height="720" alt="Página inicial do Dialetto com o título do produto e a bancada de projetos musicais">
+        <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/dialetto-site.png" width="1200" height="600" alt="">
+          <img class="real-shot" loading="lazy" decoding="async" src="./images/dialetto-site.webp" width="1440" height="720" alt="Página inicial do Dialetto com o título do produto e a bancada de projetos musicais">
       </a>
       <div class="lead-copy">
         <div class="project-heading"><img src="./project-icons/dialetto.webp" alt="" width="34" height="34"><h3>Dialetto</h3></div>
@@ -67,7 +70,8 @@
     <div class="project-grid">
       <article class="featured-project">
         <a class="product-visual monologue-visual" href="./projetos/monologue/index.html" aria-label="Conhecer o Monologue">
-          <img class="pixel-art" loading="lazy" decoding="async" src="./images/monologue.png" width="1200" height="600" alt="Arte em pixels do Monologue: a estrela vermelha nascendo atrás de um morro florido">
+          <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/monologue.png" width="1200" height="600" alt="">
+          <img class="real-shot pixel-art" loading="lazy" decoding="async" src="./images/monologue.png" width="1200" height="600" alt="Arte em pixels do Monologue: a estrela vermelha nascendo atrás de um morro florido">
         </a>
         <div class="project-heading"><img src="./project-icons/monologue.webp" alt="" width="32" height="32"><h3>Monologue</h3></div>
         <p class="project-purpose">Diário local-first para iPhone.</p>
@@ -80,7 +84,8 @@
       </article>
       <article class="featured-project">
         <a class="product-visual" href="https://sonata.ponto.club" target="_blank" rel="noopener" aria-label="Abrir o Sonata">
-          <img loading="lazy" decoding="async" src="./images/sonata.webp" width="1280" height="640" alt="Sonata no computador com a biblioteca de gravações e a roda cromática do afinador">
+          <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/sonata.png" width="1200" height="600" alt="">
+          <img class="real-shot" loading="lazy" decoding="async" src="./images/sonata.webp" width="1280" height="640" alt="Sonata no computador com a biblioteca de gravações e a roda cromática do afinador">
         </a>
         <div class="project-heading"><span class="project-glyph" aria-hidden="true">♪</span><h3>Sonata</h3></div>
         <p class="project-purpose">Um afinador que grava.</p>
@@ -93,7 +98,8 @@
       </article>
       <article class="featured-project">
         <a class="product-visual" href="https://octa.ponto.club" target="_blank" rel="noopener" aria-label="Abrir o Octa">
-          <img loading="lazy" decoding="async" src="./images/octa.webp" width="1440" height="720" alt="Octa no computador mostrando uma coleção de vídeos empilhados em 3D">
+          <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/octa.png" width="1200" height="600" alt="">
+          <img class="real-shot" loading="lazy" decoding="async" src="./images/octa.webp" width="1440" height="720" alt="Octa no computador mostrando uma coleção de vídeos empilhados em 3D">
         </a>
         <div class="project-heading"><span class="project-glyph" aria-hidden="true">▶</span><h3>Octa</h3></div>
         <p class="project-purpose">Biblioteca de vídeos feita só de links.</p>
@@ -106,7 +112,8 @@
       </article>
       <article class="featured-project">
         <a class="product-visual" href="https://cmovee.ponto.club" target="_blank" rel="noopener" aria-label="Abrir o Cmovee">
-          <img loading="lazy" decoding="async" src="./images/cmovee.webp" width="860" height="430" alt="Bússola do Cmovee, que aponta para onde estão as missões">
+          <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/cmovee.png" width="1200" height="600" alt="">
+          <img class="real-shot" loading="lazy" decoding="async" src="./images/cmovee.webp" width="860" height="430" alt="Bússola do Cmovee, que aponta para onde estão as missões">
         </a>
         <div class="project-heading"><span class="project-glyph" aria-hidden="true">↗</span><h3>Cmovee</h3></div>
         <p class="project-purpose">Tarefas como missões num mapa.</p>
@@ -119,7 +126,8 @@
       </article>
       <article class="featured-project">
         <a class="product-visual" href="https://bancada.ponto.club" target="_blank" rel="noopener" aria-label="Abrir a Minha bancada">
-          <img loading="lazy" decoding="async" src="./images/bancada.webp" width="1440" height="720" alt="Minha bancada com uma caixa de deck em 3D e o painel com o valor estimado das cartas">
+          <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/bancada.png" width="1200" height="600" alt="">
+          <img class="real-shot" loading="lazy" decoding="async" src="./images/bancada.webp" width="1440" height="720" alt="Minha bancada com uma caixa de deck em 3D e o painel com o valor estimado das cartas">
         </a>
         <div class="project-heading"><span class="project-glyph" aria-hidden="true">◆</span><h3>Minha bancada</h3></div>
         <p class="project-purpose">Coleção de cartas em 3D, com API em Java.</p>
@@ -133,7 +141,8 @@
       </article>
       <article class="featured-project">
         <a class="product-visual kit-visual" href="./projetos/agent-kit/index.html" aria-label="Conhecer o Agent Kit">
-          <img loading="lazy" decoding="async" src="./images/agent-kit.png" width="1280" height="640" alt="Banner oficial do Agent Kit com suas etapas de trabalho para agentes de código">
+          <img class="dither-shot" loading="lazy" decoding="async" src="./images/dither/agent-kit.png" width="1200" height="600" alt="">
+          <img class="real-shot" loading="lazy" decoding="async" src="./images/agent-kit.png" width="1280" height="640" alt="Banner oficial do Agent Kit com suas etapas de trabalho para agentes de código">
         </a>
         <div class="project-heading"><span class="kit-mark" aria-hidden="true">⌘</span><h3>Agent Kit</h3></div>
         <p class="project-purpose">Um processo verificável para agentes de código.</p>
@@ -147,12 +156,39 @@
     </div>
   </section>
 
-  <section class="more-work" aria-labelledby="other-title">
+  <section class="more-work studies" aria-labelledby="other-title">
     <h2 id="other-title">Estudos</h2>
-    <ul class="work-list">
-      <li><a href="./projetos/ebac-talks/index.html"><span><strong>EBAC Talks</strong><span>Landing page de evento com contagem regressiva em JavaScript.</span></span><span class="work-type">Estudo de front-end</span></a></li>
-      <li><a href="./projetos/pokemon-tcg/index.html"><span><strong>Pokémon TCG Web</strong><span>Exploração, busca e apresentação de um catálogo de cartas.</span></span><span class="work-type">Projeto de estudo</span></a></li>
-    </ul>
+
+    <div class="study-ebac">
+      <div class="study-head">
+        <h3>EBAC · Full Stack Java</h3>
+        <p>Exercícios e projetos do curso, publicados no meu GitHub.</p>
+      </div>
+      <ul class="ebac-strip">
+        <li><a href="./projetos/ebac-talks/index.html"><span class="strip-n">01</span><strong>EBAC Talks</strong><span>Landing page com contagem regressiva</span><span class="strip-tech">HTML · JavaScript</span></a></li>
+        <li><a href="https://github.com/lucasouzadev/EBAC-Calculadora-de-medias" target="_blank" rel="noopener"><span class="strip-n">02</span><strong>Calculadora de médias</strong><span>Notas, média e aprovação</span><span class="strip-tech">JavaScript</span></a></li>
+        <li><a href="https://github.com/lucasouzadev/EBAC-Bank-System" target="_blank" rel="noopener"><span class="strip-n">03</span><strong>Bank System</strong><span>Depósitos numa conta bancária</span><span class="strip-tech">JavaScript</span></a></li>
+        <li><a href="https://github.com/lucasouzadev/Loja-Virtual" target="_blank" rel="noopener"><span class="strip-n">04</span><strong>Loja virtual</strong><span>Layout de loja, primeiro projeto</span><span class="strip-tech">HTML · CSS</span></a></li>
+        <li><a href="https://github.com/lucasouzadev/Ebac_Bs" target="_blank" rel="noopener"><span class="strip-n">05</span><strong>Página responsiva</strong><span>Layout que se adapta à tela</span><span class="strip-tech">Bootstrap</span></a></li>
+        <li><a href="https://github.com/lucasouzadev/projeto_sass_ebac" target="_blank" rel="noopener"><span class="strip-n">06</span><strong>Introdução ao SASS</strong><span>Estilos com variáveis e aninhamento</span><span class="strip-tech">SASS</span></a></li>
+        <li><a href="https://github.com/lucasouzadev/Cosmopolitano-" target="_blank" rel="noopener"><span class="strip-n">07</span><strong>Cosmopolitano</strong><span>Site institucional do curso</span><span class="strip-tech">HTML · CSS</span></a></li>
+      </ul>
+    </div>
+
+    <article class="study-infra">
+      <div class="infra-visual" aria-hidden="true"><span>celular</span><i></i><span>vps</span><i></i><span>dns</span><i></i><span>nuvem</span></div>
+      <div class="infra-copy">
+        <h3>Infraestrutura própria</h3>
+        <p class="project-purpose">Onde meus projetos rodam, montado por mim.</p>
+        <dl class="infra-list">
+          <div><dt>VPS</dt><dd>Servidor Ubuntu na Hostinger com Coolify. Cada push no GitHub vira um deploy em Docker, com HTTPS automático. É onde roda a API Java da Minha bancada.</dd></div>
+          <div><dt>Celular servidor</dt><dd>Transformei um celular antigo num servidor que fica ligado em casa.</dd></div>
+          <div><dt>Rede e domínios</dt><dd>Registrei o ponto.club e ligo cada subdomínio pelo DNS. Configuro CORS, variáveis de ambiente e acesso do GitHub só aos repositórios que cada serviço precisa.</dd></div>
+          <div><dt>Nuvem</dt><dd>Cloudflare para domínios, Workers e R2. Fly.io no worker de áudio do Dialetto. Supabase, Neon, Render e Resend.</dd></div>
+          <div><dt>IA</dt><dd>Programo com agentes de IA: planejo com eles, reviso o que fazem e acompanho os testes no CI. O Agent Kit organiza esse processo.</dd></div>
+        </dl>
+      </div>
+    </article>
   </section>
 
   <section class="practice" aria-labelledby="practice-title">
