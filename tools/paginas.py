@@ -31,14 +31,12 @@ PROJETOS = [
      "tags": ["React", "TypeScript", "Supabase", "Capacitor"], "href": "dialetto/", "externo": False},
     {"nome": "Monologue", "frase": "Diário local-first para iPhone.", "img": "monologue", "alt": "Arte do Monologue em pontos rosa",
      "tags": ["React Native", "TypeScript", "Swift", "SQLite"], "href": "monologue/", "externo": False},
+    {"nome": "Cmovee", "frase": "Tarefas como missões num mapa.", "img": "cmovee", "alt": "Mapa do Cmovee em pontos vermelhos",
+     "tags": ["Svelte", "TypeScript", "Three.js", "Capacitor"], "href": "https://cmovee.ponto.club", "externo": True},
     {"nome": "Sonata", "frase": "Um afinador que grava.", "img": "sonata", "alt": "Tela do Sonata em pontos azuis",
      "tags": ["Svelte", "TypeScript", "Capacitor", "Swift · Kotlin"], "href": "https://sonata.ponto.club", "externo": True},
     {"nome": "Octa", "frase": "Biblioteca de vídeos feita só de links.", "img": "octa", "alt": "Tela do Octa em pontos rosa",
      "tags": ["Svelte", "TypeScript", "PWA", "Go"], "href": "https://octa.ponto.club", "externo": True},
-    {"nome": "Cmovee", "frase": "Tarefas como missões num mapa.", "img": "cmovee", "alt": "Mapa do Cmovee em pontos vermelhos",
-     "tags": ["Svelte", "TypeScript", "Three.js", "Capacitor"], "href": "https://cmovee.ponto.club", "externo": True},
-    {"nome": "Minha bancada", "frase": "Coleção de cartas em 3D, com API em Java.", "img": "bancada", "alt": "Bancada de cartas em pontos pretos",
-     "tags": ["Three.js", "Java", "Spring Boot", "PostgreSQL"], "href": "https://bancada.ponto.club", "externo": True},
     {"nome": "Agent Kit", "frase": "Um processo verificável para agentes de código.", "img": "agent-kit", "alt": "Arte do Agent Kit em pontos vermelhos",
      "tags": ["Agent Skills", "Hooks", "GitHub Actions"], "href": "agent-kit/", "externo": False},
 ]
@@ -183,7 +181,7 @@ def sobre():
   <section class="block" id="infraestrutura">
     <h2>Infraestrutura</h2>
     <dl class="rows">
-      <div><dt>VPS</dt><dd>Servidor Ubuntu na Hostinger com Coolify. Cada push no GitHub vira um deploy em Docker, com HTTPS automático. É onde roda a API Java da Minha bancada.</dd></div>
+      <div><dt>VPS</dt><dd>Servidor Ubuntu na Hostinger com Coolify. Cada push no GitHub vira um deploy em Docker, com HTTPS automático.</dd></div>
       <div><dt>Celular servidor</dt><dd>Transformei um celular antigo num servidor que fica ligado em casa.</dd></div>
       <div><dt>Rede e domínios</dt><dd>Registrei o ponto.club e ligo cada subdomínio pelo DNS. Configuro CORS, variáveis de ambiente e acesso do GitHub só aos repositórios que cada serviço precisa.</dd></div>
       <div><dt>Nuvem</dt><dd>Cloudflare para domínios, Workers e R2. Fly.io no worker de áudio do Dialetto. Supabase, Neon, Render e Resend.</dd></div>
@@ -193,7 +191,7 @@ def sobre():
   <section class="block" id="como-trabalho">
     <h2>Como trabalho</h2>
     <dl class="rows">
-      <div><dt>Java e back-end</dt><dd>Java, Spring Boot e PostgreSQL na API da Minha bancada. Supabase no Dialetto e uma API em Go no Octa.</dd></div>
+      <div><dt>Java e back-end</dt><dd>Java no Full Stack da EBAC. Supabase no Dialetto e uma API em Go no Octa.</dd></div>
       <div><dt>Interfaces e mobile</dt><dd>React, Svelte e TypeScript na web. Capacitor no Dialetto, no Sonata e no Cmovee, e React Native com módulos nativos em Swift no Monologue.</dd></div>
       <div><dt>Qualidade e entrega</dt><dd>Git, GitHub Actions e testes com Maestro, Cypress e React Testing Library. Agentes de IA fazem parte da implementação e da revisão.</dd></div>
       <div><dt>Antes do código</dt><dd>Trabalhei com comunicação visual, então penso no produto inteiro, não só na tela.</dd></div>
@@ -232,7 +230,7 @@ def projetos():
 </main>
 """
     page("projetos/index.html", "inner", "Projetos · Lucas Souza",
-         "Projetos de Lucas Souza: Dialetto, Monologue, Sonata, Octa, Cmovee, Minha bancada e Agent Kit.",
+         "Projetos de Lucas Souza: Dialetto, Monologue, Cmovee, Sonata, Octa e Agent Kit.",
          "../", "projetos", main)
 
 

@@ -9,6 +9,25 @@ import pathlib
 
 LANGS = ["en", "es", "ru", "zh-Hans", "ja"]
 T = {
+    "06 projetos · 03 estudos de caso": ("06 projects · 03 case studies", "06 proyectos · 03 casos de estudio", "06 проектов · 03 разбора", "06 个项目 · 03 个案例", "06 プロジェクト · 03 ケーススタディ"),
+    "Projetos de Lucas Souza: Dialetto, Monologue, Cmovee, Sonata, Octa e Agent Kit.": (
+        "Projects by Lucas Souza: Dialetto, Monologue, Cmovee, Sonata, Octa and Agent Kit.",
+        "Proyectos de Lucas Souza: Dialetto, Monologue, Cmovee, Sonata, Octa y Agent Kit.",
+        "Проекты Лукаса Соузы: Dialetto, Monologue, Cmovee, Sonata, Octa и Agent Kit.",
+        "Lucas Souza 的项目：Dialetto、Monologue、Cmovee、Sonata、Octa 和 Agent Kit。",
+        "Lucas Souza のプロジェクト：Dialetto、Monologue、Cmovee、Sonata、Octa、Agent Kit。"),
+    "Servidor Ubuntu na Hostinger com Coolify. Cada push no GitHub vira um deploy em Docker, com HTTPS automático.": (
+        "An Ubuntu server at Hostinger running Coolify. Every push to GitHub becomes a Docker deploy with automatic HTTPS.",
+        "Servidor Ubuntu en Hostinger con Coolify. Cada push a GitHub se convierte en un deploy en Docker, con HTTPS automático.",
+        "Сервер Ubuntu на Hostinger с Coolify. Каждый push в GitHub превращается в деплой в Docker с автоматическим HTTPS.",
+        "Hostinger 上运行 Coolify 的 Ubuntu 服务器。每次推送到 GitHub 都会变成 Docker 部署，并自动启用 HTTPS。",
+        "Hostinger 上の Coolify を使った Ubuntu サーバー。GitHub への push が、HTTPS 自動対応の Docker デプロイになります。"),
+    "Java no Full Stack da EBAC. Supabase no Dialetto e uma API em Go no Octa.": (
+        "Java in the EBAC Full Stack course. Supabase in Dialetto and a Go API in Octa.",
+        "Java en el Full Stack de EBAC. Supabase en Dialetto y una API en Go en Octa.",
+        "Java на курсе Full Stack в EBAC. Supabase в Dialetto и API на Go в Octa.",
+        "在 EBAC 全栈课程中学习 Java。Dialetto 使用 Supabase，Octa 有一个 Go API。",
+        "EBAC のフルスタック講座で Java。Dialetto では Supabase、Octa では Go の API。"),
     "Lucas Souza. Desenvolvimento full stack com foco em mobile. Conheça Dialetto, Monologue, Sonata, Octa e outros projetos.": (
         "Lucas Souza. Full-stack development with a focus on mobile. Discover Dialetto, Monologue, Sonata, Octa and more.",
         "Lucas Souza. Desarrollo full stack con enfoque en mobile. Conoce Dialetto, Monologue, Sonata, Octa y otros proyectos.",
