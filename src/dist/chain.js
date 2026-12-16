@@ -67,8 +67,8 @@ function start() {
   const links = [...nav.querySelectorAll("a[data-charm]")];
   const model = createChain({
     kinds: links.map(link => link.dataset.charm),
-    avatarTexture: imageTexture(new URL("images/ascii/avatar.png", base).href),
-    screenTexture: screenCanvas(new URL("images/ascii/dialetto.png", base).href),
+    avatarTexture: imageTexture(new URL("images/lucas-avatar.webp", base).href),
+    screenTexture: screenCanvas(new URL("images/telas/dialetto-m.webp", base).href),
     coverTexture: coverCanvas(),
   });
   model.charms.forEach((charm, index) => { charm.link = links[index]; });
@@ -233,21 +233,23 @@ function imageTexture(url) {
   return texture;
 }
 
-// Tela do celular: o Dialetto em arte ASCII, recortado na vertical.
+// Tela do celular: a página do Dialetto no celular, preenchendo a tela inteira.
 function screenCanvas(url) {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
   canvas.height = 1024;
   const context = canvas.getContext("2d");
-  context.fillStyle = "#1d2bd8";
+  context.fillStyle = "#1b1b1b";
   context.fillRect(0, 0, 512, 1024);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   const image = new Image();
   image.onload = () => {
-    const side = Math.min(image.width, image.height);
-    const crop = side * 0.5;
-    context.drawImage(image, (image.width - crop) / 2, 0, crop, side, 0, 0, 512, 1024);
+    // Cobre a tela sem distorcer: escala pelo lado que falta e centraliza o resto.
+    const scale = Math.max(512 / image.width, 1024 / image.height);
+    const w = image.width * scale;
+    const h = image.height * scale;
+    context.drawImage(image, (512 - w) / 2, 0, w, h);
     texture.needsUpdate = true;
   };
   image.src = url;

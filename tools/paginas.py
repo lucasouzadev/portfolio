@@ -27,17 +27,17 @@ ICONS = {
 GLOBE = '<svg class="language-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>'
 
 PROJETOS = [
-    {"nome": "Dialetto", "frase": "Versionamento de projetos musicais.", "img": "dialetto", "alt": "Página inicial do Dialetto em arte ASCII",
+    {"nome": "Dialetto", "frase": "Versionamento de projetos musicais.", "img": "dialetto-site.webp", "alt": "Página inicial do Dialetto",
      "tags": ["React", "TypeScript", "Supabase", "Capacitor"], "href": "dialetto/", "externo": False},
-    {"nome": "Monologue", "frase": "Diário local-first para iPhone.", "img": "monologue", "alt": "Arte do Monologue em ASCII",
+    {"nome": "Monologue", "frase": "Diário local-first para iPhone.", "img": "monologue.png", "alt": "Arte em pixels do Monologue: a estrela vermelha nascendo atrás de um morro florido",
      "tags": ["React Native", "TypeScript", "Swift", "SQLite"], "href": "monologue/", "externo": False},
-    {"nome": "Cmovee", "frase": "Tarefas como missões num mapa.", "img": "cmovee", "alt": "Bússola do Cmovee em arte ASCII",
+    {"nome": "Cmovee", "frase": "Tarefas como missões num mapa.", "img": "cmovee.webp", "alt": "Bússola do Cmovee com o bairro em 3D",
      "tags": ["Svelte", "TypeScript", "Three.js", "Capacitor"], "href": "cmovee/", "externo": False},
-    {"nome": "Sonata", "frase": "Um afinador que grava.", "img": "sonata", "alt": "Afinador do Sonata em arte ASCII",
+    {"nome": "Sonata", "frase": "Um afinador que grava.", "img": "sonata.webp", "alt": "Tela do afinador do Sonata",
      "tags": ["Svelte", "TypeScript", "Capacitor", "Swift · Kotlin"], "href": "sonata/", "externo": False},
-    {"nome": "Octa", "frase": "Biblioteca de vídeos feita só de links.", "img": "octa", "alt": "Tela do Octa em arte ASCII",
+    {"nome": "Octa", "frase": "Biblioteca de vídeos feita só de links.", "img": "octa.webp", "alt": "Tela do Octa com a biblioteca de vídeos",
      "tags": ["Svelte", "TypeScript", "PWA", "Go"], "href": "octa/", "externo": False},
-    {"nome": "Agent Kit", "frase": "Um processo verificável para agentes de código.", "img": "agent-kit", "alt": "Arte do Agent Kit em ASCII",
+    {"nome": "Agent Kit", "frase": "Um processo verificável para agentes de código.", "img": "agent-kit.png", "alt": "Identidade e etapas do Agent Kit · banner do repositório",
      "tags": ["Agent Skills", "Hooks", "GitHub Actions"], "href": "agent-kit/", "externo": False},
 ]
 
@@ -181,7 +181,7 @@ def sobre():
       <h1><span>Oi, eu sou o Lucas.</span> <span>Construo apps do começo ao fim,</span> <span>com foco em mobile.</span></h1>
       <ol class="about-points">{rows}</ol>
     </div>
-    <figure class="about-portrait"><img src="../images/ascii/avatar.png" width="480" height="480" alt="Retrato de Lucas Souza em arte ASCII"></figure>
+    <figure class="about-portrait"><img src="../images/lucas-avatar.webp" width="256" height="256" alt="Ilustração de Lucas Souza"></figure>
   </section>
 
   <section class="block" id="estudos">
@@ -231,7 +231,7 @@ def projetos():
         cards.append(f"""    <li><a class="work-card" href="{href}"{alvo}>
       <span class="work-head"><span class="work-name">{e(p['nome'])}</span><span class="work-arrow" aria-hidden="true">↗</span></span>
       <span class="work-line">{e(p['frase'])}</span>
-      <img src="../images/ascii/{p['img']}.png" width="900" height="600" alt="{e(p['alt'])}" loading="lazy">
+      <img src="../images/{p['img']}" width="900" height="450" alt="{e(p['alt'])}" loading="lazy">
       <span class="work-foot"><ul>{tags}</ul><span class="work-case"><span>{tipo}</span> {i:02d}</span></span>
     </a></li>""")
     main = f"""<main class="page work">
@@ -287,7 +287,8 @@ CASOS = [
     {"slug": "dialetto", "nome": "Dialetto", "tipo": "Projeto independente · Web e mobile",
      "frase": "Um lugar para organizar projetos musicais, acompanhar versões de áudio e compartilhar trabalhos em andamento.",
      "hero": "dialetto-site.webp", "hero_alt": "Página inicial do Dialetto",
-     "arte": "dialetto.png", "arte_alt": "Página inicial do Dialetto em arte ASCII",
+     "galeria": [("full", "dialetto.webp", "Projetos compartilhados no Dialetto, com capas e botões de tocar"),
+                 ("phone", "telas/dialetto-m.webp", "Página inicial do Dialetto no celular")],
      "links": [("Abrir o Dialetto", "https://dialetto.club"), ("Builds e automações no GitHub", "https://github.com/lucasouzadev/dialetto-builds")],
      "proposta": "Trabalhos musicais passam por várias versões. O Dialetto reúne essas etapas em um projeto, mantendo a organização das faixas e do material que ainda está sendo desenvolvido.",
      "participacao": "Sou responsável pelo desenvolvimento e pela evolução do produto. Trabalho com agentes de IA no processo de implementação, testes e revisão.",
@@ -297,7 +298,7 @@ CASOS = [
     {"slug": "monologue", "nome": "Monologue", "tipo": "Projeto independente · Mobile",
      "frase": "Um diário local-first para iPhone: o que você escreve fica no aparelho, sem conta.",
      "hero": "monologue.png", "hero_alt": "Arte em pixels do Monologue: a estrela vermelha nascendo atrás de um morro florido", "pixel": True,
-     "arte": "monologue.png", "arte_alt": "Arte do Monologue em ASCII",
+     "galeria": [("full", "monologue-motion.jpg", "Sequência de quadros do Monologue no iPhone, com notas em forma de conversa")],
      "links": [("Site do projeto", "https://monologo.club"), ("Builds e automações no GitHub", "https://github.com/lucasouzadev/monologue-builds")],
      "proposta": "O Monologue é um diário pessoal que funciona sem internet e sem conta. As entradas ficam no aparelho e podem ser reencontradas pelo calendário e pela busca.",
      "participacao": "Conduzo a concepção, as decisões de interface e o desenvolvimento do produto com apoio de agentes de IA. O trabalho inclui revisar os fluxos e testar as interações no celular.",
@@ -307,7 +308,8 @@ CASOS = [
     {"slug": "cmovee", "nome": "Cmovee", "tipo": "Projeto independente · Mobile e web",
      "frase": "Tarefas como missões num mapa: uma bússola noturna com o bairro real em 3D aponta para onde cada missão está.",
      "hero": "cmovee.webp", "hero_alt": "Bússola do Cmovee com o bairro em 3D",
-     "arte": "cmovee.png", "arte_alt": "Bússola do Cmovee em arte ASCII",
+     "galeria": [("full", "telas/cmovee-desk.webp", "Boas-vindas do Cmovee no computador, com a bússola ao fundo"),
+                 ("pair", "telas/cmovee-m1.webp", "Primeira tela de boas-vindas do Cmovee no celular", "telas/cmovee-m2.webp", "Tela de lugares e missões do Cmovee no celular")],
      "links": [("Abrir o Cmovee", "https://cmovee.ponto.club"), ("Código no GitHub", "https://github.com/lucasouzadev/cmovee")],
      "proposta": "Cada tarefa vira uma missão presa a um lugar. A bússola gira com o celular, mostra o bairro em 3D e aponta o caminho; ao chegar, a missão pode ser concluída e rende XP, nível e sequência de dias.",
      "participacao": "Defino a ideia, a interface e as regras do jogo, e desenvolvo com agentes de IA. Testo no iPhone o sensor de direção, o GPS e o mapa, e registro cada decisão no repositório.",
@@ -317,7 +319,7 @@ CASOS = [
     {"slug": "sonata", "nome": "Sonata", "tipo": "Projeto independente · Mobile e web",
      "frase": "Um afinador que grava: mostra a nota e o quanto ela está fora, guarda o que você tocou e compara cada take com uma gravação de referência.",
      "hero": "sonata.webp", "hero_alt": "Tela do afinador do Sonata",
-     "arte": "sonata.png", "arte_alt": "Afinador do Sonata em arte ASCII",
+     "galeria": [("phone", "telas/sonata-m.webp", "Biblioteca de gravações do Sonata no celular")],
      "links": [("Abrir o Sonata", "https://sonata.ponto.club"), ("Código no GitHub", "https://github.com/lucasouzadev/sonata")],
      "proposta": "Afinar e gravar costumam ficar em apps separados. O Sonata junta os dois para estudantes e músicos: o afinador e a gravação são de uso livre, e quem quiser estudar uma melodia vê a evolução numa linha de progresso.",
      "participacao": "Defino o produto e a interface e desenvolvo com agentes de IA, seguindo o meu Agent Kit. Builds e testes rodam no GitHub Actions.",
@@ -327,7 +329,7 @@ CASOS = [
     {"slug": "octa", "nome": "Octa", "tipo": "Projeto independente · Web",
      "frase": "Uma biblioteca de vídeos feita só de links: cole um link do YouTube, Shorts, Reels ou TikTok e ganhe um player.",
      "hero": "octa.webp", "hero_alt": "Tela do Octa com a biblioteca de vídeos",
-     "arte": "octa.png", "arte_alt": "Tela do Octa em arte ASCII",
+     "galeria": [("pair", "telas/octa-m1.webp", "Biblioteca vazia do Octa no celular, com o botão para colar um link", "telas/octa-m2.webp", "Exemplo do Octa tocando um vídeo a partir de um link")],
      "links": [("Abrir o Octa", "https://octa.ponto.club"), ("Código no GitHub", "https://github.com/lucasouzadev/octa")],
      "proposta": "Não existe upload: o vídeo continua no player de origem, e o Octa organiza os links em coleções para assistir em sequência. A biblioteca fica no aparelho de quem usa, sem conta, e o app avisa quando um vídeo sai do ar.",
      "participacao": "Escolhi a stack para aprender Go e algo diferente do que já usava. Desenho a interface e desenvolvo com agentes de IA.",
@@ -337,7 +339,6 @@ CASOS = [
     {"slug": "agent-kit", "nome": "Agent Kit", "tipo": "Código aberto · Ferramentas para agentes",
      "frase": "Skills e hooks que organizam o trabalho de agentes de código, do entendimento da tarefa à verificação.",
      "hero": "agent-kit.png", "hero_alt": "Identidade e etapas do Agent Kit · banner do repositório",
-     "arte": "agent-kit.png", "arte_alt": "Arte do Agent Kit em ASCII",
      "links": [("Ver o Agent Kit no GitHub", "https://github.com/lucasouzadev/agent-kit-skill")],
      "proposta": "O Agent Kit nasceu do uso de agentes nos meus próprios projetos. Reúne instruções, etapas de trabalho e verificações para acompanhar a implementação e a qualidade da entrega.",
      "participacao": "Criei o kit a partir das necessidades dos meus repositórios e o evoluo como um projeto reutilizável, com documentação e configuração de instalação.",
@@ -346,8 +347,7 @@ CASOS = [
      "stack": [("Agent Skills", "Instruções reutilizáveis"), ("Hooks", "Verificações do fluxo"), ("AGENTS.md", "Contexto para ferramentas de código"), ("GitHub Actions", "Integração contínua")]},
     {"slug": "ebac-talks", "nome": "EBAC Talks", "tipo": "Estudo · Front-end", "estudo": True,
      "frase": "Landing page para um evento fictício, com contagem regressiva em JavaScript.",
-     "hero": "ascii/estudos.png", "hero_alt": "Arte dos estudos em ASCII",
-     "arte": None,
+     "hero": "estudos.png", "hero_alt": "Ilustração de uma esfera rosa, usada nos estudos",
      "links": [("Ver o código no GitHub", "https://github.com/lucasouzadev/Ebac_talks")],
      "proposta": "Um exercício de construção de página promocional que reúne informações de evento e uma contagem regressiva para sua data.",
      "participacao": "Desenvolvi o front-end como parte dos estudos na EBAC, trabalhando a estrutura da página, a apresentação do conteúdo e o comportamento do contador.",
@@ -358,21 +358,47 @@ CASOS = [
 
 
 def caso(c, anterior, proximo):
+    """Página de projeto no esqueleto da referência (/wip): imagem grande, título, ficha em
+    colunas e depois uma sequência de imagens intercalada com textos curtos."""
     up = "../../"
     pixel = ' class="is-pixel"' if c.get("pixel") else ""
     links = "".join(f'<a class="pill" href="{href}" target="_blank" rel="noopener">{e(label)} ↗</a>' for label, href in c["links"])
     stack = "".join(f"<li>{e(dt)}</li>" for dt, _ in c["stack"])
     reune = "".join(f"<li>{e(item)}</li>" for item in c["reune"])
-    detalhes = "".join(f"<div><dt>{e(dt)}</dt><dd>{e(dd)}</dd></div>" for dt, dd in c["stack"])
-    arte = ""
-    if c.get("arte"):
-        # A capa segue a identidade (ASCII); a tela de verdade vem logo depois, como prova.
-        arte = f"""  <figure class="case-figure"><img{pixel} src="{up}images/{c['hero']}" alt="{e(c['hero_alt'])}" loading="lazy"><figcaption>A imagem original</figcaption></figure>
+    ferramentas = "".join(f"<li><strong>{e(dt)}</strong> {e(dd)}</li>" for dt, dd in c["stack"])
+
+    def imagem(arquivo, alt):
+        classe = ' class="is-phone"' if arquivo.startswith("telas/") and "-m" in arquivo else ""
+        return f'<img{classe} src="{up}images/{arquivo}" alt="{e(alt)}" loading="lazy">'
+
+    def bloco(item):
+        tipo = item[0]
+        if tipo == "pair":
+            return f"""  <div class="case-pair"><figure class="case-media is-tall">{imagem(item[1], item[2])}</figure><figure class="case-media is-tall">{imagem(item[3], item[4])}</figure></div>
 """
-    if c.get("arte"):
-        capa = f'<img src="{up}images/ascii/{c["arte"]}" alt="{e(c["arte_alt"])}">'
-    else:
-        capa = f'<img{pixel} src="{up}images/{c["hero"]}" alt="{e(c["hero_alt"])}">'
+        extra = " is-tall" if tipo == "phone" else ""
+        return f"""  <figure class="case-media{extra}">{imagem(item[1], item[2])}</figure>
+"""
+
+    def texto(titulo, corpo):
+        return f"""  <section class="case-text">
+    <h3>{e(titulo)}</h3>
+    {corpo}
+  </section>
+"""
+
+    galeria = [bloco(item) for item in c.get("galeria", [])]
+    textos = [texto("Minha participação", f"<p>{e(c['participacao'])}</p>"),
+              texto("O que o projeto reúne", f'<ul class="case-list">{reune}</ul>'),
+              texto("Ferramentas", f'<ul class="case-tools">{ferramentas}</ul>')]
+    # Imagem, texto, imagem, texto: o ritmo da referência. Sobrando texto, ele segue em sequência.
+    corpo = ""
+    for n, t in enumerate(textos):
+        if n < len(galeria):
+            corpo += galeria[n]
+        corpo += t
+    corpo += "".join(galeria[len(textos):])
+
     if c.get("estudo"):
         nav = f"""  <nav class="case-nav" aria-label="Projetos"><a href="{up}sobre/#estudos"><span>voltar aos</span> estudos</a><a href="{up}projetos/"><span>ver os</span> projetos</a></nav>
 """
@@ -380,10 +406,10 @@ def caso(c, anterior, proximo):
         nav = f"""  <nav class="case-nav" aria-label="Projetos"><a href="../{anterior['slug']}/"><span>projeto anterior</span> {e(anterior['nome'])}</a><a href="../{proximo['slug']}/"><span>próximo projeto</span> {e(proximo['nome'])}</a></nav>
 """
     main = f"""<main class="page case">
-  <figure class="case-hero">{capa}</figure>
+  <figure class="case-hero"><img{pixel} src="{up}images/{c['hero']}" alt="{e(c['hero_alt'])}"></figure>
   <section class="case-intro" aria-label="{e(c['nome'])}">
-    <h1>{e(c['nome'])}</h1>
-    <div class="case-lead"><p class="case-kind">{e(c['tipo'])}</p><p class="case-phrase">{e(c['frase'])}</p></div>
+    <h1>{e(c['nome'])}.</h1>
+    <div class="case-lead"><p class="case-kind"><strong>Tipo</strong> <span>{e(c['tipo'])}</span></p><p class="case-phrase">{e(c['frase'])}</p></div>
     <div class="case-cols">
       <div><h2>Stack</h2><ul>{stack}</ul></div>
       <div><h2>A proposta</h2><p>{e(c['proposta'])}</p></div>
@@ -391,19 +417,7 @@ def caso(c, anterior, proximo):
     </div>
     <div class="case-links">{links}</div>
   </section>
-{arte}  <section class="case-block">
-    <h3>Minha participação</h3>
-    <p>{e(c['participacao'])}</p>
-  </section>
-  <section class="case-block">
-    <h3>O que o projeto reúne</h3>
-    <ul class="case-list">{reune}</ul>
-  </section>
-  <section class="case-block">
-    <h3>Ferramentas</h3>
-    <dl class="rows">{detalhes}</dl>
-  </section>
-{nav}  <section class="cta">
+{corpo}{nav}  <section class="cta">
     <h2><span>Procuro minha primeira vaga</span> <span>como dev júnior.</span></h2>
     <div class="cta-links"><a class="pill" href="mailto:{EMAIL}?subject=Vaga">Vamos conversar</a><a class="pill pill-ghost" href="{up}projetos/">Ver projetos</a></div>
   </section>
