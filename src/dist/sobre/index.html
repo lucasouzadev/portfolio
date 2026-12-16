@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Quem é Lucas Souza: dev júnior no Rio de Janeiro, estudos na EBAC, infraestrutura própria e jeito de trabalhar.">
+<meta name="theme-color" content="#1d1c1a">
+<title>Sobre · Lucas Souza</title>
+<link rel="icon" href="../identity-mark.svg" type="image/svg+xml">
+<link rel="preload" href="../fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../theme.js"></script>
+<link rel="stylesheet" href="../ponto.css">
+<script type="module" src="../i18n.js"></script>
+<script type="module" src="../shell.js"></script>
+</head>
+<body class="inner">
+<header class="top">
+  <div class="top-left">
+    <a class="brand" href="../">lucas souza</a>
+    <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Tema escuro"><span></span></button>
+  </div>
+  <nav class="top-nav" aria-label="Principal"><a href="../sobre/" aria-current="page">sobre</a><a href="../projetos/">projetos</a><a href="../diario/">diário</a><a href="../contato/">contato</a></nav>
+</header>
+<main class="page about">
+  <section class="about-hero">
+    <div class="about-copy">
+      <h1><span>Oi, eu sou o Lucas.</span> <span>Construo apps do começo ao fim,</span> <span>com foco em mobile.</span></h1>
+      <ol class="about-points"><li><span class="num">01</span><strong>Mobile primeiro</strong><span>Apps que cabem no bolso: iPhone, Android e o que vier.</span></li><li><span class="num">02</span><strong>Do começo ao fim</strong><span>Interface, API, banco e deploy no mesmo projeto.</span></li><li><span class="num">03</span><strong>Infra própria</strong><span>VPS com Coolify, domínios e um celular antigo que virou servidor.</span></li><li><span class="num">04</span><strong>IA dirigida</strong><span>Programo com agentes de IA: eu decido, reviso e testo.</span></li></ol>
+    </div>
+    <figure class="about-portrait"><img src="../images/dither/avatar.png" width="240" height="240" alt="Retrato ilustrado de Lucas Souza"></figure>
+  </section>
+
+  <section class="block" id="estudos">
+    <h2>Estudos</h2>
+    <p class="lede">Full Stack Java na EBAC, com conclusão prevista em fevereiro de 2027. Os projetos do curso estão no meu GitHub.</p>
+    <ul class="rows"><li><a href="../projetos/ebac-talks/index.html"><strong>EBAC Talks</strong><span>Landing page com contagem regressiva</span><small>HTML · JavaScript</small></a></li><li><a href="https://github.com/lucasouzadev/EBAC-Calculadora-de-medias" target="_blank" rel="noopener"><strong>Calculadora de médias</strong><span>Notas, média e aprovação</span><small>JavaScript</small></a></li><li><a href="https://github.com/lucasouzadev/EBAC-Bank-System" target="_blank" rel="noopener"><strong>Bank System</strong><span>Depósitos numa conta bancária</span><small>JavaScript</small></a></li><li><a href="https://github.com/lucasouzadev/Loja-Virtual" target="_blank" rel="noopener"><strong>Loja virtual</strong><span>Layout de loja, primeiro projeto</span><small>HTML · CSS</small></a></li><li><a href="https://github.com/lucasouzadev/Ebac_Bs" target="_blank" rel="noopener"><strong>Página responsiva</strong><span>Layout que se adapta à tela</span><small>Bootstrap</small></a></li><li><a href="https://github.com/lucasouzadev/projeto_sass_ebac" target="_blank" rel="noopener"><strong>Introdução ao SASS</strong><span>Estilos com variáveis e aninhamento</span><small>SASS</small></a></li><li><a href="https://github.com/lucasouzadev/Cosmopolitano-" target="_blank" rel="noopener"><strong>Cosmopolitano</strong><span>Site institucional do curso</span><small>HTML · CSS</small></a></li></ul>
+  </section>
+
+  <section class="block" id="infraestrutura">
+    <h2>Infraestrutura</h2>
+    <dl class="rows">
+      <div><dt>VPS</dt><dd>Servidor Ubuntu na Hostinger com Coolify. Cada push no GitHub vira um deploy em Docker, com HTTPS automático. É onde roda a API Java da Minha bancada.</dd></div>
+      <div><dt>Celular servidor</dt><dd>Transformei um celular antigo num servidor que fica ligado em casa.</dd></div>
+      <div><dt>Rede e domínios</dt><dd>Registrei o ponto.club e ligo cada subdomínio pelo DNS. Configuro CORS, variáveis de ambiente e acesso do GitHub só aos repositórios que cada serviço precisa.</dd></div>
+      <div><dt>Nuvem</dt><dd>Cloudflare para domínios, Workers e R2. Fly.io no worker de áudio do Dialetto. Supabase, Neon, Render e Resend.</dd></div>
+    </dl>
+  </section>
+
+  <section class="block" id="como-trabalho">
+    <h2>Como trabalho</h2>
+    <dl class="rows">
+      <div><dt>Java e back-end</dt><dd>Java, Spring Boot e PostgreSQL na API da Minha bancada. Supabase no Dialetto e uma API em Go no Octa.</dd></div>
+      <div><dt>Interfaces e mobile</dt><dd>React, Svelte e TypeScript na web. Capacitor no Dialetto, no Sonata e no Cmovee, e React Native com módulos nativos em Swift no Monologue.</dd></div>
+      <div><dt>Qualidade e entrega</dt><dd>Git, GitHub Actions e testes com Maestro, Cypress e React Testing Library. Agentes de IA fazem parte da implementação e da revisão.</dd></div>
+      <div><dt>Antes do código</dt><dd>Trabalhei com comunicação visual, então penso no produto inteiro, não só na tela.</dd></div>
+    </dl>
+  </section>
+
+  <section class="cta">
+    <h2><span>Procuro minha primeira vaga</span> <span>como dev júnior.</span></h2>
+    <div class="cta-links"><a class="pill" href="mailto:lucasouza1975@gmail.com?subject=Vaga">Vamos conversar</a><a class="pill pill-ghost" href="../projetos/">Ver projetos</a></div>
+  </section>
+</main>
+<footer class="bottom">
+  <p class="rights">todos os direitos reservados · ponto.club ©</p>
+  <div class="bottom-right">
+    <div class="clocks"><span>minha hora <time class="clock-mine">--:--</time></span><span>sua hora <time class="clock-yours">--:--</time></span></div>
+    <nav class="social" aria-label="Redes"><a href="https://github.com/lucasouzadev" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a><a href="https://www.linkedin.com/in/lucas-souza-09401a301/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5Z"/></svg></a><a href="mailto:lucasouza1975@gmail.com?subject=Vaga" aria-label="E-mail"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3.5 5.5h17v13h-17z"/><path fill="none" stroke="currentColor" stroke-width="2" d="m4 6 8 7 8-7"/></svg></a></nav>
+    <div class="language-picker" hidden><svg class="language-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="portfolio-language" aria-label="Idioma"></select></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,26 @@
+[
+  {
+    "data": "2026-12-16",
+    "titulo": "Nasce o diário",
+    "texto": "O portfólio ganhou um diário público: um changelog da minha vida de dev. O Monologue continua sendo o meu diário pessoal; aqui ficam as atualizações que quero mostrar.",
+    "tags": ["ponto.club", "Monologue"]
+  },
+  {
+    "data": "2026-12-12",
+    "titulo": "Portfólio no ponto.club",
+    "texto": "Coloquei o portfólio no ponto.club e liguei o Sonata, o Octa e a Minha bancada em subdomínios próprios. Também revisei a descrição de 51 repositórios públicos no GitHub.",
+    "tags": ["ponto.club", "DNS", "GitHub"]
+  },
+  {
+    "data": "2026-12-12",
+    "titulo": "CORS pela variável de ambiente",
+    "texto": "A API da Minha bancada agora lê as origens permitidas de uma variável de ambiente no Coolify, em vez de deixá-las fixas no código.",
+    "tags": ["Minha bancada", "Java", "Coolify"]
+  },
+  {
+    "data": "2026-08-16",
+    "titulo": "Dialetto em produção",
+    "texto": "O Dialetto entrou no ar: músicos organizam projetos, guardam versões de áudio e compartilham o que está em andamento.",
+    "tags": ["Dialetto", "Supabase"]
+  }
+]

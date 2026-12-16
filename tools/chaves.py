@@ -33,7 +33,7 @@ class _Textos(HTMLParser):
 
 def collect(root):
     keys = []
-    for page in [root / "index.html", *sorted(root.glob("projetos/*/index.html"))]:
+    for page in [root / "index.html", *sorted(p for p in root.glob("**/index.html") if p != root / "index.html" and "vendor" not in p.parts)]:
         parser = _Textos()
         parser.feed(page.read_text())
         keys += [k for k in parser.keys if k not in keys]

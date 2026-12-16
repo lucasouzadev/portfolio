@@ -1,7 +1,6 @@
-// Aplica o tema salvo (claro ou escuro) antes da página aparecer, sem piscar.
+// Aplica o tema salvo antes da página aparecer, sem piscar. Sem escolha salva, começa escuro.
 (function () {
   var saved = null;
   try { saved = localStorage.getItem("portfolio-theme"); } catch (e) { /* sem armazenamento */ }
-  var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
 })();
