@@ -425,12 +425,78 @@ T = {
     "IA · CI": ("AI · CI", "IA · CI", "ИИ · CI", "AI · CI", "AI · CI"),
 }
 
+# Páginas novas (16 dez. 2026)
+T['Lucas Souza, dev júnior no Rio de Janeiro. Apps mobile e full stack, um diário de atualizações e os projetos Dialetto, Monologue, Sonata e Octa.'] = ('Lucas Souza, junior developer in Rio de Janeiro. Mobile and full-stack apps, a dev log and the projects Dialetto, Monologue, Sonata and Octa.', 'Lucas Souza, desarrollador junior en Río de Janeiro. Apps mobile y full stack, un diario de novedades y los proyectos Dialetto, Monologue, Sonata y Octa.', 'Лукас Соуза, junior-разработчик из Рио-де-Жанейро. Мобильные и full-stack-приложения, дневник обновлений и проекты Dialetto, Monologue, Sonata и Octa.', 'Lucas Souza，里约热内卢的初级开发者。移动端与全栈应用、更新日志，以及 Dialetto、Monologue、Sonata 和 Octa 等项目。', 'Lucas Souza。リオデジャネイロのジュニア開発者。モバイルとフルスタックのアプリ、開発日誌、Dialetto・Monologue・Sonata・Octa などのプロジェクト。')
+T['Principal'] = ('Main', 'Principal', 'Основное', '主导航', 'メイン')
+T['sobre'] = ('about', 'sobre mí', 'обо мне', '关于', 'について')
+T['projetos'] = ('projects', 'proyectos', 'проекты', '项目', 'プロジェクト')
+T['diário'] = ('log', 'diario', 'дневник', '日志', '日誌')
+T['contato'] = ('contact', 'contacto', 'контакты', '联系', '連絡')
+T['Páginas'] = ('Pages', 'Páginas', 'Страницы', '页面', 'ページ')
+T['Lucas Souza, dev júnior. Construo apps do começo ao fim, com foco em mobile.'] = ('Lucas Souza, junior developer. I build apps end to end, with a focus on mobile.', 'Lucas Souza, desarrollador junior. Construyo apps de principio a fin, con enfoque en mobile.', 'Лукас Соуза, junior-разработчик. Делаю приложения от начала до конца, с упором на мобильные.', 'Lucas Souza，初级开发者。从头到尾打造应用，专注移动端。', 'Lucas Souza、ジュニア開発者。アプリを最初から最後まで作ります。モバイルが中心です。')
+T['mexer com o celular'] = ('move with your phone', 'mover con el celular', 'двигать телефоном', '用手机控制', 'スマホを傾けて動かす')
+T['no diário'] = ('in the log', 'en el diario', 'в дневнике', '日志', '日誌')
+T['todos os direitos reservados · ponto.club ©'] = ('all rights reserved · ponto.club ©', 'todos los derechos reservados · ponto.club ©', 'все права защищены · ponto.club ©', '保留所有权利 · ponto.club ©', '無断転載禁止 · ponto.club ©')
+T['minha hora'] = ('my time', 'mi hora', 'у меня', '我的时间', '私の時間')
+T['sua hora'] = ('your time', 'tu hora', 'у вас', '你的时间', 'あなたの時間')
+T['Redes'] = ('Social', 'Redes', 'Соцсети', '社交', 'SNS')
+T['Fale com Lucas Souza por e-mail, LinkedIn ou GitHub.'] = ('Reach Lucas Souza by email, LinkedIn or GitHub.', 'Habla con Lucas Souza por correo, LinkedIn o GitHub.', 'Напишите Лукасу Соузе по почте, в LinkedIn или GitHub.', '通过邮件、LinkedIn 或 GitHub 联系 Lucas Souza。', 'メール、LinkedIn、GitHub で Lucas Souza に連絡できます。')
+T['Contato · Lucas Souza'] = ('Contact · Lucas Souza', 'Contacto · Lucas Souza', 'Контакты · Лукас Соуза', '联系 · Lucas Souza', '連絡 · Lucas Souza')
+T['Vamos'] = ("Let's", 'Hablemos', 'Давайте', '一起', 'お話し')
+T['conversar.'] = ('talk.', 'un rato.', 'поговорим.', '聊聊吧。', 'しましょう。')
+T['Procuro minha primeira vaga como dev júnior, em mobile ou full stack. Respondo rápido por e-mail ou pelo LinkedIn.'] = ("I'm looking for my first junior developer role, in mobile or full stack. I reply quickly by email or on LinkedIn.", 'Busco mi primer empleo como desarrollador junior, en mobile o full stack. Respondo rápido por correo o LinkedIn.', 'Ищу первую работу junior-разработчиком: мобильная или full-stack-разработка. Быстро отвечаю по почте и в LinkedIn.', '我在寻找第一份初级开发工作，移动端或全栈方向。邮件或 LinkedIn 都会很快回复。', 'モバイルかフルスタックのジュニア開発者として、最初の仕事を探しています。メールか LinkedIn ですぐ返信します。')
+T['e-mail'] = ('email', 'correo', 'почта', '邮件', 'メール')
+T['O diário de Lucas Souza: atualizações curtas sobre projetos, estudos e a vida de dev.'] = ("Lucas Souza's log: short updates on projects, studies and life as a developer.", 'El diario de Lucas Souza: novedades cortas sobre proyectos, estudios y la vida de dev.', 'Дневник Лукаса Соузы: короткие заметки о проектах, учёбе и жизни разработчика.', 'Lucas Souza 的日志：关于项目、学习和开发生活的简短更新。', 'Lucas Souza の日誌。プロジェクト、勉強、開発者としての日々の短い記録。')
+T['Diário · Lucas Souza'] = ('Log · Lucas Souza', 'Diario · Lucas Souza', 'Дневник · Лукас Соуза', '日志 · Lucas Souza', '日誌 · Lucas Souza')
+T['diário.'] = ('log.', 'diario.', 'дневник.', '日志。', '日誌。')
+T['Um changelog da minha vida de dev: o que fiz, o que aprendi e o que mudou nos projetos.'] = ('A changelog of my life as a developer: what I did, what I learned and what changed in my projects.', 'Un changelog de mi vida de dev: lo que hice, lo que aprendí y lo que cambió en los proyectos.', 'Журнал изменений моей жизни разработчика: что сделал, чему научился и что поменялось в проектах.', '我开发生活的更新记录：做了什么、学到什么、项目有哪些变化。', '開発者としての変更履歴。やったこと、学んだこと、プロジェクトで変わったこと。')
+T['Projetos de Lucas Souza: Dialetto, Monologue, Sonata, Octa, Cmovee, Minha bancada e Agent Kit.'] = ('Projects by Lucas Souza: Dialetto, Monologue, Sonata, Octa, Cmovee, Minha bancada and Agent Kit.', 'Proyectos de Lucas Souza: Dialetto, Monologue, Sonata, Octa, Cmovee, Minha bancada y Agent Kit.', 'Проекты Лукаса Соузы: Dialetto, Monologue, Sonata, Octa, Cmovee, Minha bancada и Agent Kit.', 'Lucas Souza 的项目：Dialetto、Monologue、Sonata、Octa、Cmovee、Minha bancada 和 Agent Kit。', 'Lucas Souza のプロジェクト：Dialetto、Monologue、Sonata、Octa、Cmovee、Minha bancada、Agent Kit。')
+T['Projetos · Lucas Souza'] = ('Projects · Lucas Souza', 'Proyectos · Lucas Souza', 'Проекты · Лукас Соуза', '项目 · Lucas Souza', 'プロジェクト · Lucas Souza')
+T['projetos.'] = ('projects.', 'proyectos.', 'проекты.', '项目。', 'プロジェクト。')
+T['07 projetos · 03 estudos de caso'] = ('07 projects · 03 case studies', '07 proyectos · 03 casos de estudio', '07 проектов · 03 разбора', '07 个项目 · 03 个案例', '07 プロジェクト · 03 ケーススタディ')
+T['Página inicial do Dialetto em pontos azuis'] = ('Dialetto home page drawn in blue dots', 'Página de inicio de Dialetto en puntos azules', 'Главная Dialetto из синих точек', '用蓝点绘制的 Dialetto 首页', '青いドットで描いた Dialetto のトップページ')
+T['Arte do Monologue em pontos rosa'] = ('Monologue artwork in pink dots', 'Arte de Monologue en puntos rosas', 'Иллюстрация Monologue из розовых точек', '用粉点绘制的 Monologue 插画', 'ピンクのドットで描いた Monologue のアート')
+T['Tela do Sonata em pontos azuis'] = ('Sonata screen in blue dots', 'Pantalla de Sonata en puntos azules', 'Экран Sonata из синих точек', '用蓝点绘制的 Sonata 界面', '青いドットで描いた Sonata の画面')
+T['Tela do Octa em pontos rosa'] = ('Octa screen in pink dots', 'Pantalla de Octa en puntos rosas', 'Экран Octa из розовых точек', '用粉点绘制的 Octa 界面', 'ピンクのドットで描いた Octa の画面')
+T['Mapa do Cmovee em pontos vermelhos'] = ('Cmovee map in red dots', 'Mapa de Cmovee en puntos rojos', 'Карта Cmovee из красных точек', '用红点绘制的 Cmovee 地图', '赤いドットで描いた Cmovee の地図')
+T['Bancada de cartas em pontos pretos'] = ('Card bench in black dots', 'Mesa de cartas en puntos negros', 'Стол с карточками из чёрных точек', '用黑点绘制的卡牌工作台', '黒いドットで描いたカードの作業台')
+T['Arte do Agent Kit em pontos vermelhos'] = ('Agent Kit artwork in red dots', 'Arte de Agent Kit en puntos rojos', 'Иллюстрация Agent Kit из красных точек', '用红点绘制的 Agent Kit 插画', '赤いドットで描いた Agent Kit のアート')
+T['Quem é Lucas Souza: dev júnior no Rio de Janeiro, estudos na EBAC, infraestrutura própria e jeito de trabalhar.'] = ('Who Lucas Souza is: junior developer in Rio de Janeiro, studies at EBAC, his own infrastructure and how he works.', 'Quién es Lucas Souza: desarrollador junior en Río de Janeiro, estudios en EBAC, infraestructura propia y forma de trabajar.', 'Кто такой Лукас Соуза: junior-разработчик из Рио-де-Жанейро, учёба в EBAC, своя инфраструктура и подход к работе.', '关于 Lucas Souza：里约热内卢的初级开发者、EBAC 学习、自建基础设施和工作方式。', 'Lucas Souza について。リオデジャネイロのジュニア開発者、EBAC での勉強、自前のインフラ、仕事の進め方。')
+T['Sobre · Lucas Souza'] = ('About · Lucas Souza', 'Sobre mí · Lucas Souza', 'Обо мне · Лукас Соуза', '关于 · Lucas Souza', 'について · Lucas Souza')
+T['Oi, eu sou o Lucas.'] = ("Hi, I'm Lucas.", 'Hola, soy Lucas.', 'Привет, я Лукас.', '你好，我是 Lucas。', 'こんにちは、Lucas です。')
+T['Construo apps do começo ao fim,'] = ('I build apps end to end,', 'Construyo apps de principio a fin,', 'Делаю приложения от начала до конца,', '我从头到尾打造应用，', 'アプリを最初から最後まで作ります。')
+T['com foco em mobile.'] = ('with a focus on mobile.', 'con enfoque en mobile.', 'с упором на мобильные.', '专注移动端。', 'モバイルが中心です。')
+T['Mobile primeiro'] = ('Mobile first', 'Mobile primero', 'Сначала мобильные', '移动优先', 'モバイル優先')
+T['Apps que cabem no bolso: iPhone, Android e o que vier.'] = ('Apps that fit in your pocket: iPhone, Android and whatever comes next.', 'Apps que caben en el bolsillo: iPhone, Android y lo que venga.', 'Приложения в кармане: iPhone, Android и всё, что появится дальше.', '装进口袋的应用：iPhone、Android，以及未来的设备。', 'ポケットに入るアプリ。iPhone、Android、そしてこれからのデバイス。')
+T['Do começo ao fim'] = ('End to end', 'De principio a fin', 'От начала до конца', '从头到尾', '最初から最後まで')
+T['Interface, API, banco e deploy no mesmo projeto.'] = ('Interface, API, database and deploy in the same project.', 'Interfaz, API, base de datos y deploy en el mismo proyecto.', 'Интерфейс, API, база данных и деплой в одном проекте.', '界面、API、数据库和部署，都在同一个项目里。', '画面、API、データベース、デプロイまでひとつのプロジェクトで。')
+T['Infra própria'] = ('My own infrastructure', 'Infra propia', 'Своя инфраструктура', '自建基础设施', '自前のインフラ')
+T['VPS com Coolify, domínios e um celular antigo que virou servidor.'] = ('A VPS with Coolify, domains and an old phone turned into a server.', 'VPS con Coolify, dominios y un celular viejo convertido en servidor.', 'VPS с Coolify, домены и старый телефон, ставший сервером.', 'Coolify 上的 VPS、域名，还有一部改成服务器的旧手机。', 'Coolify の VPS、ドメイン、サーバーにした古いスマホ。')
+T['IA dirigida'] = ('AI, directed', 'IA dirigida', 'ИИ под контролем', '由我主导的 AI', 'AI は私が指揮')
+T['Programo com agentes de IA: eu decido, reviso e testo.'] = ('I code with AI agents: I decide, review and test.', 'Programo con agentes de IA: yo decido, reviso y pruebo.', 'Пишу код с ИИ-агентами: решаю, проверяю и тестирую сам.', '我和 AI 代理一起编程：由我决定、审查和测试。', 'AI エージェントと開発します。決めるのも、レビューも、テストも私です。')
+T['Full Stack Java na EBAC, com conclusão prevista em fevereiro de 2027. Os projetos do curso estão no meu GitHub.'] = ('Full Stack Java at EBAC, expected to finish in February 2027. The course projects are on my GitHub.', 'Full Stack Java en EBAC, con fin previsto en febrero de 2027. Los proyectos del curso están en mi GitHub.', 'Full Stack Java в EBAC, окончание в феврале 2027 года. Проекты курса — в моём GitHub.', '在 EBAC 学习 Full Stack Java，预计 2027 年 2 月结业。课程项目在我的 GitHub 上。', 'EBAC で Full Stack Java を受講中、2027 年 2 月修了予定。課題は GitHub にあります。')
+T['Java, Spring Boot e PostgreSQL na API da Minha bancada. Supabase no Dialetto e uma API em Go no Octa.'] = ('Java, Spring Boot and PostgreSQL in the Minha bancada API. Supabase in Dialetto and a Go API in Octa.', 'Java, Spring Boot y PostgreSQL en la API de Minha bancada. Supabase en Dialetto y una API en Go en Octa.', 'Java, Spring Boot и PostgreSQL в API Minha bancada. Supabase в Dialetto и API на Go в Octa.', 'Minha bancada 的 API 用 Java、Spring Boot 和 PostgreSQL；Dialetto 用 Supabase；Octa 有一个 Go API。', 'Minha bancada の API は Java・Spring Boot・PostgreSQL。Dialetto は Supabase、Octa は Go の API。')
+T['Git, GitHub Actions e testes com Maestro, Cypress e React Testing Library. Agentes de IA fazem parte da implementação e da revisão.'] = ('Git, GitHub Actions and tests with Maestro, Cypress and React Testing Library. AI agents are part of implementation and review.', 'Git, GitHub Actions y pruebas con Maestro, Cypress y React Testing Library. Los agentes de IA son parte de la implementación y la revisión.', 'Git, GitHub Actions и тесты на Maestro, Cypress и React Testing Library. ИИ-агенты участвуют в разработке и ревью.', 'Git、GitHub Actions，以及 Maestro、Cypress 和 React Testing Library 测试。AI 代理参与实现和审查。', 'Git、GitHub Actions、Maestro・Cypress・React Testing Library のテスト。AI エージェントは実装とレビューに参加します。')
+T['Antes do código'] = ('Before code', 'Antes del código', 'До кода', '写代码之前', 'コードの前は')
+T['Trabalhei com comunicação visual, então penso no produto inteiro, não só na tela.'] = ('I worked in visual communication, so I think about the whole product, not just the screen.', 'Trabajé en comunicación visual, así que pienso en el producto entero, no solo en la pantalla.', 'Я работал в визуальных коммуникациях, поэтому думаю о продукте целиком, а не только об экране.', '我做过视觉传达，所以会考虑整个产品，而不只是界面。', 'ビジュアルコミュニケーションの仕事をしていたので、画面だけでなくプロダクト全体を考えます。')
+T['Procuro minha primeira vaga'] = ("I'm looking for my first role", 'Busco mi primer empleo', 'Ищу первую работу', '我在寻找第一份工作', '最初の仕事を探しています')
+T['como dev júnior.'] = ('as a junior developer.', 'como desarrollador junior.', 'junior-разработчиком.', '初级开发者。', 'ジュニア開発者として。')
+T['Vamos conversar'] = ("Let's talk", 'Hablemos', 'Давайте поговорим', '聊聊吧', '話しましょう')
+T['Ver projetos'] = ('See projects', 'Ver proyectos', 'Смотреть проекты', '查看项目', 'プロジェクトを見る')
+T['Estudos'] = ('Studies', 'Estudios', 'Учёба', '学习', '勉強')
+T['Infraestrutura'] = ('Infrastructure', 'Infraestructura', 'Инфраструктура', '基础设施', 'インフラ')
+T['Como trabalho'] = ('How I work', 'Cómo trabajo', 'Как я работаю', '我的工作方式', '仕事の進め方')
+T['Retrato ilustrado de Lucas Souza'] = ('Illustrated portrait of Lucas Souza', 'Retrato ilustrado de Lucas Souza', 'Иллюстрированный портрет Лукаса Соузы', 'Lucas Souza 的插画肖像', 'Lucas Souza のイラストの肖像')
+T['estudo de caso'] = ('case study', 'caso de estudio', 'разбор', '案例', 'ケーススタディ')
+T['app no ar'] = ('live app', 'app en línea', 'работает', '已上线', '公開中')
+T['atualizações'] = ('updates', 'novedades', 'обновлений', '条更新', '件の更新')
+
 DYNAMIC_AND_KEPT = {"language", "gesture", "canvas", "height", "count_one", "count_other", "profile_age"}
 
 
 def main():
     root = pathlib.Path(__file__).resolve().parents[1] / "src" / "dist"
-    import importlib.util, sys
+    import importlib.util
     spec = importlib.util.spec_from_file_location("keys", pathlib.Path(__file__).with_name("chaves.py"))
     keys_mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(keys_mod)
@@ -438,22 +504,18 @@ def main():
     for i, lang in enumerate(LANGS):
         path = root / "locales" / f"{lang}.json"
         old = json.loads(path.read_text())
-        old_keys = list(old)
-        # As traduções antigas da página inicial estavam deslocadas uma linha;
-        # só as das páginas de projeto (a partir de "E-mail") são confiáveis.
-        trusted = set(old_keys[old_keys.index("E-mail"):])
         out = {}
         for key in used:
             if key in T:
                 out[key] = T[key][i]
-            elif key in trusted:
+            elif key in old:
                 out[key] = old[key]
-        for key in old_keys:
-            if key in DYNAMIC_AND_KEPT:
+        for key in DYNAMIC_AND_KEPT:
+            if key in old:
                 out[key] = old[key]
         path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n")
         missing = [k for k in used if k not in out]
-        print(lang, len(out), "entradas; sem tradução (nomes próprios):", len(missing))
+        print(lang, len(out), "entradas; sem tradução (nomes próprios e posts do diário):", len(missing))
 
 
 if __name__ == "__main__":

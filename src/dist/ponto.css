@@ -205,3 +205,4 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+.chain-error { position: absolute; left: var(--edge); top: 8px; z-index: 9; max-width: 90%; white-space: pre-wrap; font: 11px var(--mono); color: var(--accent); }

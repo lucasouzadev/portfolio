@@ -66,7 +66,7 @@ def slug(post):
 
 def data_curta(iso):
     d = date.fromisoformat(iso)
-    return f"{d.day:02d} {MESES[d.month - 1]} {d.year}"
+    return f"{d.day:02d}.{d.month:02d}.{d.year}"
 
 
 def head(title, description, up, extra=""):
@@ -142,7 +142,7 @@ def inicio(posts):
     </nav>
     <button class="tilt-button" type="button" hidden>mexer com o celular</button>
   </div>
-  <a class="latest" href="./diario/#{slug(latest)}"><span class="latest-label">no diário</span> <time datetime="{latest['data']}">{data_curta(latest['data'])}</time> · {e(latest['titulo'])}</a>
+  <a class="latest" href="./diario/#{slug(latest)}"><span class="latest-label">no diário</span> <time datetime="{latest['data']}">{data_curta(latest['data'])}</time> <span lang="pt-BR">{e(latest['titulo'])}</span></a>
 </main>
 """
     extra = """<script type="module" src="./chain.js"></script>
@@ -222,7 +222,7 @@ def projetos():
       <span class="work-head"><span class="work-name">{e(p['nome'])}</span><span class="work-arrow" aria-hidden="true">↗</span></span>
       <span class="work-line">{e(p['frase'])}</span>
       <img src="../images/dither/{p['img']}.png" width="900" height="600" alt="{e(p['alt'])}" loading="lazy">
-      <span class="work-foot"><ul>{tags}</ul><span class="work-case">{tipo} · {i:02d}</span></span>
+      <span class="work-foot"><ul>{tags}</ul><span class="work-case"><span>{tipo}</span> {i:02d}</span></span>
     </a></li>""")
     main = f"""<main class="page work">
   <div class="page-head"><h1>projetos.</h1><p>{len(PROJETOS):02d} projetos · 03 estudos de caso</p></div>
@@ -240,12 +240,12 @@ def diario(posts):
     entradas = []
     for post in posts:
         tags = "".join(f"<li>{e(t)}</li>" for t in post.get("tags", []))
-        entradas.append(f"""    <li><article class="entry" id="{slug(post)}">
+        entradas.append(f"""    <li><article class="entry" id="{slug(post)}" lang="pt-BR">
       <time datetime="{post['data']}">{data_curta(post['data'])}</time>
       <div class="entry-body"><h2>{e(post['titulo'])}</h2><p>{e(post['texto'])}</p><ul class="entry-tags">{tags}</ul></div>
     </article></li>""")
     main = f"""<main class="page journal">
-  <div class="page-head"><h1>diário.</h1><p>{len(posts):02d} atualizações</p></div>
+  <div class="page-head"><h1>diário.</h1><p><span>atualizações</span> {len(posts):02d}</p></div>
   <p class="lede">Um changelog da minha vida de dev: o que fiz, o que aprendi e o que mudou nos projetos.</p>
   <ol class="entries">
 {chr(10).join(entradas)}
