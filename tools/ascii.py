@@ -35,7 +35,7 @@ TINTS = {
 #  colunas, degradê ou None, nome de saída). O recorte fica com a parte da captura que tem
 # forma (título, botões, o afinador), porque o resto das telas é fundo liso.
 JOBS = [
-    ("dialetto-site.webp", (0.22, 0.0, 0.78, 0.62), 960, 960, 30, "azul", "dialetto.png"),
+    ("dialetto-site.webp", (0.12, 0.0, 0.88, 0.62), 1200, 800, 40, "azul", "dialetto.png"),
     ("lucas-avatar.webp", None, 480, 480, 26, None, "avatar.png"),
     ("monologue.png", None, 1200, 800, 44, None, "monologue.png"),
     ("sonata.webp", (0.5, 0.05, 1.0, 1.0), 1200, 800, 40, "violeta", "sonata.png"),
