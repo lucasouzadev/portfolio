@@ -70,10 +70,12 @@ def data_curta(iso):
 
 
 def head(title, description, up, extra=""):
+    importmap = f'<script type="importmap">{{"imports":{{"three":"{up}vendor/three/three.module.min.js","three/addons/":"{up}vendor/three/addons/"}}}}</script>\n'
     return f"""<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+{importmap}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="{e(description)}">
 <meta name="theme-color" content="#1d1c1a">
@@ -143,8 +145,7 @@ def inicio(posts):
   <a class="latest" href="./diario/#{slug(latest)}"><span class="latest-label">no diário</span> <time datetime="{latest['data']}">{data_curta(latest['data'])}</time> · {e(latest['titulo'])}</a>
 </main>
 """
-    extra = """<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="./chain.js"></script>
+    extra = """<script type="module" src="./chain.js"></script>
 """
     page("index.html", "home", "Lucas Souza · Desenvolvimento e projetos",
          "Lucas Souza, dev júnior no Rio de Janeiro. Apps mobile e full stack, um diário de atualizações e os projetos Dialetto, Monologue, Sonata e Octa.",

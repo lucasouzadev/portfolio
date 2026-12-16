@@ -21,7 +21,22 @@ try {
   renderer = null;
 }
 
-if (renderer && stage && nav) start();
+if (renderer && stage && nav) {
+  try {
+    start();
+  } catch (error) {
+    // Se o 3D falhar, os links continuam como uma lista simples.
+    document.documentElement.classList.remove("has-chain");
+    renderer.domElement.remove();
+    console.error(error);
+    if (new URLSearchParams(location.search).has("debug")) {
+      const note = document.createElement("pre");
+      note.className = "chain-error";
+      note.textContent = String(error && error.stack || error);
+      stage.append(note);
+    }
+  }
+}
 
 function start() {
   document.documentElement.classList.add("has-chain");
