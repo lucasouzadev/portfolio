@@ -25,17 +25,20 @@ export function createChain({ kinds, avatarTexture = null, screenTexture = null,
   // Duas composições: larga para computador e paisagem, em U para celular em pé.
   // x é onde cada pingente fica pendurado; drop é quantos elos pequenos ele tem.
   const layouts = {
+    // Computador: a corrente ocupa o meio da tela, com bastante espaço vazio em volta.
     wide: {
-      a: [-7.6, 4.2, -0.6], c: [0.3, -0.7, 0.9], b: [7.6, 4.6, -0.6],
-      clip: { x: -4.7 }, scale: 1,
-      charms: [{ x: -2.75, drop: 3 }, { x: -0.6, drop: 2 }, { x: 1.55, drop: 3 }, { x: 3.85, drop: 1 }],
-      bounds: { x: [-5.8, 5.6], y: [-2.9, 3.6] },
+      a: [-5.6, 3.0, -0.6], c: [0, -0.4, 0.8], b: [5.6, 3.3, -0.6],
+      clip: { x: -3.9 }, scale: 0.9,
+      charms: [{ x: -2.6, drop: 2 }, { x: -0.9, drop: 1 }, { x: 0.9, drop: 2 }, { x: 2.95, drop: 1 }],
+      bounds: { x: [-8.2, 8.2], y: [-4.2, 4.6] },
     },
+    // Celular em pé: a corrente atravessa a tela de lado a lado, os pingentes ficam pequenos
+    // e pendurados quase direto nela, como chaveiros.
     tall: {
-      a: [-3.4, 6.2, -0.6], c: [0, -2.2, 0.8], b: [3.5, 6.5, -0.6],
-      clip: { x: -2.25 }, scale: 0.8,
-      charms: [{ x: -1.35, drop: 1 }, { x: -0.95, drop: 10 }, { x: 1.4, drop: 1 }, { x: 1.05, drop: 9 }],
-      bounds: { x: [-2.9, 2.75], y: [-3.6, 4.4] },
+      a: [-4.6, 2.6, -0.6], c: [0, -0.2, 0.8], b: [4.6, 2.9, -0.6],
+      clip: { x: -3.2 }, scale: 0.62,
+      charms: [{ x: -1.55, drop: 1 }, { x: 0.0, drop: 2 }, { x: 1.2, drop: 1 }, { x: 2.6, drop: 2 }],
+      bounds: { x: [-3.9, 3.9], y: [-5.6, 6.4] },
     },
   };
 
@@ -66,11 +69,10 @@ export function createChain({ kinds, avatarTexture = null, screenTexture = null,
       centers.push({ u, point, odd: i % 2 === 1 });
     }
 
-    // Prende cada pingente no elo deitado mais perto da posição pedida.
+    // Prende cada pingente no elo mais perto da posição pedida.
     function anchorAt(x) {
       let best = null;
       for (const center of centers) {
-        if (center.odd) continue;
         if (!best || Math.abs(center.point.x - x) < Math.abs(best.point.x - x)) best = center;
       }
       return best.point;

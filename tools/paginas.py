@@ -93,13 +93,27 @@ def header(up, current):
     links = "".join(
         f'<a href="{up}{href}"{current_attr if label == current else ""}>{e(label)}</a>' for label, href in NAV
     )
+    toggle = '<button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Tema escuro"><span></span></button>'
+    # No celular o menu fica no hambúrguer, como na referência; no computador, no topo.
     return f"""<header class="top">
   <div class="top-left">
     <a class="brand" href="{up or './'}">lucas souza</a>
-    <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Tema escuro"><span></span></button>
+    {toggle}
   </div>
   <nav class="top-nav" aria-label="Principal">{links}</nav>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
 </header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-head">
+    <a class="brand" href="{up or './'}">lucas souza</a>
+    <button class="menu-close" type="button" aria-label="Fechar menu"><svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d="M2 3 46 21M2 21 46 3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  </div>
+  <nav class="menu-nav" aria-label="Menu">{links}</nav>
+  <div class="menu-foot">
+    <div class="clocks"><span>minha hora <time class="clock-mine">--:--</time></span><span>sua hora <time class="clock-yours">--:--</time></span></div>
+    <div class="menu-tools">{toggle}<div class="menu-language"></div></div>
+  </div>
+</div>
 """
 
 
@@ -128,19 +142,17 @@ def page(path, body_class, title, description, up, current, main, extra=""):
 
 
 def inicio(posts):
-    latest = posts[0]
-    main = f"""<main class="home-main">
-  <h1 class="home-title">Lucas Souza, dev júnior. Construo apps do começo ao fim, com foco em mobile.</h1>
+    main = """<main class="home-main">
+  <h1 class="visually-hidden">Lucas Souza, dev júnior. Construo apps do começo ao fim, com foco em mobile.</h1>
   <div class="stage" id="chain-stage">
+    <p class="chain-hint" aria-hidden="true"><span class="hint-touch">toque nos chaveiros</span><span class="hint-mouse">clique nos chaveiros</span></p>
     <nav class="charm-nav" aria-label="Páginas">
       <a data-charm="coin" href="./sobre/">sobre</a>
       <a data-charm="phone" href="./projetos/">projetos</a>
       <a data-charm="notebook" href="./diario/">diário</a>
       <a data-charm="hello" href="./contato/">contato</a>
     </nav>
-    <button class="tilt-button" type="button" hidden>mexer com o celular</button>
   </div>
-  <a class="latest" href="./diario/#{slug(latest)}"><span class="latest-label">no diário</span> <time datetime="{latest['data']}">{data_curta(latest['data'])}</time> <span lang="pt-BR">{e(latest['titulo'])}</span></a>
 </main>
 """
     extra = """<script type="module" src="./chain.js"></script>

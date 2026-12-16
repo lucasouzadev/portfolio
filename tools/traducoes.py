@@ -9,6 +9,11 @@ import pathlib
 
 LANGS = ["en", "es", "ru", "zh-Hans", "ja"]
 T = {
+    "toque nos chaveiros": ("Tap the keychains", "Toca los llaveros", "Нажмите на брелоки", "点按钥匙扣", "キーホルダーをタップ"),
+    "clique nos chaveiros": ("Click the keychains", "Haz clic en los llaveros", "Нажмите на брелоки", "点击钥匙扣", "キーホルダーをクリック"),
+    "Abrir menu": ("Open menu", "Abrir menú", "Открыть меню", "打开菜单", "メニューを開く"),
+    "Fechar menu": ("Close menu", "Cerrar menú", "Закрыть меню", "关闭菜单", "メニューを閉じる"),
+    "Menu": ("Menu", "Menú", "Меню", "菜单", "メニュー"),
     "06 projetos · 03 estudos de caso": ("06 projects · 03 case studies", "06 proyectos · 03 casos de estudio", "06 проектов · 03 разбора", "06 个项目 · 03 个案例", "06 プロジェクト · 03 ケーススタディ"),
     "Projetos de Lucas Souza: Dialetto, Monologue, Cmovee, Sonata, Octa e Agent Kit.": (
         "Projects by Lucas Souza: Dialetto, Monologue, Cmovee, Sonata, Octa and Agent Kit.",

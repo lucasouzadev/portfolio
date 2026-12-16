@@ -22,7 +22,19 @@
     <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Tema escuro"><span></span></button>
   </div>
   <nav class="top-nav" aria-label="Principal"><a href="../sobre/" aria-current="page">sobre</a><a href="../projetos/">projetos</a><a href="../diario/">diário</a><a href="../contato/">contato</a></nav>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
 </header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-head">
+    <a class="brand" href="../">lucas souza</a>
+    <button class="menu-close" type="button" aria-label="Fechar menu"><svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d="M2 3 46 21M2 21 46 3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  </div>
+  <nav class="menu-nav" aria-label="Menu"><a href="../sobre/" aria-current="page">sobre</a><a href="../projetos/">projetos</a><a href="../diario/">diário</a><a href="../contato/">contato</a></nav>
+  <div class="menu-foot">
+    <div class="clocks"><span>minha hora <time class="clock-mine">--:--</time></span><span>sua hora <time class="clock-yours">--:--</time></span></div>
+    <div class="menu-tools"><button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Tema escuro"><span></span></button><div class="menu-language"></div></div>
+  </div>
+</div>
 <main class="page about">
   <section class="about-hero">
     <div class="about-copy">

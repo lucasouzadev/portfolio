@@ -10,7 +10,6 @@ import { createChain } from "./chain-scene.js";
 
 const stage = document.querySelector("#chain-stage");
 const nav = document.querySelector(".charm-nav");
-const tiltButton = document.querySelector(".tilt-button");
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const coarse = window.matchMedia("(pointer: coarse)");
 const debug = new URLSearchParams(location.search).has("debug");
@@ -131,11 +130,16 @@ function start() {
       for (const p of model.pendants) p.vz += (event.movementX || 0) * 0.012;
       if (Math.hypot(event.clientX - down.x, event.clientY - down.y) > 8) down.moved = true;
     }
-    if (event.pointerType === "mouse") setHovered(hit(event));
+    if (event.pointerType === "mouse") {
+      const found = hit(event);
+      if (found) stage.classList.add("is-touched");
+      setHovered(found);
+    }
   });
   canvas.addEventListener("pointerleave", () => { setHovered(null); look.tx = 0; look.ty = 0; });
   canvas.addEventListener("pointerdown", event => {
     down = { x: event.clientX, y: event.clientY, moved: false, target: hit(event) };
+    stage.classList.add("is-touched");
   });
   canvas.addEventListener("pointerup", event => {
     const start = down;
@@ -148,10 +152,13 @@ function start() {
       window.setTimeout(() => { window.location.href = target.charm.link.href; }, 220);
     } else {
       for (const p of model.pendants) p.vz += (Math.random() - 0.5) * 1.6;
+      askTilt?.();
     }
   });
 
-  // No iPhone o acesso à inclinação precisa de permissão, pedida pelo botão.
+  // No iPhone o acesso à inclinação precisa de permissão. Em vez de um botão na tela,
+  // ela é pedida no primeiro toque fora dos pingentes, para a tela inicial ficar limpa.
+  let askTilt = null;
   function onOrientation(event) {
     if (event.gamma == null || event.beta == null) return;
     if (tilt.baseBeta == null) tilt.baseBeta = event.beta;
@@ -159,18 +166,18 @@ function start() {
     tilt.y = THREE.MathUtils.clamp((event.beta - tilt.baseBeta) / 35, -1, 1);
   }
   if (!reduceMotion.matches && "DeviceOrientationEvent" in window) {
-    const ask = typeof DeviceOrientationEvent.requestPermission === "function";
-    if (ask && coarse.matches && tiltButton) {
-      tiltButton.hidden = false;
-      tiltButton.addEventListener("click", async () => {
-        try {
-          if (await DeviceOrientationEvent.requestPermission() === "granted") {
-            window.addEventListener("deviceorientation", onOrientation);
-          }
-        } catch { /* Sem permissão, a corrente segue o toque. */ }
-        tiltButton.hidden = true;
-      });
-    } else if (!ask) {
+    if (typeof DeviceOrientationEvent.requestPermission === "function") {
+      if (coarse.matches) {
+        askTilt = async () => {
+          askTilt = null;
+          try {
+            if (await DeviceOrientationEvent.requestPermission() === "granted") {
+              window.addEventListener("deviceorientation", onOrientation);
+            }
+          } catch { /* Sem permissão, a corrente segue o toque. */ }
+        };
+      }
+    } else {
       window.addEventListener("deviceorientation", onOrientation);
     }
   }

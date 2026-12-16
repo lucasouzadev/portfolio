@@ -82,10 +82,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .home-main { position: relative; min-height: 0; }
 .stage { position: absolute; inset: 0; }
 .stage canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
-.home-title { position: absolute; left: var(--edge); bottom: 44px; z-index: 2; max-width: 30ch; font-size: 15px; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; color: var(--muted); pointer-events: none; }
-.latest { position: absolute; left: var(--edge); bottom: 12px; z-index: 2; font-size: 13px; color: var(--ink); }
-.latest-label { font: 11px var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--accent); }
-.latest:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 /* Sem 3D, os pingentes viram uma lista simples. */
 .charm-nav { position: absolute; inset: 0; display: grid; place-content: center; gap: 10px; text-align: center; }
@@ -93,14 +89,13 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .charm-nav a:hover { color: var(--accent); }
 .has-chain .charm-nav { inset: 0; display: block; pointer-events: none; }
 .has-chain .charm-nav a {
-  position: absolute; left: 0; top: 0; pointer-events: auto; white-space: nowrap;
+  position: absolute; left: 0; top: 0; white-space: nowrap;
   padding: 4px 9px; border-radius: 999px; font: 500 11px var(--mono); letter-spacing: .12em; text-transform: uppercase;
-  color: var(--muted); opacity: 0; transition: opacity .4s, color .15s, background-color .15s;
+  color: var(--page); background: var(--ink);
+  /* Sem rótulos na tela: o link só aparece para quem navega pelo teclado. */
+  opacity: 0; pointer-events: none; transition: opacity .2s;
 }
-.has-chain .stage.is-ready .charm-nav a { opacity: 1; }
-.has-chain .charm-nav a:hover, .has-chain .charm-nav a.is-active, .has-chain .charm-nav a:focus-visible { color: var(--page); background: var(--ink); }
-.tilt-button { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 3; padding: 8px 14px; border-radius: 999px; background: var(--ink); color: var(--page); font: 500 12px var(--mono); text-transform: uppercase; letter-spacing: .08em; }
-.tilt-button[hidden] { display: none; }
+.has-chain .charm-nav a:focus-visible { opacity: 1; }
 
 /* Páginas internas. */
 .inner .top { position: sticky; top: 0; padding-bottom: 12px; background: var(--page); }
@@ -176,21 +171,51 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .contact-rows strong { font-size: clamp(22px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.05em; overflow-wrap: anywhere; }
 .contact-rows a:hover strong { color: var(--accent); }
 
+/* Dica curta, como na referência; some no primeiro toque. */
+.chain-hint { position: absolute; left: 0; right: 0; top: 16%; z-index: 2; text-align: center; font-size: 15px; font-weight: 400; letter-spacing: -0.01em; color: var(--muted); opacity: 0; pointer-events: none; transition: opacity .6s; }
+.has-chain .stage.is-ready .chain-hint { opacity: 1; }
+.has-chain .stage.is-touched .chain-hint { opacity: 0; }
+.chain-hint .hint-touch { display: none; }
+@media (pointer: coarse) { .chain-hint .hint-touch { display: inline; } .chain-hint .hint-mouse { display: none; } }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Menu do celular: hambúrguer e painel claro que desce do topo, como na referência. */
+.menu-button { display: none; width: 40px; height: 28px; position: relative; }
+.menu-button span { position: absolute; left: 4px; right: 4px; height: 2px; background: currentColor; }
+.menu-button span:nth-child(1) { top: 6px; }
+.menu-button span:nth-child(2) { top: 13px; }
+.menu-button span:nth-child(3) { top: 20px; }
+.menu { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; flex-direction: column; min-height: 86svh; padding: 12px var(--edge) 16px; background: var(--ink); color: var(--page); transform: translateY(-100%); transition: transform .32s cubic-bezier(.2,.8,.2,1); }
+.menu[hidden] { display: none; }
+.menu.is-open { transform: none; }
+.menu-head { display: flex; justify-content: space-between; align-items: center; }
+.menu-head .brand { font-size: 22px; }
+.menu-close { display: grid; place-items: center; width: 52px; height: 32px; }
+.menu-nav { display: flex; flex-direction: column; gap: 2px; margin-top: 28px; }
+.menu-nav a { font-size: 44px; font-weight: 700; letter-spacing: -0.065em; line-height: 1.12; }
+.menu-nav a[aria-current=page] { text-decoration: line-through; text-decoration-thickness: 3px; }
+.menu-foot { margin-top: auto; display: flex; flex-direction: column; gap: 16px; }
+.menu-foot .clocks { justify-content: space-between; }
+.menu-foot .clocks time { color: inherit; }
+.menu-tools { display: flex; justify-content: space-between; align-items: center; }
+.menu .theme-toggle { background: var(--page); }
+.menu .theme-toggle span { background: var(--ink); }
+.menu .language-picker, .menu .language-picker select { color: inherit; }
+.menu-open body { overflow: hidden; }
+
 @media (max-width: 900px) {
   .work-grid { grid-template-columns: repeat(2, 1fr); }
   .about-hero { grid-template-columns: 1fr; min-height: 0; }
   .about-portrait { max-width: 420px; }
 }
 @media (max-width: 640px) {
-  .top { flex-wrap: wrap; row-gap: 8px; }
   .brand { font-size: 22px; }
-  .top-nav { width: 100%; justify-content: space-between; gap: 0; }
-  .top-nav a { font-size: 21px; }
-  .bottom { flex-direction: column-reverse; align-items: flex-start; gap: 8px; }
-  .bottom-right { justify-content: flex-start; gap: 14px; }
-  .home .bottom .rights { display: none; }
-  .home-title { bottom: 40px; font-size: 13px; max-width: 26ch; }
-  .latest { font-size: 12px; }
+  .top-nav, .top .theme-toggle { display: none; }
+  .menu-button { display: block; }
+  /* Rodapé limpo: só direitos e redes. Relógios e idioma ficam no menu. */
+  .bottom { font-size: 13px; }
+  .bottom .clocks { display: none; }
+  .social { gap: 16px; }
   .work-grid { grid-template-columns: 1fr; }
   .about-points li { grid-template-columns: 26px 1fr; }
   .about-points li span:last-child { grid-column: 2; }
