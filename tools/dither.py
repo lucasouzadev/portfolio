@@ -36,7 +36,6 @@ JOBS = [
     ("sonata.webp", "azul", 900, 600, 3, 1.5, "sonata.png"),
     ("octa.webp", "rosa", 900, 600, 3, 1.5, "octa.png"),
     ("cmovee.webp", "vermelho", 900, 600, 3, 1.4, "cmovee.png"),
-    ("bancada.webp", "tinta", 900, 600, 3, 1.5, "bancada.png"),
     ("agent-kit.png", "vermelho", 900, 600, 3, 1.3, "agent-kit.png"),
 ]
 

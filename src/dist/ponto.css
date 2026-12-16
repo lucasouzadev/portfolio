@@ -203,12 +203,47 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .menu .language-picker, .menu .language-picker select { color: inherit; }
 .menu-open body { overflow: hidden; }
 
+/* Páginas de projeto: imagem grande, ficha em colunas e navegação entre projetos, como na referência. */
+.case { padding-top: 8px; }
+.case-hero { margin: 0 calc(var(--edge) * -1 + 10px); border-radius: 16px; overflow: hidden; background: var(--card); }
+.case-hero img { width: 100%; max-height: 78svh; object-fit: cover; }
+.case-hero img.is-pixel, .case-figure img { image-rendering: pixelated; }
+.case-intro { padding: 40px 20px 0; }
+.case-intro h1 { font-size: clamp(30px, 3vw, 40px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.case-lead { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+.case-kind { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; padding-top: 6px; }
+.case-phrase { font-size: clamp(22px, 2.6vw, 34px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.12; max-width: 30ch; }
+.case-cols { display: grid; grid-template-columns: 220px 1fr 1fr; gap: 24px 40px; padding: 28px 0; }
+.case-cols h2, .case-block h3 { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 12px; }
+.case-cols ul { font-size: 15px; line-height: 1.6; }
+.case-cols p, .case-block p { font-size: 16px; line-height: 1.6; color: var(--muted); max-width: 60ch; }
+.case-links { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 12px; }
+.case-figure { margin: 48px 0; border-radius: 16px; overflow: hidden; }
+.case-figure img { width: 100%; }
+.case-block { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 32px 20px; border-top: 1px solid var(--line); }
+.case-block h3 { margin: 4px 0 0; }
+.case-list { display: grid; gap: 10px; font-size: 17px; line-height: 1.45; }
+.case-list li::before { content: "— "; color: var(--muted); }
+.case-block .rows { margin: 0; }
+.case-nav { display: grid; grid-template-columns: 1fr 1fr; margin: 56px 0 24px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.case-nav a { display: flex; flex-direction: column; gap: 6px; padding: 28px 20px; font-size: clamp(28px, 4vw, 52px); font-weight: 700; letter-spacing: -0.06em; line-height: 1; transition: color .15s; }
+.case-nav a + a { text-align: right; align-items: flex-end; border-left: 1px solid var(--line); }
+.case-nav a span { font: 600 11px var(--mono); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.case-nav a:hover { color: var(--accent); }
+
 @media (max-width: 900px) {
   .work-grid { grid-template-columns: repeat(2, 1fr); }
   .about-hero { grid-template-columns: 1fr; min-height: 0; }
   .about-portrait { max-width: 420px; }
 }
 @media (max-width: 640px) {
+  .case-hero { margin: 0; border-radius: 12px; }
+  .case-intro { padding: 28px 0 0; }
+  .case-lead, .case-cols, .case-block { grid-template-columns: 1fr; gap: 12px; }
+  .case-block { padding: 28px 0; }
+  .case-nav { grid-template-columns: 1fr; }
+  .case-nav a + a { border-left: 0; border-top: 1px solid var(--line); }
+  .case-nav a { padding: 22px 0; }
   .brand { font-size: 22px; }
   .top-nav, .top .theme-toggle { display: none; }
   .menu-button { display: block; }

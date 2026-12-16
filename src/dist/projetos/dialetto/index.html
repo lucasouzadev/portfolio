@@ -1,48 +1,78 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Um lugar para organizar projetos musicais, acompanhar versões de áudio e compartilhar trabalhos em andamento.">
-  <title>Dialetto · Lucas Souza</title>
-  <link rel="icon" href="../../identity-mark.svg" type="image/svg+xml">
-  <script src="../../theme.js"></script>
-  <link rel="stylesheet" href="../../case-base.css">
-  <link rel="stylesheet" href="../../parallel.css">
-  <link rel="stylesheet" href="../../identity.css">
-  <link rel="stylesheet" href="../../site.css">
-  <meta name="theme-color" content="#fbfbfa">
-  <script type="module" src="../../i18n.js"></script>
+<meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"../../vendor/three/three.module.min.js","three/addons/":"../../vendor/three/addons/"}}</script>
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Um lugar para organizar projetos musicais, acompanhar versões de áudio e compartilhar trabalhos em andamento.">
+<meta name="theme-color" content="#1d1c1a">
+<title>Dialetto · Lucas Souza</title>
+<link rel="icon" href="../../identity-mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../../theme.js"></script>
+<link rel="stylesheet" href="../../ponto.css">
+<script type="module" src="../../i18n.js"></script>
+<script type="module" src="../../shell.js"></script>
 </head>
-<body>
-  <main class="page project-page">
-    <div class="case-navigation"><a class="back-link" href="../">Voltar ao portfólio</a><div class="language-picker" hidden><svg class="language-icon" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="portfolio-language" aria-label="Idioma"></select></div></div>
-    <article>
-      <header class="project-intro">
-        <p class="project-status">Projeto independente · Web e mobile</p>
-        <h1 class="project-page-title"><img class="project-icon" src="../../project-icons/dialetto.webp" alt="" width="44" height="44">Dialetto</h1>
-        <p class="project-summary">Um lugar para organizar projetos musicais, acompanhar versões de áudio e compartilhar trabalhos em andamento.</p>
-        <div class="project-links"><a href="https://dialetto.club" target="_blank" rel="noopener">Site do projeto</a><a href="https://github.com/lucasouzadev/dialetto-builds" target="_blank" rel="noopener">Builds e automações no GitHub</a></div>
-      </header>
-<figure class="case-evidence"><a href="../../images/dialetto-site.webp" target="_blank" rel="noopener"><img src="../../images/dialetto-site.webp" alt="Página inicial do Dialetto"></a><figcaption>Página inicial do Dialetto · abra a imagem para ampliar</figcaption></figure>
-      <section class="case-section">
-        <h2>A proposta</h2><p>Trabalhos musicais passam por várias versões. O Dialetto reúne essas etapas em um projeto, mantendo a organização das faixas e do material que ainda está sendo desenvolvido.</p>
-      </section>
-      <section class="case-section">
-        <h2>Minha participação</h2><p>Sou responsável pelo desenvolvimento e pela evolução do produto. Trabalho com agentes de IA no processo de implementação, testes e revisão.</p>
-      </section>
-      <section class="case-section">
-        <h2>O que o projeto reúne</h2><ul class="feature-list"><li>Organização de projetos e faixas musicais.</li><li>Acompanhamento de versões de áudio ao longo do trabalho.</li><li>Compartilhamento de materiais em andamento.</li></ul>
-      </section>
-      <section class="case-section">
-        <h2>Construção</h2><p>Um só front em React atende web, PWA, iOS e Android via Capacitor. O back-end fica no Supabase, com regras de acesso no próprio banco, e um worker processa o áudio enviado.</p>
-        <dl class="tech-list"><div><dt>React e TypeScript</dt><dd>Interfaces web</dd></div><div><dt>Capacitor</dt><dd>Integração com iOS e Android</dd></div><div><dt>Java</dt><dd>Plugins nativos para áudio em segundo plano e arquivos compartilhados</dd></div><div><dt>Node e ffmpeg</dt><dd>Processamento de áudio</dd></div><div><dt>Supabase</dt><dd>Banco, autenticação, armazenamento e realtime</dd></div><div><dt>Fly.io</dt><dd>Worker de áudio</dd></div></dl>
-      </section>
-    </article>
-    <footer class="case-footer">
-      <a href="../">Todos os projetos</a>
-      <a href="../../contato/">Entrar em contato</a>
-    </footer>
-  </main>
+<body class="inner">
+<header class="top">
+  <div class="top-left">
+    <a class="brand" href="../../">lucas souza</a>
+    <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Tema escuro"><span></span></button>
+  </div>
+  <nav class="top-nav" aria-label="Principal"><a href="../../sobre/">sobre</a><a href="../../projetos/" aria-current="page">projetos</a><a href="../../diario/">diário</a><a href="../../contato/">contato</a></nav>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+</header>
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <div class="menu-head">
+    <a class="brand" href="../../">lucas souza</a>
+    <button class="menu-close" type="button" aria-label="Fechar menu"><svg viewBox="0 0 48 24" width="48" height="24" aria-hidden="true"><path d="M2 3 46 21M2 21 46 3" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+  </div>
+  <nav class="menu-nav" aria-label="Menu"><a href="../../sobre/">sobre</a><a href="../../projetos/" aria-current="page">projetos</a><a href="../../diario/">diário</a><a href="../../contato/">contato</a></nav>
+  <div class="menu-foot">
+    <div class="clocks"><span>minha hora <time class="clock-mine">--:--</time></span><span>sua hora <time class="clock-yours">--:--</time></span></div>
+    <div class="menu-tools"><button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Tema escuro"><span></span></button><div class="menu-language"></div></div>
+  </div>
+</div>
+<main class="page case">
+  <figure class="case-hero"><img src="../../images/dialetto-site.webp" alt="Página inicial do Dialetto"></figure>
+  <section class="case-intro" aria-label="Dialetto">
+    <h1>Dialetto</h1>
+    <div class="case-lead"><p class="case-kind">Projeto independente · Web e mobile</p><p class="case-phrase">Um lugar para organizar projetos musicais, acompanhar versões de áudio e compartilhar trabalhos em andamento.</p></div>
+    <div class="case-cols">
+      <div><h2>Stack</h2><ul><li>React e TypeScript</li><li>Capacitor</li><li>Java</li><li>Node e ffmpeg</li><li>Supabase</li><li>Fly.io</li></ul></div>
+      <div><h2>A proposta</h2><p>Trabalhos musicais passam por várias versões. O Dialetto reúne essas etapas em um projeto, mantendo a organização das faixas e do material que ainda está sendo desenvolvido.</p></div>
+      <div><h2>Construção</h2><p>Um só front em React atende web, PWA, iOS e Android via Capacitor. O back-end fica no Supabase, com regras de acesso no próprio banco, e um worker processa o áudio enviado.</p></div>
+    </div>
+    <div class="case-links"><a class="pill" href="https://dialetto.club" target="_blank" rel="noopener">Abrir o Dialetto ↗</a><a class="pill" href="https://github.com/lucasouzadev/dialetto-builds" target="_blank" rel="noopener">Builds e automações no GitHub ↗</a></div>
+  </section>
+  <figure class="case-figure"><img src="../../images/dither/dialetto.png" alt="Página inicial do Dialetto em pontos azuis" loading="lazy"></figure>
+  <section class="case-block">
+    <h3>Minha participação</h3>
+    <p>Sou responsável pelo desenvolvimento e pela evolução do produto. Trabalho com agentes de IA no processo de implementação, testes e revisão.</p>
+  </section>
+  <section class="case-block">
+    <h3>O que o projeto reúne</h3>
+    <ul class="case-list"><li>Organização de projetos e faixas musicais.</li><li>Acompanhamento de versões de áudio ao longo do trabalho.</li><li>Compartilhamento de materiais em andamento.</li></ul>
+  </section>
+  <section class="case-block">
+    <h3>Ferramentas</h3>
+    <dl class="rows"><div><dt>React e TypeScript</dt><dd>Interfaces web</dd></div><div><dt>Capacitor</dt><dd>Integração com iOS e Android</dd></div><div><dt>Java</dt><dd>Plugins nativos para áudio em segundo plano e arquivos compartilhados</dd></div><div><dt>Node e ffmpeg</dt><dd>Processamento de áudio</dd></div><div><dt>Supabase</dt><dd>Banco, autenticação, armazenamento e realtime</dd></div><div><dt>Fly.io</dt><dd>Worker de áudio</dd></div></dl>
+  </section>
+  <nav class="case-nav" aria-label="Projetos"><a href="../agent-kit/"><span>projeto anterior</span> Agent Kit</a><a href="../monologue/"><span>próximo projeto</span> Monologue</a></nav>
+  <section class="cta">
+    <h2><span>Procuro minha primeira vaga</span> <span>como dev júnior.</span></h2>
+    <div class="cta-links"><a class="pill" href="mailto:lucasouza1975@gmail.com?subject=Vaga">Vamos conversar</a><a class="pill pill-ghost" href="../../projetos/">Ver projetos</a></div>
+  </section>
+</main>
+<footer class="bottom">
+  <p class="rights">todos os direitos reservados · ponto.club ©</p>
+  <div class="bottom-right">
+    <div class="clocks"><span>minha hora <time class="clock-mine">--:--</time></span><span>sua hora <time class="clock-yours">--:--</time></span></div>
+    <nav class="social" aria-label="Redes"><a href="https://github.com/lucasouzadev" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .6 1.4.2 2.4.1 2.7.7.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z"/></svg></a><a href="https://www.linkedin.com/in/lucas-souza-09401a301/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.5h4V21H3V9.5Zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5Z"/></svg></a><a href="mailto:lucasouza1975@gmail.com?subject=Vaga" aria-label="E-mail"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3.5 5.5h17v13h-17z"/><path fill="none" stroke="currentColor" stroke-width="2" d="m4 6 8 7 8-7"/></svg></a></nav>
+    <div class="language-picker" hidden><svg class="language-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><select id="portfolio-language" aria-label="Idioma"></select></div>
+  </div>
+</footer>
 </body>
 </html>

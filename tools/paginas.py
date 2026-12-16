@@ -32,11 +32,11 @@ PROJETOS = [
     {"nome": "Monologue", "frase": "Diário local-first para iPhone.", "img": "monologue", "alt": "Arte do Monologue em pontos rosa",
      "tags": ["React Native", "TypeScript", "Swift", "SQLite"], "href": "monologue/", "externo": False},
     {"nome": "Cmovee", "frase": "Tarefas como missões num mapa.", "img": "cmovee", "alt": "Mapa do Cmovee em pontos vermelhos",
-     "tags": ["Svelte", "TypeScript", "Three.js", "Capacitor"], "href": "https://cmovee.ponto.club", "externo": True},
+     "tags": ["Svelte", "TypeScript", "Three.js", "Capacitor"], "href": "cmovee/", "externo": False},
     {"nome": "Sonata", "frase": "Um afinador que grava.", "img": "sonata", "alt": "Tela do Sonata em pontos azuis",
-     "tags": ["Svelte", "TypeScript", "Capacitor", "Swift · Kotlin"], "href": "https://sonata.ponto.club", "externo": True},
+     "tags": ["Svelte", "TypeScript", "Capacitor", "Swift · Kotlin"], "href": "sonata/", "externo": False},
     {"nome": "Octa", "frase": "Biblioteca de vídeos feita só de links.", "img": "octa", "alt": "Tela do Octa em pontos rosa",
-     "tags": ["Svelte", "TypeScript", "PWA", "Go"], "href": "https://octa.ponto.club", "externo": True},
+     "tags": ["Svelte", "TypeScript", "PWA", "Go"], "href": "octa/", "externo": False},
     {"nome": "Agent Kit", "frase": "Um processo verificável para agentes de código.", "img": "agent-kit", "alt": "Arte do Agent Kit em pontos vermelhos",
      "tags": ["Agent Skills", "Hooks", "GitHub Actions"], "href": "agent-kit/", "externo": False},
 ]
@@ -166,7 +166,7 @@ def sobre():
     pontos = [
         ("01", "Mobile primeiro", "Apps que cabem no bolso: iPhone, Android e o que vier."),
         ("02", "Do começo ao fim", "Interface, API, banco e deploy no mesmo projeto."),
-        ("03", "Infra própria", "VPS com Coolify, domínios e um celular antigo que virou servidor."),
+        ("03", "Infra própria", "VPS com Coolify, domínios e um celular antigo que virou servidor de Minecraft."),
         ("04", "IA dirigida", "Programo com agentes de IA: eu decido, reviso e testo."),
     ]
     rows = "".join(f'<li><span class="num">{n}</span><strong>{e(t)}</strong><span>{e(d)}</span></li>' for n, t, d in pontos)
@@ -194,7 +194,7 @@ def sobre():
     <h2>Infraestrutura</h2>
     <dl class="rows">
       <div><dt>VPS</dt><dd>Servidor Ubuntu na Hostinger com Coolify. Cada push no GitHub vira um deploy em Docker, com HTTPS automático.</dd></div>
-      <div><dt>Celular servidor</dt><dd>Transformei um celular antigo num servidor que fica ligado em casa.</dd></div>
+      <div><dt>Celular servidor</dt><dd>Um celular antigo com Termux virou servidor de Minecraft Bedrock, com PowerNukkitX, para uns 10 amigos. O próximo passo é abrir para amigos de fora pela VPS, com lista de permitidos.</dd></div>
       <div><dt>Rede e domínios</dt><dd>Registrei o ponto.club e ligo cada subdomínio pelo DNS. Configuro CORS, variáveis de ambiente e acesso do GitHub só aos repositórios que cada serviço precisa.</dd></div>
       <div><dt>Nuvem</dt><dd>Cloudflare para domínios, Workers e R2. Fly.io no worker de áudio do Dialetto. Supabase, Neon, Render e Resend.</dd></div>
     </dl>
@@ -227,7 +227,7 @@ def projetos():
         href = p["href"]
         alvo = ' target="_blank" rel="noopener"' if p["externo"] else ""
         tags = "".join(f"<li>{e(t)}</li>" for t in p["tags"])
-        tipo = "app no ar" if p["externo"] else "estudo de caso"
+        tipo = "caso"
         cards.append(f"""    <li><a class="work-card" href="{href}"{alvo}>
       <span class="work-head"><span class="work-name">{e(p['nome'])}</span><span class="work-arrow" aria-hidden="true">↗</span></span>
       <span class="work-line">{e(p['frase'])}</span>
@@ -235,7 +235,7 @@ def projetos():
       <span class="work-foot"><ul>{tags}</ul><span class="work-case"><span>{tipo}</span> {i:02d}</span></span>
     </a></li>""")
     main = f"""<main class="page work">
-  <div class="page-head"><h1>projetos.</h1><p>{len(PROJETOS):02d} projetos · 03 estudos de caso</p></div>
+  <div class="page-head"><h1>projetos.</h1><p>{len(PROJETOS):02d} projetos</p></div>
   <ul class="work-grid">
 {chr(10).join(cards)}
   </ul>
@@ -283,6 +283,140 @@ def contato():
          "Fale com Lucas Souza por e-mail, LinkedIn ou GitHub.", "../", "contato", main)
 
 
+CASOS = [
+    {"slug": "dialetto", "nome": "Dialetto", "tipo": "Projeto independente · Web e mobile",
+     "frase": "Um lugar para organizar projetos musicais, acompanhar versões de áudio e compartilhar trabalhos em andamento.",
+     "hero": "dialetto-site.webp", "hero_alt": "Página inicial do Dialetto",
+     "dither": "dialetto.png", "dither_alt": "Página inicial do Dialetto em pontos azuis",
+     "links": [("Abrir o Dialetto", "https://dialetto.club"), ("Builds e automações no GitHub", "https://github.com/lucasouzadev/dialetto-builds")],
+     "proposta": "Trabalhos musicais passam por várias versões. O Dialetto reúne essas etapas em um projeto, mantendo a organização das faixas e do material que ainda está sendo desenvolvido.",
+     "participacao": "Sou responsável pelo desenvolvimento e pela evolução do produto. Trabalho com agentes de IA no processo de implementação, testes e revisão.",
+     "reune": ["Organização de projetos e faixas musicais.", "Acompanhamento de versões de áudio ao longo do trabalho.", "Compartilhamento de materiais em andamento."],
+     "construcao": "Um só front em React atende web, PWA, iOS e Android via Capacitor. O back-end fica no Supabase, com regras de acesso no próprio banco, e um worker processa o áudio enviado.",
+     "stack": [("React e TypeScript", "Interfaces web"), ("Capacitor", "Integração com iOS e Android"), ("Java", "Plugins nativos para áudio em segundo plano e arquivos compartilhados"), ("Node e ffmpeg", "Processamento de áudio"), ("Supabase", "Banco, autenticação, armazenamento e realtime"), ("Fly.io", "Worker de áudio")]},
+    {"slug": "monologue", "nome": "Monologue", "tipo": "Projeto independente · Mobile",
+     "frase": "Um diário local-first para iPhone: o que você escreve fica no aparelho, sem conta.",
+     "hero": "monologue.png", "hero_alt": "Arte em pixels do Monologue: a estrela vermelha nascendo atrás de um morro florido", "pixel": True,
+     "dither": "monologue.png", "dither_alt": "Arte do Monologue em pontos rosa",
+     "links": [("Site do projeto", "https://monologo.club"), ("Builds e automações no GitHub", "https://github.com/lucasouzadev/monologue-builds")],
+     "proposta": "O Monologue é um diário pessoal que funciona sem internet e sem conta. As entradas ficam no aparelho e podem ser reencontradas pelo calendário e pela busca.",
+     "participacao": "Conduzo a concepção, as decisões de interface e o desenvolvimento do produto com apoio de agentes de IA. O trabalho inclui revisar os fluxos e testar as interações no celular.",
+     "reune": ["Escrita, calendário e busca das entradas.", "Telas, menus e reconhecimento de texto nativos em Swift, além de widgets e extensão de compartilhamento.", "Armazenamento local em SQLite."],
+     "construcao": "A interface é feita em React Native com TypeScript, e as partes que precisam parecer do sistema são módulos nativos em Swift. Atualizações de JavaScript saem por OTA, separadas dos builds nativos.",
+     "stack": [("React Native e TypeScript", "Interface mobile"), ("Swift", "Módulos nativos, widgets e extensão"), ("Expo e EAS Update", "Builds e atualizações OTA"), ("SQLite", "Armazenamento local"), ("Maestro", "Testes de ponta a ponta")]},
+    {"slug": "cmovee", "nome": "Cmovee", "tipo": "Projeto independente · Mobile e web",
+     "frase": "Tarefas como missões num mapa: uma bússola noturna com o bairro real em 3D aponta para onde cada missão está.",
+     "hero": "cmovee.webp", "hero_alt": "Bússola do Cmovee com o bairro em 3D",
+     "dither": "cmovee.png", "dither_alt": "Mapa do Cmovee em pontos vermelhos",
+     "links": [("Abrir o Cmovee", "https://cmovee.ponto.club"), ("Código no GitHub", "https://github.com/lucasouzadev/cmovee")],
+     "proposta": "Cada tarefa vira uma missão presa a um lugar. A bússola gira com o celular, mostra o bairro em 3D e aponta o caminho; ao chegar, a missão pode ser concluída e rende XP, nível e sequência de dias.",
+     "participacao": "Defino a ideia, a interface e as regras do jogo, e desenvolvo com agentes de IA. Testo no iPhone o sensor de direção, o GPS e o mapa, e registro cada decisão no repositório.",
+     "reune": ["Bússola com o bairro real em 3D, feito de prédios, ruas, água e parques do OpenStreetMap.", "Missões com lugar, prazo, prioridade e condições, guardadas no aparelho.", "Mapa expandido com pinos, rastro e linha até o destino.", "XP, nível, sequência de dias e conquistas calculados do histórico."],
+     "construcao": "Um só código em Svelte atende a web e, pelo Capacitor, iOS e Android. A cena 3D carrega depois da bússola, então o app responde na hora mesmo sem WebGL. O mapa vem de blocos servidos pelo meu próprio servidor, com cache no aparelho.",
+     "stack": [("Svelte e TypeScript", "Interface e estado do app"), ("Three.js", "Bairro em 3D"), ("Capacitor", "iOS e Android"), ("OpenStreetMap", "Prédios, ruas e endereços"), ("Vitest", "Testes da lógica")]},
+    {"slug": "sonata", "nome": "Sonata", "tipo": "Projeto independente · Mobile e web",
+     "frase": "Um afinador que grava: mostra a nota e o quanto ela está fora, guarda o que você tocou e compara cada take com uma gravação de referência.",
+     "hero": "sonata.webp", "hero_alt": "Tela do afinador do Sonata",
+     "dither": "sonata.png", "dither_alt": "Tela do Sonata em pontos azuis",
+     "links": [("Abrir o Sonata", "https://sonata.ponto.club"), ("Código no GitHub", "https://github.com/lucasouzadev/sonata")],
+     "proposta": "Afinar e gravar costumam ficar em apps separados. O Sonata junta os dois para estudantes e músicos: o afinador e a gravação são de uso livre, e quem quiser estudar uma melodia vê a evolução numa linha de progresso.",
+     "participacao": "Defino o produto e a interface e desenvolvo com agentes de IA, seguindo o meu Agent Kit. Builds e testes rodam no GitHub Actions.",
+     "reune": ["Afinador em tempo real, com a nota e os cents de diferença.", "Gravações guardadas no aparelho, sem conta e sem servidor.", "Projetos com gravação de referência, comparação nota a nota e linha de progresso.", "Interface que se adapta a celular, tablet e computador."],
+     "construcao": "A interface é web, em Svelte com TypeScript, e vai para iOS e Android pelo Capacitor. A captura de áudio usa um plugin nativo em Swift e Kotlin, com o mesmo detector de nota nas três linguagens, para o afinador responder sem atraso.",
+     "stack": [("Svelte e TypeScript", "Interface"), ("Capacitor", "iOS e Android"), ("Swift e Kotlin", "Captura de áudio nativa"), ("GitHub Actions", "Builds e testes"), ("Vercel", "Versão web")]},
+    {"slug": "octa", "nome": "Octa", "tipo": "Projeto independente · Web",
+     "frase": "Uma biblioteca de vídeos feita só de links: cole um link do YouTube, Shorts, Reels ou TikTok e ganhe um player.",
+     "hero": "octa.webp", "hero_alt": "Tela do Octa com a biblioteca de vídeos",
+     "dither": "octa.png", "dither_alt": "Tela do Octa em pontos rosa",
+     "links": [("Abrir o Octa", "https://octa.ponto.club"), ("Código no GitHub", "https://github.com/lucasouzadev/octa")],
+     "proposta": "Não existe upload: o vídeo continua no player de origem, e o Octa organiza os links em coleções para assistir em sequência. A biblioteca fica no aparelho de quem usa, sem conta, e o app avisa quando um vídeo sai do ar.",
+     "participacao": "Escolhi a stack para aprender Go e algo diferente do que já usava. Desenho a interface e desenvolvo com agentes de IA.",
+     "reune": ["Coleções de vídeos a partir de links.", "YouTube, Shorts, Reels, TikTok e arquivos de vídeo no mesmo player.", "Coleções em 3D e aviso quando um link sai do ar.", "App instalável que guarda tudo no aparelho."],
+     "construcao": "O front é um PWA em SvelteKit com TypeScript, publicado na Vercel, com a biblioteca guardada no IndexedDB. Uma API pequena em Go, sem estado, resolve os links e confere se continuam no ar.",
+     "stack": [("SvelteKit e TypeScript", "PWA"), ("Threlte", "Coleções em 3D"), ("IndexedDB", "Biblioteca no aparelho"), ("Go", "API que resolve os links"), ("Vercel", "Front-end")]},
+    {"slug": "agent-kit", "nome": "Agent Kit", "tipo": "Código aberto · Ferramentas para agentes",
+     "frase": "Skills e hooks que organizam o trabalho de agentes de código, do entendimento da tarefa à verificação.",
+     "hero": "agent-kit.png", "hero_alt": "Identidade e etapas do Agent Kit · banner do repositório",
+     "dither": "agent-kit.png", "dither_alt": "Arte do Agent Kit em pontos vermelhos",
+     "links": [("Ver o Agent Kit no GitHub", "https://github.com/lucasouzadev/agent-kit-skill")],
+     "proposta": "O Agent Kit nasceu do uso de agentes nos meus próprios projetos. Reúne instruções, etapas de trabalho e verificações para acompanhar a implementação e a qualidade da entrega.",
+     "participacao": "Criei o kit a partir das necessidades dos meus repositórios e o evoluo como um projeto reutilizável, com documentação e configuração de instalação.",
+     "reune": ["Fluxo de planejamento, implementação e verificação.", "Hooks para reforçar as etapas do processo.", "Acompanhamento de CI e documentação reutilizável."],
+     "construcao": "O kit oferece integração como plugin do Claude Code e como skills para ferramentas que leem AGENTS.md, incluindo Codex e Cursor. Seu fluxo dá ao agente critérios para revisar a execução e acompanhar o resultado no CI.",
+     "stack": [("Agent Skills", "Instruções reutilizáveis"), ("Hooks", "Verificações do fluxo"), ("AGENTS.md", "Contexto para ferramentas de código"), ("GitHub Actions", "Integração contínua")]},
+    {"slug": "ebac-talks", "nome": "EBAC Talks", "tipo": "Estudo · Front-end", "estudo": True,
+     "frase": "Landing page para um evento fictício, com contagem regressiva em JavaScript.",
+     "hero": "dither/estudos.png", "hero_alt": "Arte dos estudos em pontos", "pixel": True,
+     "dither": None,
+     "links": [("Ver o código no GitHub", "https://github.com/lucasouzadev/Ebac_talks")],
+     "proposta": "Um exercício de construção de página promocional que reúne informações de evento e uma contagem regressiva para sua data.",
+     "participacao": "Desenvolvi o front-end como parte dos estudos na EBAC, trabalhando a estrutura da página, a apresentação do conteúdo e o comportamento do contador.",
+     "reune": ["Apresentação de um evento fictício.", "Contagem regressiva em JavaScript.", "Organização de estilos e recursos de front-end."],
+     "construcao": "O exercício conecta o tratamento de datas à atualização do conteúdo exibido na página. Ele também faz parte da minha prática com sites promocionais.",
+     "stack": [("HTML", "Estrutura do conteúdo"), ("CSS", "Apresentação da página"), ("JavaScript", "Contagem regressiva")]},
+]
+
+
+def caso(c, anterior, proximo):
+    up = "../../"
+    pixel = ' class="is-pixel"' if c.get("pixel") else ""
+    links = "".join(f'<a class="pill" href="{href}" target="_blank" rel="noopener">{e(label)} ↗</a>' for label, href in c["links"])
+    stack = "".join(f"<li>{e(dt)}</li>" for dt, _ in c["stack"])
+    reune = "".join(f"<li>{e(item)}</li>" for item in c["reune"])
+    detalhes = "".join(f"<div><dt>{e(dt)}</dt><dd>{e(dd)}</dd></div>" for dt, dd in c["stack"])
+    dither = ""
+    if c.get("dither"):
+        dither = f"""  <figure class="case-figure"><img src="{up}images/dither/{c['dither']}" alt="{e(c['dither_alt'])}" loading="lazy"></figure>
+"""
+    if c.get("estudo"):
+        nav = f"""  <nav class="case-nav" aria-label="Projetos"><a href="{up}sobre/#estudos"><span>voltar aos</span> estudos</a><a href="{up}projetos/"><span>ver os</span> projetos</a></nav>
+"""
+    else:
+        nav = f"""  <nav class="case-nav" aria-label="Projetos"><a href="../{anterior['slug']}/"><span>projeto anterior</span> {e(anterior['nome'])}</a><a href="../{proximo['slug']}/"><span>próximo projeto</span> {e(proximo['nome'])}</a></nav>
+"""
+    main = f"""<main class="page case">
+  <figure class="case-hero"><img{pixel} src="{up}images/{c['hero']}" alt="{e(c['hero_alt'])}"></figure>
+  <section class="case-intro" aria-label="{e(c['nome'])}">
+    <h1>{e(c['nome'])}</h1>
+    <div class="case-lead"><p class="case-kind">{e(c['tipo'])}</p><p class="case-phrase">{e(c['frase'])}</p></div>
+    <div class="case-cols">
+      <div><h2>Stack</h2><ul>{stack}</ul></div>
+      <div><h2>A proposta</h2><p>{e(c['proposta'])}</p></div>
+      <div><h2>Construção</h2><p>{e(c['construcao'])}</p></div>
+    </div>
+    <div class="case-links">{links}</div>
+  </section>
+{dither}  <section class="case-block">
+    <h3>Minha participação</h3>
+    <p>{e(c['participacao'])}</p>
+  </section>
+  <section class="case-block">
+    <h3>O que o projeto reúne</h3>
+    <ul class="case-list">{reune}</ul>
+  </section>
+  <section class="case-block">
+    <h3>Ferramentas</h3>
+    <dl class="rows">{detalhes}</dl>
+  </section>
+{nav}  <section class="cta">
+    <h2><span>Procuro minha primeira vaga</span> <span>como dev júnior.</span></h2>
+    <div class="cta-links"><a class="pill" href="mailto:{EMAIL}?subject=Vaga">Vamos conversar</a><a class="pill pill-ghost" href="{up}projetos/">Ver projetos</a></div>
+  </section>
+</main>
+"""
+    page(f"projetos/{c['slug']}/index.html", "inner", f"{c['nome']} · Lucas Souza", c["frase"], up, "projetos", main)
+
+
+def casos():
+    lista = [c for c in CASOS if not c.get("estudo")]
+    for i, c in enumerate(CASOS):
+        if c.get("estudo"):
+            caso(c, None, None)
+        else:
+            j = lista.index(c)
+            caso(c, lista[j - 1], lista[(j + 1) % len(lista)])
+
+
 def main():
     posts = json.loads((ROOT / "conteudo" / "diario.json").read_text())
     posts.sort(key=lambda post: post["data"], reverse=True)
@@ -291,6 +425,7 @@ def main():
     projetos()
     diario(posts)
     contato()
+    casos()
     print("páginas geradas:", 5, "· posts no diário:", len(posts))
 
 
