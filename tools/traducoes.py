@@ -9,6 +9,14 @@ import pathlib
 
 LANGS = ["en", "es", "ru", "zh-Hans", "ja"]
 T = {
+    "Retrato de Lucas Souza em arte ASCII": ("Portrait of Lucas Souza in ASCII art", "Retrato de Lucas Souza en arte ASCII", "Портрет Лукаса Соузы в ASCII-арте", "Lucas Souza 的 ASCII 艺术肖像", "ASCII アートの Lucas Souza の肖像"),
+    "Página inicial do Dialetto em arte ASCII azul": ("Dialetto home page in blue ASCII art", "Página de inicio de Dialetto en arte ASCII azul", "Главная Dialetto в синем ASCII-арте", "蓝色 ASCII 艺术的 Dialetto 首页", "青い ASCII アートの Dialetto トップページ"),
+    "Arte do Monologue em ASCII": ("Monologue artwork in ASCII", "Arte de Monologue en ASCII", "Иллюстрация Monologue в ASCII", "ASCII 风格的 Monologue 插图", "ASCII の Monologue アート"),
+    "Bússola do Cmovee em arte ASCII vermelha": ("Cmovee compass in red ASCII art", "Brújula de Cmovee en arte ASCII roja", "Компас Cmovee в красном ASCII-арте", "红色 ASCII 艺术的 Cmovee 指南针", "赤い ASCII アートの Cmovee コンパス"),
+    "Afinador do Sonata em arte ASCII violeta": ("Sonata tuner in violet ASCII art", "Afinador de Sonata en arte ASCII violeta", "Тюнер Sonata в фиолетовом ASCII-арте", "紫色 ASCII 艺术的 Sonata 调音器", "紫の ASCII アートの Sonata チューナー"),
+    "Tela do Octa em arte ASCII rosa": ("Octa screen in pink ASCII art", "Pantalla de Octa en arte ASCII rosa", "Экран Octa в розовом ASCII-арте", "粉色 ASCII 艺术的 Octa 界面", "ピンクの ASCII アートの Octa 画面"),
+    "Arte do Agent Kit em ASCII vermelho": ("Agent Kit artwork in red ASCII", "Arte de Agent Kit en ASCII rojo", "Иллюстрация Agent Kit в красном ASCII", "红色 ASCII 的 Agent Kit 插图", "赤い ASCII の Agent Kit アート"),
+    "Arte dos estudos em ASCII": ("Studies artwork in ASCII", "Arte de los estudios en ASCII", "Иллюстрация учёбы в ASCII", "ASCII 风格的学习插图", "ASCII の学習アート"),
     'Tarefas como missões num mapa: uma bússola noturna com o bairro real em 3D aponta para onde cada missão está.': ('Tasks as missions on a map: a night compass with your real neighborhood in 3D points to where each mission is.', 'Tareas como misiones en un mapa: una brújula nocturna con el barrio real en 3D apunta hacia cada misión.', 'Задачи как миссии на карте: ночной компас с настоящим районом в 3D указывает, где каждая миссия.', '把任务变成地图上的任务点：一个带有真实街区 3D 场景的夜间指南针，指向每个任务所在的位置。', 'タスクを地図上のミッションに。実際の街を 3D で映す夜のコンパスが、各ミッションの場所を指します。'),
     'Bússola do Cmovee com o bairro em 3D': ('Cmovee compass with the neighborhood in 3D', 'Brújula de Cmovee con el barrio en 3D', 'Компас Cmovee с районом в 3D', 'Cmovee 指南针与 3D 街区', '街を 3D で表示する Cmovee のコンパス'),
     'Projeto independente · Mobile e web': ('Independent project · Mobile and web', 'Proyecto independiente · Mobile y web', 'Независимый проект · Мобильный и веб', '独立项目 · 移动端与网页', '個人プロジェクト · モバイルとウェブ'),

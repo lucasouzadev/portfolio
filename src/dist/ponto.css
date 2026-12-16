@@ -115,7 +115,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .work-arrow { font-size: 20px; transition: transform .2s; }
 .work-card:hover .work-arrow { transform: translate(3px, -3px); }
 .work-line { margin-top: 8px; font: 500 11px var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
-.work-card img { width: 100%; height: auto; margin: 26px 0 24px; border-radius: 6px; image-rendering: pixelated; transition: transform .35s; }
+.work-card img { width: 100%; height: auto; margin: 26px 0 24px; border-radius: 6px; transition: transform .35s; }
 .work-card:hover img { transform: scale(1.025) rotate(-.6deg); }
 .work-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
 .work-foot ul { font-size: 13px; line-height: 1.45; color: var(--muted); }
@@ -131,8 +131,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .about-points li:first-child { border-bottom-color: var(--ink); }
 .about-points .num { font-family: var(--mono); font-size: 12px; }
 .about-points strong { font-weight: 600; }
-.about-portrait { aspect-ratio: 1; border-radius: 18px; overflow: hidden; display: grid; place-items: center; background: linear-gradient(170deg, #d8f36b 0%, #eec0b5 55%, #f592dd 100%); }
-.about-portrait img { width: 72%; height: auto; image-rendering: pixelated; mix-blend-mode: multiply; }
+.about-portrait { aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: var(--card); }
+.about-portrait img { width: 100%; height: 100%; object-fit: cover; }
 .block { padding-top: 88px; }
 .block h2, .cta h2 { font-size: 34px; font-weight: 700; letter-spacing: -0.05em; margin-bottom: 14px; }
 .block .lede { margin-bottom: 24px; }
@@ -207,7 +207,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .case { padding-top: 8px; }
 .case-hero { margin: 0 calc(var(--edge) * -1 + 10px); border-radius: 16px; overflow: hidden; background: var(--card); }
 .case-hero img { width: 100%; max-height: 78svh; object-fit: cover; }
-.case-hero img.is-pixel, .case-figure img { image-rendering: pixelated; }
+.case-hero img.is-pixel { image-rendering: pixelated; }
 .case-intro { padding: 40px 20px 0; }
 .case-intro h1 { font-size: clamp(30px, 3vw, 40px); font-weight: 700; letter-spacing: -0.05em; line-height: 1; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
 .case-lead { display: grid; grid-template-columns: 220px 1fr; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); }

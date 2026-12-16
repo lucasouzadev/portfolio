@@ -67,8 +67,8 @@ function start() {
   const links = [...nav.querySelectorAll("a[data-charm]")];
   const model = createChain({
     kinds: links.map(link => link.dataset.charm),
-    avatarTexture: pixelTexture(new URL("images/dither/avatar.png", base).href),
-    screenTexture: screenCanvas(new URL("images/dither/dialetto.png", base).href),
+    avatarTexture: imageTexture(new URL("images/ascii/avatar.png", base).href),
+    screenTexture: screenCanvas(new URL("images/ascii/dialetto.png", base).href),
     coverTexture: coverCanvas(),
   });
   model.charms.forEach((charm, index) => { charm.link = links[index]; });
@@ -226,16 +226,14 @@ function start() {
 }
 
 // ---------- Texturas ----------
-function pixelTexture(url) {
+function imageTexture(url) {
   const texture = new THREE.TextureLoader().load(url);
   texture.colorSpace = THREE.SRGBColorSpace;
-  texture.magFilter = THREE.NearestFilter;
-  texture.minFilter = THREE.LinearFilter;
-  texture.generateMipmaps = false;
+  texture.anisotropy = 4;
   return texture;
 }
 
-// Tela do celular: o Dialetto em dithering, recortado na vertical.
+// Tela do celular: o Dialetto em arte ASCII, recortado na vertical.
 function screenCanvas(url) {
   const canvas = document.createElement("canvas");
   canvas.width = 512;
@@ -247,7 +245,6 @@ function screenCanvas(url) {
   texture.colorSpace = THREE.SRGBColorSpace;
   const image = new Image();
   image.onload = () => {
-    context.imageSmoothingEnabled = false;
     const side = Math.min(image.width, image.height);
     const crop = side * 0.5;
     context.drawImage(image, (image.width - crop) / 2, 0, crop, side, 0, 0, 512, 1024);
