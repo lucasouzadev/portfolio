@@ -37,7 +37,7 @@ PROJETOS = [
      "tags": ["Svelte", "TypeScript", "Capacitor", "Swift · Kotlin"], "href": "sonata/", "externo": False},
     {"nome": "Octa", "frase": "Biblioteca de vídeos feita só de links.", "img": "octa.webp", "alt": "Tela do Octa com a biblioteca de vídeos",
      "tags": ["Svelte", "TypeScript", "PWA", "Go"], "href": "octa/", "externo": False},
-    {"nome": "Agent Kit", "frase": "Um processo verificável para agentes de código.", "img": "agent-kit.png", "alt": "Identidade e etapas do Agent Kit · banner do repositório",
+    {"nome": "Agent Kit", "frase": "Skills e hooks para organizar o trabalho de agentes de código.", "img": "agent-kit.png", "alt": "Identidade e etapas do Agent Kit · banner do repositório",
      "tags": ["Agent Skills", "Hooks", "GitHub Actions"], "href": "agent-kit/", "externo": False},
 ]
 
@@ -143,7 +143,7 @@ def page(path, body_class, title, description, up, current, main, extra=""):
 
 def inicio(posts):
     main = """<main class="home-main">
-  <h1 class="visually-hidden">Lucas Souza, dev júnior. Construo apps do começo ao fim, com foco em mobile.</h1>
+  <h1 class="visually-hidden">Lucas Souza, dev júnior. Faço apps para iPhone e Android com React Native e Capacitor.</h1>
   <div class="stage" id="chain-stage">
     <p class="chain-hint" aria-hidden="true"><span class="hint-touch">toque nos chaveiros</span><span class="hint-mouse">clique nos chaveiros</span></p>
     <nav class="charm-nav" aria-label="Páginas">
@@ -164,10 +164,10 @@ def inicio(posts):
 
 def sobre():
     pontos = [
-        ("01", "Mobile primeiro", "Apps que cabem no bolso: iPhone, Android e o que vier."),
-        ("02", "Do começo ao fim", "Interface, API, banco e deploy no mesmo projeto."),
+        ("01", "Mobile", "React Native no Monologue e Capacitor no Dialetto, no Sonata e no Cmovee."),
+        ("02", "Front e back", "Faço a interface, a API, o banco e o deploy. No Dialetto, o banco fica no Supabase e o áudio é processado num worker no Fly.io."),
         ("03", "Infra própria", "VPS com Coolify, domínios e um celular antigo que virou servidor de Minecraft."),
-        ("04", "IA dirigida", "Programo com agentes de IA: eu decido, reviso e testo."),
+        ("04", "Agentes de IA", "Programo com agentes de IA. Eu escrevo o que precisa ser feito, eles implementam, e eu reviso e testo. Criei o Agent Kit para organizar isso."),
     ]
     rows = "".join(f'<li><span class="num">{n}</span><strong>{e(t)}</strong><span>{e(d)}</span></li>' for n, t, d in pontos)
     novo = ' target="_blank" rel="noopener"'
@@ -178,7 +178,7 @@ def sobre():
     main = f"""<main class="page about">
   <section class="about-hero">
     <div class="about-copy">
-      <h1><span>Oi, eu sou o Lucas.</span> <span>Construo apps do começo ao fim,</span> <span>com foco em mobile.</span></h1>
+      <h1><span>Oi, eu sou o Lucas.</span> <span>Faço apps mobile e cuido também da API,</span> <span>do banco e do deploy.</span></h1>
       <ol class="about-points">{rows}</ol>
     </div>
     <figure class="about-portrait"><img src="../images/lucas-avatar.webp" width="256" height="256" alt="Ilustração de Lucas Souza"></figure>
@@ -206,7 +206,7 @@ def sobre():
       <div><dt>Java e back-end</dt><dd>Java no Full Stack da EBAC. Supabase no Dialetto e uma API em Go no Octa.</dd></div>
       <div><dt>Interfaces e mobile</dt><dd>React, Svelte e TypeScript na web. Capacitor no Dialetto, no Sonata e no Cmovee, e React Native com módulos nativos em Swift no Monologue.</dd></div>
       <div><dt>Qualidade e entrega</dt><dd>Git, GitHub Actions e testes com Maestro, Cypress e React Testing Library. Agentes de IA fazem parte da implementação e da revisão.</dd></div>
-      <div><dt>Antes do código</dt><dd>Trabalhei com comunicação visual, então penso no produto inteiro, não só na tela.</dd></div>
+      <div><dt>Antes do código</dt><dd>Antes de programar, trabalhei com comunicação visual numa marca de roupas. Por isso também faço o design dos meus apps.</dd></div>
     </dl>
   </section>
 
@@ -271,7 +271,7 @@ def diario(posts):
 def contato():
     main = f"""<main class="page contact">
   <h1><span>Vamos</span> <span>conversar.</span></h1>
-  <p class="lede">Procuro minha primeira vaga como dev júnior, em mobile ou full stack. Respondo rápido por e-mail ou pelo LinkedIn.</p>
+  <p class="lede">Procuro minha primeira vaga como dev júnior, em mobile ou full stack. Pode me chamar por e-mail ou pelo LinkedIn.</p>
   <ul class="contact-rows">
     <li><a href="mailto:{EMAIL}?subject=Vaga"><span>e-mail</span><strong>{EMAIL}</strong><span aria-hidden="true">↗</span></a></li>
     <li><a href="{LINKEDIN}" target="_blank" rel="noopener"><span>LinkedIn</span><strong>lucas-souza</strong><span aria-hidden="true">↗</span></a></li>
@@ -290,9 +290,9 @@ CASOS = [
      "galeria": [("full", "dialetto.webp", "Projetos compartilhados no Dialetto, com capas e botões de tocar"),
                  ("phone", "telas/dialetto-m.webp", "Página inicial do Dialetto no celular")],
      "links": [("Abrir o Dialetto", "https://dialetto.club"), ("Builds e automações no GitHub", "https://github.com/lucasouzadev/dialetto-builds")],
-     "proposta": "Trabalhos musicais passam por várias versões. O Dialetto reúne essas etapas em um projeto, mantendo a organização das faixas e do material que ainda está sendo desenvolvido.",
-     "participacao": "Sou responsável pelo desenvolvimento e pela evolução do produto. Trabalho com agentes de IA no processo de implementação, testes e revisão.",
-     "reune": ["Organização de projetos e faixas musicais.", "Acompanhamento de versões de áudio ao longo do trabalho.", "Compartilhamento de materiais em andamento."],
+     "proposta": "Uma música passa por várias versões até ficar pronta. No Dialetto, cada projeto guarda essas versões em ordem, e dá para compartilhar o que ainda está em andamento.",
+     "participacao": "Fiz o Dialetto sozinho: a ideia, o design e o código. Uso agentes de IA para implementar, testar e revisar.",
+     "reune": ["Projetos com faixas e várias versões de cada uma.", "Áudio que continua tocando com o celular bloqueado.", "Compartilhamento com outras pessoas, com atualização em tempo real."],
      "construcao": "Um só front em React atende web, PWA, iOS e Android via Capacitor. O back-end fica no Supabase, com regras de acesso no próprio banco, e um worker processa o áudio enviado.",
      "stack": [("React e TypeScript", "Interfaces web"), ("Capacitor", "Integração com iOS e Android"), ("Java", "Plugins nativos para áudio em segundo plano e arquivos compartilhados"), ("Node e ffmpeg", "Processamento de áudio"), ("Supabase", "Banco, autenticação, armazenamento e realtime"), ("Fly.io", "Worker de áudio")]},
     {"slug": "monologue", "nome": "Monologue", "tipo": "Projeto independente · Mobile",
@@ -301,7 +301,7 @@ CASOS = [
      "galeria": [("full", "monologue-motion.jpg", "Sequência de quadros do Monologue no iPhone, com notas em forma de conversa")],
      "links": [("Site do projeto", "https://monologo.club"), ("Builds e automações no GitHub", "https://github.com/lucasouzadev/monologue-builds")],
      "proposta": "O Monologue é um diário pessoal que funciona sem internet e sem conta. As entradas ficam no aparelho e podem ser reencontradas pelo calendário e pela busca.",
-     "participacao": "Conduzo a concepção, as decisões de interface e o desenvolvimento do produto com apoio de agentes de IA. O trabalho inclui revisar os fluxos e testar as interações no celular.",
+     "participacao": "Pensei o app, desenhei as telas e desenvolvo com agentes de IA. Testo no meu iPhone e tenho testes automáticos com o Maestro. O app sai na App Store entre janeiro e fevereiro de 2027.",
      "reune": ["Escrita, calendário e busca das entradas.", "Telas, menus e reconhecimento de texto nativos em Swift, além de widgets e extensão de compartilhamento.", "Armazenamento local em SQLite."],
      "construcao": "A interface é feita em React Native com TypeScript, e as partes que precisam parecer do sistema são módulos nativos em Swift. Atualizações de JavaScript saem por OTA, separadas dos builds nativos.",
      "stack": [("React Native e TypeScript", "Interface mobile"), ("Swift", "Módulos nativos, widgets e extensão"), ("Expo e EAS Update", "Builds e atualizações OTA"), ("SQLite", "Armazenamento local"), ("Maestro", "Testes de ponta a ponta")]},
@@ -340,8 +340,8 @@ CASOS = [
      "frase": "Skills e hooks que organizam o trabalho de agentes de código, do entendimento da tarefa à verificação.",
      "hero": "agent-kit.png", "hero_alt": "Identidade e etapas do Agent Kit · banner do repositório",
      "links": [("Ver o Agent Kit no GitHub", "https://github.com/lucasouzadev/agent-kit-skill")],
-     "proposta": "O Agent Kit nasceu do uso de agentes nos meus próprios projetos. Reúne instruções, etapas de trabalho e verificações para acompanhar a implementação e a qualidade da entrega.",
-     "participacao": "Criei o kit a partir das necessidades dos meus repositórios e o evoluo como um projeto reutilizável, com documentação e configuração de instalação.",
+     "proposta": "O Agent Kit nasceu do uso de agentes nos meus próprios projetos. São instruções e checagens que fazem o agente seguir um plano, corrigir os próprios erros pequenos e acompanhar o CI.",
+     "participacao": "Criei o kit para os meus próprios projetos; o Sonata, por exemplo, é feito seguindo ele. Está no GitHub com documentação e instalação.",
      "reune": ["Fluxo de planejamento, implementação e verificação.", "Hooks para reforçar as etapas do processo.", "Acompanhamento de CI e documentação reutilizável."],
      "construcao": "O kit oferece integração como plugin do Claude Code e como skills para ferramentas que leem AGENTS.md, incluindo Codex e Cursor. Seu fluxo dá ao agente critérios para revisar a execução e acompanhar o resultado no CI.",
      "stack": [("Agent Skills", "Instruções reutilizáveis"), ("Hooks", "Verificações do fluxo"), ("AGENTS.md", "Contexto para ferramentas de código"), ("GitHub Actions", "Integração contínua")]},
@@ -389,7 +389,7 @@ def caso(c, anterior, proximo):
 
     galeria = [bloco(item) for item in c.get("galeria", [])]
     textos = [texto("Minha participação", f"<p>{e(c['participacao'])}</p>"),
-              texto("O que o projeto reúne", f'<ul class="case-list">{reune}</ul>'),
+              texto("O que tem no app", f'<ul class="case-list">{reune}</ul>'),
               texto("Ferramentas", f'<ul class="case-tools">{ferramentas}</ul>')]
     # Imagem, texto, imagem, texto: o ritmo da referência. Sobrando texto, ele segue em sequência.
     corpo = ""
