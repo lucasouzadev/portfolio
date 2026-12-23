@@ -1,5 +1,61 @@
 [
   {
+    "data": "2026-12-23",
+    "titulo": "Dialetto mais redondo",
+    "texto": "O Dialetto ganhou um widget com capa e controles, passou a receber áudio compartilhado de outros apps e ganhou uma regra simples: Privado, Convite ou Público decide onde cada item aparece. Hoje entrou o player com o celular deitado. As notas pararam de perder texto e o cadastro abre em menos de 1 s.",
+    "tags": [
+      "Dialetto",
+      "Capacitor",
+      "Supabase"
+    ]
+  },
+  {
+    "data": "2026-12-23",
+    "titulo": "Monologue perto da App Store",
+    "texto": "Tem builds novas no TestFlight, a abertura ficou mais rápida e o app parou de fechar logo depois de abrir. As Cartas ganharam as opções de denunciar e bloquear, que a App Store exige. Também dá para ver uma cópia trancada do diário no navegador. O endereço agora é monologo.ponto.club.",
+    "tags": [
+      "Monologue",
+      "Swift",
+      "Expo"
+    ]
+  },
+  {
+    "data": "2026-12-22",
+    "titulo": "Erros e uso medidos",
+    "texto": "Liguei o Sentry e o PostHog no Dialetto, no Monologue, no Cmovee, no Sonata e no Octa, sem dados pessoais. No Dialetto, o PostHog só roda com consentimento.",
+    "tags": [
+      "Sentry",
+      "PostHog"
+    ]
+  },
+  {
+    "data": "2026-12-22",
+    "titulo": "Back-end Java",
+    "texto": "Subi os exercícios de Java da EBAC: fundamentos, JDBC, JPA e aplicações.",
+    "tags": [
+      "Java",
+      "EBAC"
+    ]
+  },
+  {
+    "data": "2026-12-21",
+    "titulo": "Agent Kit vira Trilho",
+    "texto": "Saiu a versão 1.18.0: agora o kit confere o trabalho de verdade antes de encerrar e usa menos contexto. O plugin passou a se chamar Trilho.",
+    "tags": [
+      "Trilho",
+      "Agent Skills"
+    ]
+  },
+  {
+    "data": "2026-12-20",
+    "titulo": "Cmovee com hora marcada",
+    "texto": "Uma missão pode ter hora para começar: ela espera e avisa no app e por e-mail. O mapa ganhou nomes de ruas pequenas e de lugares.",
+    "tags": [
+      "Cmovee",
+      "Three.js"
+    ]
+  },
+  {
     "data": "2026-12-16",
     "titulo": "Criei este diário",
     "texto": "O portfólio ganhou um diário público: um changelog da minha vida de dev. O Monologue continua sendo o meu diário pessoal; aqui ficam as atualizações que quero mostrar.",

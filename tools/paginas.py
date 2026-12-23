@@ -37,7 +37,7 @@ PROJETOS = [
      "tags": ["Svelte", "TypeScript", "Capacitor", "Swift · Kotlin"], "href": "sonata/", "externo": False},
     {"nome": "Octa", "frase": "Biblioteca de vídeos feita só de links.", "img": "octa.webp", "alt": "Tela do Octa com a biblioteca de vídeos",
      "tags": ["Svelte", "TypeScript", "PWA", "Go"], "href": "octa/", "externo": False},
-    {"nome": "Agent Kit", "frase": "Skills e hooks para organizar o trabalho de agentes de código.", "img": "agent-kit.png", "alt": "Identidade e etapas do Agent Kit · banner do repositório",
+    {"nome": "Trilho", "frase": "Skills e hooks para organizar o trabalho de agentes de código.", "img": "agent-kit.png", "alt": "Identidade e etapas do Trilho · banner do repositório",
      "tags": ["Agent Skills", "Hooks", "GitHub Actions"], "href": "agent-kit/", "externo": False},
 ]
 
@@ -167,7 +167,7 @@ def sobre():
         ("01", "Mobile", "React Native no Monologue e Capacitor no Dialetto, no Sonata e no Cmovee."),
         ("02", "Front e back", "Faço a interface, a API, o banco e o deploy. No Dialetto, o banco fica no Supabase e o áudio é processado num worker no Fly.io."),
         ("03", "Infra própria", "VPS com Coolify, domínios e um celular antigo que virou servidor de Minecraft."),
-        ("04", "Agentes de IA", "Programo com agentes de IA. Eu escrevo o que precisa ser feito, eles implementam, e eu reviso e testo. Criei o Agent Kit para organizar isso."),
+        ("04", "Agentes de IA", "Programo com agentes de IA. Eu escrevo o que precisa ser feito, eles implementam, e eu reviso e testo. Criei o Trilho para organizar isso."),
     ]
     rows = "".join(f'<li><span class="num">{n}</span><strong>{e(t)}</strong><span>{e(d)}</span></li>' for n, t, d in pontos)
     novo = ' target="_blank" rel="noopener"'
@@ -242,7 +242,7 @@ def projetos():
 </main>
 """
     page("projetos/index.html", "inner", "Projetos · Lucas Souza",
-         "Projetos de Lucas Souza: Dialetto, Monologue, Cmovee, Sonata, Octa e Agent Kit.",
+         "Projetos de Lucas Souza: Dialetto, Monologue, Cmovee, Sonata, Octa e Trilho.",
          "../", "projetos", main)
 
 
@@ -292,17 +292,17 @@ CASOS = [
      "links": [("Abrir o Dialetto", "https://dialetto.club"), ("Builds e automações no GitHub", "https://github.com/lucasouzadev/dialetto-builds")],
      "proposta": "Uma música passa por várias versões até ficar pronta. No Dialetto, cada projeto guarda essas versões em ordem, e dá para compartilhar o que ainda está em andamento.",
      "participacao": "Fiz o Dialetto sozinho: a ideia, o design e o código. Uso agentes de IA para implementar, testar e revisar.",
-     "reune": ["Projetos com faixas e várias versões de cada uma.", "Áudio que continua tocando com o celular bloqueado.", "Compartilhamento com outras pessoas, com atualização em tempo real."],
+     "reune": ["Projetos com faixas e várias versões de cada uma.", "Áudio que continua tocando com o celular bloqueado.", "Compartilhamento com outras pessoas, com atualização em tempo real.", "Widget com capa e controles, e regra de visibilidade: Privado, Convite ou Público."],
      "construcao": "Um só front em React atende web, PWA, iOS e Android via Capacitor. O back-end fica no Supabase, com regras de acesso no próprio banco, e um worker processa o áudio enviado.",
      "stack": [("React e TypeScript", "Interfaces web"), ("Capacitor", "Integração com iOS e Android"), ("Java", "Plugins nativos para áudio em segundo plano e arquivos compartilhados"), ("Node e ffmpeg", "Processamento de áudio"), ("Supabase", "Banco, autenticação, armazenamento e realtime"), ("Fly.io", "Worker de áudio")]},
     {"slug": "monologue", "nome": "Monologue", "tipo": "Projeto independente · Mobile",
      "frase": "Um diário local-first para iPhone: o que você escreve fica no aparelho, sem conta.",
      "hero": "monologue.png", "hero_alt": "Arte em pixels do Monologue: a estrela vermelha nascendo atrás de um morro florido", "pixel": True,
      "galeria": [("full", "monologue-motion.jpg", "Sequência de quadros do Monologue no iPhone, com notas em forma de conversa")],
-     "links": [("Site do projeto", "https://monologo.club"), ("Builds e automações no GitHub", "https://github.com/lucasouzadev/monologue-builds")],
+     "links": [("Site do projeto", "https://monologo.ponto.club"), ("Builds e automações no GitHub", "https://github.com/lucasouzadev/monologue-builds")],
      "proposta": "O Monologue é um diário pessoal que funciona sem internet e sem conta. As entradas ficam no aparelho e podem ser reencontradas pelo calendário e pela busca.",
      "participacao": "Pensei o app, desenhei as telas e desenvolvo com agentes de IA. Testo no meu iPhone e tenho testes automáticos com o Maestro. O app sai na App Store entre janeiro e fevereiro de 2027.",
-     "reune": ["Escrita, calendário e busca das entradas.", "Telas, menus e reconhecimento de texto nativos em Swift, além de widgets e extensão de compartilhamento.", "Armazenamento local em SQLite."],
+     "reune": ["Escrita, calendário e busca das entradas.", "Telas, menus e reconhecimento de texto nativos em Swift, além de widgets e extensão de compartilhamento.", "Armazenamento local em SQLite.", "Cartas com denunciar e bloquear, e uma cópia trancada do diário para ler no navegador."],
      "construcao": "A interface é feita em React Native com TypeScript, e as partes que precisam parecer do sistema são módulos nativos em Swift. Atualizações de JavaScript saem por OTA, separadas dos builds nativos.",
      "stack": [("React Native e TypeScript", "Interface mobile"), ("Swift", "Módulos nativos, widgets e extensão"), ("Expo e EAS Update", "Builds e atualizações OTA"), ("SQLite", "Armazenamento local"), ("Maestro", "Testes de ponta a ponta")]},
     {"slug": "cmovee", "nome": "Cmovee", "tipo": "Projeto independente · Mobile e web",
@@ -313,7 +313,7 @@ CASOS = [
      "links": [("Abrir o Cmovee", "https://cmovee.ponto.club"), ("Código no GitHub", "https://github.com/lucasouzadev/cmovee")],
      "proposta": "Cada tarefa vira uma missão presa a um lugar. A bússola gira com o celular, mostra o bairro em 3D e aponta o caminho; ao chegar, a missão pode ser concluída e rende XP, nível e sequência de dias.",
      "participacao": "Defino a ideia, a interface e as regras do jogo, e desenvolvo com agentes de IA. Testo no iPhone o sensor de direção, o GPS e o mapa, e registro cada decisão no repositório.",
-     "reune": ["Bússola com o bairro real em 3D, feito de prédios, ruas, água e parques do OpenStreetMap.", "Missões com lugar, prazo, prioridade e condições, guardadas no aparelho.", "Mapa expandido com pinos, rastro e linha até o destino.", "XP, nível, sequência de dias e conquistas calculados do histórico."],
+     "reune": ["Bússola com o bairro real em 3D, feito de prédios, ruas, água e parques do OpenStreetMap.", "Missões com lugar, prazo, prioridade e condições, guardadas no aparelho.", "Mapa expandido com pinos, rastro e linha até o destino.", "XP, nível, sequência de dias e conquistas calculados do histórico.", "Missões com hora para começar, com aviso no app e por e-mail."],
      "construcao": "Um só código em Svelte atende a web e, pelo Capacitor, iOS e Android. A cena 3D carrega depois da bússola, então o app responde na hora mesmo sem WebGL. O mapa vem de blocos servidos pelo meu próprio servidor, com cache no aparelho.",
      "stack": [("Svelte e TypeScript", "Interface e estado do app"), ("Three.js", "Bairro em 3D"), ("Capacitor", "iOS e Android"), ("OpenStreetMap", "Prédios, ruas e endereços"), ("Vitest", "Testes da lógica")]},
     {"slug": "sonata", "nome": "Sonata", "tipo": "Projeto independente · Mobile e web",
@@ -322,7 +322,7 @@ CASOS = [
      "galeria": [("phone", "telas/sonata-m.webp", "Biblioteca de gravações do Sonata no celular")],
      "links": [("Abrir o Sonata", "https://sonata.ponto.club"), ("Código no GitHub", "https://github.com/lucasouzadev/sonata")],
      "proposta": "Afinar e gravar costumam ficar em apps separados. O Sonata junta os dois para estudantes e músicos: o afinador e a gravação são de uso livre, e quem quiser estudar uma melodia vê a evolução numa linha de progresso.",
-     "participacao": "Defino o produto e a interface e desenvolvo com agentes de IA, seguindo o meu Agent Kit. Builds e testes rodam no GitHub Actions.",
+     "participacao": "Defino o produto e a interface e desenvolvo com agentes de IA, seguindo o meu Trilho. Builds e testes rodam no GitHub Actions.",
      "reune": ["Afinador em tempo real, com a nota e os cents de diferença.", "Gravações guardadas no aparelho, sem conta e sem servidor.", "Projetos com gravação de referência, comparação nota a nota e linha de progresso.", "Interface que se adapta a celular, tablet e computador."],
      "construcao": "A interface é web, em Svelte com TypeScript, e vai para iOS e Android pelo Capacitor. A captura de áudio usa um plugin nativo em Swift e Kotlin, com o mesmo detector de nota nas três linguagens, para o afinador responder sem atraso.",
      "stack": [("Svelte e TypeScript", "Interface"), ("Capacitor", "iOS e Android"), ("Swift e Kotlin", "Captura de áudio nativa"), ("GitHub Actions", "Builds e testes"), ("Vercel", "Versão web")]},
@@ -336,11 +336,11 @@ CASOS = [
      "reune": ["Coleções de vídeos a partir de links.", "YouTube, Shorts, Reels, TikTok e arquivos de vídeo no mesmo player.", "Coleções em 3D e aviso quando um link sai do ar.", "App instalável que guarda tudo no aparelho."],
      "construcao": "O front é um PWA em SvelteKit com TypeScript, publicado na Vercel, com a biblioteca guardada no IndexedDB. Uma API pequena em Go, sem estado, resolve os links e confere se continuam no ar.",
      "stack": [("SvelteKit e TypeScript", "PWA"), ("Threlte", "Coleções em 3D"), ("IndexedDB", "Biblioteca no aparelho"), ("Go", "API que resolve os links"), ("Vercel", "Front-end")]},
-    {"slug": "agent-kit", "nome": "Agent Kit", "tipo": "Código aberto · Ferramentas para agentes",
+    {"slug": "agent-kit", "nome": "Trilho", "tipo": "Código aberto · Ferramentas para agentes",
      "frase": "Skills e hooks que organizam o trabalho de agentes de código, do entendimento da tarefa à verificação.",
-     "hero": "agent-kit.png", "hero_alt": "Identidade e etapas do Agent Kit · banner do repositório",
-     "links": [("Ver o Agent Kit no GitHub", "https://github.com/lucasouzadev/agent-kit-skill")],
-     "proposta": "O Agent Kit nasceu do uso de agentes nos meus próprios projetos. São instruções e checagens que fazem o agente seguir um plano, corrigir os próprios erros pequenos e acompanhar o CI.",
+     "hero": "agent-kit.png", "hero_alt": "Identidade e etapas do Trilho · banner do repositório",
+     "links": [("Ver o Trilho no GitHub", "https://github.com/lucasouzadev/agent-kit-skill")],
+     "proposta": "O Trilho (antes Agent Kit) nasceu do uso de agentes nos meus próprios projetos. São instruções e checagens que fazem o agente seguir um plano, corrigir os próprios erros pequenos e acompanhar o CI.",
      "participacao": "Criei o kit para os meus próprios projetos; o Sonata, por exemplo, é feito seguindo ele. Está no GitHub com documentação e instalação.",
      "reune": ["Fluxo de planejamento, implementação e verificação.", "Hooks para reforçar as etapas do processo.", "Acompanhamento de CI e documentação reutilizável."],
      "construcao": "O kit oferece integração como plugin do Claude Code e como skills para ferramentas que leem AGENTS.md, incluindo Codex e Cursor. Seu fluxo dá ao agente critérios para revisar a execução e acompanhar o resultado no CI.",
